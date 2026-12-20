@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cash After Demonetisation</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #196 · Monetary History</div><h1>Why is there more cash in India now than before demonetisation?</h1><p class="thesis">In rupees, cash in circulation <strong>more than doubled (2.24×)</strong> since FY16 to <strong>₹37.3 lakh crore</strong>. The twist is the ratio to GDP: it plunged <strong>12.1% → 8.7%</strong>, surged past pre-2016 to <strong>14.4% in FY21</strong>, and is now slowly retreating toward <strong>11.3%</strong> as UPI eats retail cash.</p></section>
+<div class="kpis" id="hero-kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Currency in Circulation as % of nominal GDP (FY12–FY25)</h3><div id="chart-c"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Annual CiC &amp; GDP trajectory</h3><a class="small" href="calculator.html">Compare nominal vs. % of GDP →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+import { summaryStats } from './js/model.js';
+renderChrome({ brandMain: 'Cash After Demonetisation', brandSub: 'RBI CiC / GDP · FY12–FY25', repo: 'https://github.com/sanh2o/open-calc-finance-ops', tabs: [['home','index.html','Overview'],['calc','calculator.html','Metric View'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Published RBI / MoSPI snapshots</span><span>MIT License</span>' });
+const data = await (await fetch('./data/cic.json')).json();
+const s = summaryStats(data.series);
+document.getElementById('hero-kpis').innerHTML = `<div class="kpi warn"><b>₹37.3 L cr</b><span>FY25 nominal CiC (${s.nominalMultVsFy16.toFixed(2)}× FY16)</span></div><div class="kpi bad"><b>${s.fy17Ratio.toFixed(1)}%</b><span>FY17 shock trough</span></div><div class="kpi bad"><b>${s.fy21Peak.toFixed(1)}%</b><span>FY21 pandemic peak</span></div><div class="kpi good"><b>${s.latestRatio.toFixed(1)}%</b><span>FY25 CiC / GDP ratio</span></div>`;
+const W = 680, H = 225, sx = scale(0, s.rows.length - 1, 50, W - 30), sy = scale(7, 16, H - 35, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart-c'));
+svg('line', { x1: 50, x2: W-30, y1: sy(s.fy16Ratio), y2: sy(s.fy16Ratio), stroke: COL.sage, 'stroke-dasharray': '4,3', 'stroke-width': 1.5 }, g);
+text(g, W-34, sy(s.fy16Ratio)-5, `FY16 ${s.fy16Ratio.toFixed(1)}%`, {'text-anchor':'end','font-size':10, fill: COL.sage});
+const pathD = s.rows.map((r, i) => `${i===0?'M':'L'}${sx(i).toFixed(1)},${sy(r.ratioPct).toFixed(1)}`).join(' ');
+svg('path', { d: pathD, fill: 'none', stroke: COL.terra, 'stroke-width': 2.5 }, g);
+s.rows.forEach((r, i) => { const c = svg('circle', { cx: sx(i), cy: sy(r.ratioPct), r: 4.5, fill: r.fy==='FY17'?COL.indigo:COL.terra }, g); text(g, sx(i), H-12, r.fy, {'text-anchor':'middle','font-size':10}); hover(c, `<b>${r.fy}</b><br>₹${r.cic_lcr} L cr · ${r.ratioPct.toFixed(2)}% GDP`); });
+document.getElementById('tbl').innerHTML = `<thead><tr><th>FY</th><th class="num">CiC (₹ L cr)</th><th class="num">GDP (₹ L cr)</th><th class="num">CiC / GDP %</th></tr></thead><tbody>` + s.rows.map((r) => `<tr><td>${r.fy}</td><td class="num">₹${r.cic_lcr.toFixed(2)}</td><td class="num">₹${r.gdp_lcr.toFixed(2)}</td><td class="num">${r.ratioPct.toFixed(2)}%</td></tr>`).join('') + `</tbody>`;
+</script></body></html>

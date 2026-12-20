@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Credit-Card Rewards Reverse Subsidy</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #263 · Payment Incidence · Derivative (US/CA/EU/IN)</div><h1>Do cash and debit shoppers secretly pay for credit-card airline miles?</h1><p class="thesis" id="thesis">Computing baseline...</p></section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Net annual transfer (USD / yr on $20k retail spend): uncapped US vs. capped EU</h3><div id="chart"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Regime table</h3><a class="small" href="calculator.html">Slide MDR &amp; rewards rate →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Rewards Reverse Subsidy', brandSub: 'Who Pays for Airline Miles?', repo: 'https://github.com/sanh2o/open-calc-finance-ops', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative open-data parameters</span><span>MIT License</span>' });
+import { netTransfer } from './js/model.js';
+const data = await (await fetch('./data/ccsubsidy.json')).json();
+const us=netTransfer(data), eu=netTransfer(data,{mdrPct:0.3,rewardsPct:0.2});
+document.getElementById('thesis').innerHTML = `On <strong>$20k/yr retail spend</strong> under 2.4% MDR, uniform shelf pricing lifts prices <strong>+${us.retailLiftPct.toFixed(2)}%</strong> — costing cash/debit shoppers <strong>−$${Math.abs(us.cashNetUsd).toFixed(0)}/yr</strong> while rewards cards net <strong>+$${us.cardNetUsd.toFixed(0)}/yr</strong>.`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>−$${Math.abs(us.cashNetUsd).toFixed(0)}/yr</b><span>Cash shopper (US)</span></div><div class="kpi good"><b>+$${us.cardNetUsd.toFixed(0)}/yr</b><span>Rewards card (US)</span></div><div class="kpi warn"><b>$${us.gapUsd.toFixed(0)}/yr</b><span>Annual wedge (US)</span></div><div class="kpi good"><b>−$${Math.abs(eu.cashNetUsd).toFixed(0)}/yr</b><span>Cash shopper (EU cap)</span></div>`;
+const W=680,H=165,sx=scale(-300,200,190,W-60),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},document.getElementById('chart'));
+svg('line',{x1:sx(0),x2:sx(0),y1:10,y2:H-16,stroke:COL.indigo,'stroke-dasharray':'4,3','stroke-width':2},g);
+[['US Cash/Debit',us.cashNetUsd],['US Rewards Card',us.cardNetUsd],['EU Cash/Debit',eu.cashNetUsd]].forEach(([l,v],i)=>{const y=18+i*44,x0=Math.min(sx(0),sx(v)),w=Math.max(3,Math.abs(sx(v)-sx(0)));text(g,180,y+18,l,{'text-anchor':'end','font-size':12});svg('rect',{x:x0,y:y+4,width:w,height:22,rx:3,fill:v<0?COL.terra:COL.teal},g);text(g,sx(v)+(v<0?-6:6),y+19,`${v>=0?'+':''}$${v.toFixed(0)}/yr`,{'text-anchor':v<0?'end':'start',class:'lbl'});});
+document.getElementById('tbl').innerHTML=`<thead><tr><th>Regime</th><th class="num">Shelf Lift</th><th class="num">Cash/Debit</th><th class="num">Rewards Card</th></tr></thead><tbody><tr><td>US uncapped (2.4%)</td><td class="num">+${us.retailLiftPct.toFixed(2)}%</td><td class="num">−$${Math.abs(us.cashNetUsd).toFixed(0)}</td><td class="num">+$${us.cardNetUsd.toFixed(0)}</td></tr><tr><td>EU capped (0.3%)</td><td class="num">+${eu.retailLiftPct.toFixed(2)}%</td><td class="num">−$${Math.abs(eu.cashNetUsd).toFixed(0)}</td><td class="num">+$${eu.cardNetUsd.toFixed(0)}</td></tr></tbody>`;
+</script></body></html>

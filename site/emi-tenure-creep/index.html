@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EMI Tenure Creep · Home Loan Shock</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #200 · Floating-Rate Amortization Math</div><h1>When rates rise, how many years get added to your home loan?</h1><p class="thesis">Keeping the EMI flat across RBI’s <strong>2022–23 +250 bps hike (6.7% → 9.2%)</strong> stretches a <strong>₹50 lakh / 20-year loan by ~8+ extra years</strong>—and tips a <strong>₹1 cr / 25-year loan straight toward negative amortization</strong> (EMI &lt; monthly interest!).</p></section>
+<div class="kpis" id="hero-kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>RBI 2022–2023 repo-rate hike cycle (4.00% → 6.50%)</h3><div id="chart-rbi"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Impact by loan preset (if EMI kept constant)</h3><a class="small" href="calculator.html">Open tenure-creep &amp; step-up simulator →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, fmt, svg, text, scale, hover, renderChrome } from './js/kit.js';
+import { tenureCreep } from './js/model.js';
+renderChrome({ brandMain: 'EMI Tenure Creep', brandSub: 'Loan Physics', repo: 'https://github.com/sanh2o/open-calc-finance-ops', tabs: [['home','index.html','Overview'],['calc','calculator.html','Loan Simulator'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Exact floating-rate amortization · RBI 2022–23 cycle</span><span>MIT License</span>' });
+const data = await (await fetch('./data/rates.json')).json();
+const rows = data.presets.map((p) => ({ p, c: tenureCreep({ principal: p.principal, years: p.years, r0Pct: p.r0, hikeBps: p.hike_bps, elapsedMonths: 12 }) }));
+const r50 = rows[0].c;
+document.getElementById('hero-kpis').innerHTML = `<div class="kpi bad"><b>+${r50.addedYears.toFixed(1)} yrs</b><span>Added to ₹50L / 20yr (+250 bps)</span></div><div class="kpi warn"><b>₹${(r50.extraInterest/1e5).toFixed(1)} L</b><span>Extra lifetime interest</span></div><div class="kpi"><b>₹${fmt.in(r50.emi0)}</b><span>Flat monthly EMI</span></div><div class="kpi bad"><b>+250 bps</b><span>RBI 2022–23 repo hike</span></div>`;
+const W = 680, H = 200, sx = scale(0, data.rbi_cycle.length - 1, 56, W - 28), sy = scale(3.5, 7.0, H - 30, 16);
+const s = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart-rbi'));
+[4, 5, 6, 7].forEach((v) => { svg('line', { x1: 56, x2: W-28, y1: sy(v), y2: sy(v), stroke: COL.line, 'stroke-dasharray': '2,2' }, s); text(s, 48, sy(v)+4, `${v}%`, {'text-anchor':'end', class:'lbl'}); });
+svg('path', { d: data.rbi_cycle.map((pt, i) => `${i===0?'M':'L'}${sx(i)},${sy(pt.repo)}`).join(' '), fill: 'none', stroke: COL.terra, 'stroke-width': 3 }, s);
+data.rbi_cycle.forEach((pt, i) => {
+  const dot = svg('circle', { cx: sx(i), cy: sy(pt.repo), r: 5, fill: COL.terra }, s);
+  text(s, sx(i), H-10, pt.date.slice(2), {'text-anchor':'middle', class:'lbl'});
+  hover(dot, `<b>${pt.date}</b><br>RBI Repo: ${pt.repo.toFixed(2)}%`);
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Loan</th><th class="num">Rate Jump</th><th class="num">EMI</th><th class="num">Added Tenure</th><th class="num">Extra Interest</th></tr></thead><tbody>` + rows.map(({p,c}) => `<tr><td>${p.name}</td><td class="num">${p.r0.toFixed(2)}% → ${(p.r0+p.hike_bps/100).toFixed(2)}%</td><td class="num">₹${fmt.in(c.emi0)}</td><td class="num"><b>${c.negAmort?'∞ (neg. amort.)':'+'+c.addedYears.toFixed(1)+' yrs'}</b></td><td class="num">${c.negAmort?'∞':'₹'+(c.extraInterest/1e5).toFixed(1)+' L'}</td></tr>`).join('') + `</tbody>`;
+</script></body></html>

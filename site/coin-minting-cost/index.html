@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Coin Minting Cost &amp; Seigniorage</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #199 · Seigniorage Physics</div><h1>Does a ₹1 coin cost more than ₹1 to make?</h1><p class="thesis"><strong>Yes—₹1.11 to make ₹1 (1.11× face value).</strong> Yet a 25-year steel coin costs just <strong>₹0.04/yr</strong>—15× cheaper than printing ₹1 notes every 18 months. Meanwhile the US penny burns <strong>3.69× face value</strong>.</p></section>
+<div class="kpis" id="hero-kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Cost-to-face-value ratio (1.0× = break-even seigniorage)</h3><div id="chart-c"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Indian coin seigniorage ledger</h3><a class="small" href="calculator.html">Simulate metal price shocks →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+import { coinEconomics } from './js/model.js';
+renderChrome({ brandMain: 'Coin Minting Cost', brandSub: 'Seigniorage', repo: 'https://github.com/sanh2o/open-calc-finance-ops', tabs: [['home','index.html','Overview'],['calc','calculator.html','Metal Shock Lab'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>RBI RTI disclosures · US Mint FY24</span><span>MIT License</span>' });
+const data = await (await fetch('./data/coins.json')).json();
+const gRows = data.global.map((g) => ({ ...g, ratio: g.cost / g.face }));
+document.getElementById('hero-kpis').innerHTML = `<div class="kpi bad"><b>₹1.11</b><span>Cost to mint ₹1 coin (1.11×)</span></div><div class="kpi good"><b>₹0.044 / yr</b><span>25-year amortized ₹1 coin cost</span></div><div class="kpi warn"><b>3.69×</b><span>US 1¢ penny cost-to-face ratio</span></div><div class="kpi good"><b>+₹4.46</b><span>₹10 coin seigniorage profit</span></div>`;
+const W = 680, H = gRows.length * 36 + 18, sx = scale(0, 4.2, 130, W - 54);
+const s = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart-c'));
+svg('line', { x1: sx(1), x2: sx(1), y1: 6, y2: H-10, stroke: COL.slate, 'stroke-dasharray': '4,3', 'stroke-width': 2 }, s);
+gRows.forEach((g, i) => {
+  const y = 10 + i * 36;
+  text(s, 122, y+18, g.name, {'text-anchor':'end','font-size':11.5});
+  const b = svg('rect', { x: 130, y: y+4, width: Math.max(4, sx(g.ratio)-130), height: 22, rx: 3, fill: g.ratio > 1 ? COL.terra : COL.sage }, s);
+  text(s, sx(g.ratio)+6, y+19, `${g.ratio.toFixed(2)}×`, {class:'lbl'});
+  hover(b, `<b>${g.name}</b><br>Cost: ${g.cost} / Face: ${g.face} ${g.cur}`);
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Coin</th><th class="num">Mass g</th><th class="num">Mint Cost</th><th class="num">Seigniorage</th><th class="num">Ratio</th><th class="num">₹/yr (25y)</th></tr></thead><tbody>` + data.india.map((c) => { const e = coinEconomics(c); return `<tr><td>${c.name}</td><td class="num">${c.mass_g}</td><td class="num">₹${c.mint_cost.toFixed(2)}</td><td class="num">${e.seigniorage>=0?'+':''}₹${e.seigniorage.toFixed(2)}</td><td class="num">${e.costRatio.toFixed(2)}×</td><td class="num">₹${e.coinAnnualCost.toFixed(3)}</td></tr>`; }).join('') + `</tbody>`;
+</script></body></html>

@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calculator · Bond Duration Rate-Shock Cliff</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero" style="padding-bottom:0"><div class="kicker">Present-Value Lab</div><h1>Adjust yield shock &amp; starting coupon</h1></section>
+<div class="calc"><aside class="card side"><div class="ctl"><label>Yield shock (+pp) <span class="v" id="l-s"></span></label><input id="r-s" type="range" min="0.5" max="4.0" step="0.25" value="2.0"></div>
+<div class="ctl"><label>Start yield (%) <span class="v" id="l-y"></span></label><input id="r-y" type="range" min="1.0" max="7.0" step="0.5" value="3.0"></div></aside><section><div class="kpis" id="ck" style="margin-bottom:16px"></div><div class="card panel"><h3>Drop (%) across 2–30 yr maturities</h3><div id="cc"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Bond Duration Shock', brandSub: 'Price Drop vs Maturity &amp; Yield', repo: 'https://github.com/sanh2o/open-calc-finance-ops', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+import { shockImpact } from './js/model.js';
+const data = await (await fetch('./data/bonds.json')).json();
+const rs=document.getElementById('r-s'),ry=document.getElementById('r-y');
+function render(){const sh=+rs.value,by=+ry.value,rows=data.maturities.map(m=>shockImpact(data,m,{shockPp:sh,baseYld:by}));document.getElementById('l-s').textContent=`+${sh.toFixed(2)} pp`;document.getElementById('l-y').textContent=`${by.toFixed(1)}%`;
+document.getElementById('ck').innerHTML=`<div class="kpi good"><b>${rows[0].dropPct.toFixed(1)}%</b><span>2-yr drop</span></div><div class="kpi warn"><b>${rows[2].dropPct.toFixed(1)}%</b><span>10-yr drop</span></div><div class="kpi bad"><b>${rows[3].dropPct.toFixed(1)}%</b><span>20-yr drop</span></div><div class="kpi bad"><b>${rows[4].dropPct.toFixed(1)}%</b><span>30-yr drop</span></div>`;
+const h=clear(document.getElementById('cc')),W=560,H=180,sx=scale(0,Math.max(25,-rows[4].dropPct)*1.15,110,W-55),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},h);
+rows.forEach((r,i)=>{const yy=12+i*32,d=-r.dropPct;text(g,102,yy+16,`${r.years} yr`,{'text-anchor':'end','font-size':11.5});svg('rect',{x:110,y:yy+3,width:Math.max(3,sx(d)-110),height:18,rx:3,fill:d>20?COL.terra:COL.teal},g);text(g,sx(d)+6,yy+17,`−${d.toFixed(1)}%`,{class:'lbl'});});}
+[rs,ry].forEach(e=>e.addEventListener('input',render));render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => el.addEventListener('input', sync));
+})();
+</script></body></html>

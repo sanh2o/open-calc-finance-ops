@@ -1,0 +1,5 @@
+preset,principal,years,r0_pct,hike_bps,emi_rs,added_years,extra_interest_lakhs,neg_amort
+"₹50 Lakh · 20 yr",5000000,20,6.7,250,37870,28.65,130.17,false
+"₹1 Crore · 25 yr",10000000,25,6.7,250,68776,INF,INF,true
+"₹30 Lakh · 15 yr",3000000,15,7,200,26965,4.05,13.11,false
+"₹75 Lakh · 20 yr",7500000,20,8.2,150,63670,8.91,68.05,false

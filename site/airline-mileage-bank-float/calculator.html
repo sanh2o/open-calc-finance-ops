@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calculator · Airline Mileage-Bank Float</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero" style="padding-bottom:0"><div class="kicker">Loyalty Float Lab</div><h1>Adjust sale price per mile &amp; redemption cost</h1></section>
+<div class="calc"><aside class="card side"><div class="ctl"><label>Bank sale price (¢/mile) <span class="v" id="l-s"></span></label><input id="r-s" type="range" min="0.8" max="2.5" step="0.1" value="1.6"></div>
+<div class="ctl"><label>Redemption cost (¢/mile) <span class="v" id="l-c"></span></label><input id="r-c" type="range" min="0.4" max="1.4" step="0.05" value="0.75"></div></aside><section><div class="kpis" id="ck" style="margin-bottom:16px"></div><div class="card panel"><h3>Margin (%) vs. 6% passenger flying margin</h3><div id="cc"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Airline Mileage Bank', brandSub: 'Points Issued vs Redeemed Margin', repo: 'https://github.com/sanh2o/open-calc-finance-ops', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+import { loyaltyMargin } from './js/model.js';
+const data = await (await fetch('./data/miles.json')).json();
+const rs=document.getElementById('r-s'),rc=document.getElementById('r-c');
+function render(){const s=+rs.value,c=+rc.value,r=loyaltyMargin(data,s,c);document.getElementById('l-s').textContent=`${s.toFixed(1)}¢`;document.getElementById('l-c').textContent=`${c.toFixed(2)}¢`;
+document.getElementById('ck').innerHTML=`<div class="kpi good"><b>$${r.profitUsdB.toFixed(2)}B</b><span>Annual gross profit</span></div><div class="kpi"><b>${r.marginPct.toFixed(1)}%</b><span>Gross margin</span></div><div class="kpi"><b>$${r.revUsdB.toFixed(2)}B</b><span>Cash sold</span></div><div class="kpi"><b>$${r.effCostUsdB.toFixed(2)}B</b><span>Seat cost</span></div>`;
+const h=clear(document.getElementById('cc')),W=560,H=120,sx=scale(0,85,135,W-55),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},h);
+[['Loyalty bank',Math.max(0,r.marginPct),COL.teal],['Flying planes',6,COL.terra]].forEach(([l,v,col],i)=>{const y=20+i*44;text(g,127,y+18,l,{'text-anchor':'end','font-size':12});svg('rect',{x:135,y:y+4,width:Math.max(3,sx(v)-135),height:22,rx:3,fill:col},g);text(g,sx(v)+6,y+19,`${v.toFixed(1)}%`,{class:'lbl'});});}
+[rs,rc].forEach(e=>e.addEventListener('input',render));render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => el.addEventListener('input', sync));
+})();
+</script></body></html>

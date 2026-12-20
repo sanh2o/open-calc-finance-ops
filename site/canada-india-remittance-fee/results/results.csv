@@ -1,0 +1,6 @@
+provider,flat_fee_cad,fx_spread_pct,total_cost_cad,total_cost_pct,gap_to_sdg_pp
+"Low-spread Fintech (Wise-style)",2.45,0.45,3.35,1.68,-1.32
+"Digital Remitter (promo/std)",0.00,1.85,3.70,1.85,-1.15
+"Legacy MTO (Online)",4.99,2.40,9.79,4.89,1.89
+"Legacy MTO (Walk-in)",9.99,3.20,16.39,8.20,5.20
+"Big-5 Bank Wire",25.00,2.90,30.80,15.40,12.40

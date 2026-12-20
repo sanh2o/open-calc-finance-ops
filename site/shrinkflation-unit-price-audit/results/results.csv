@@ -1,0 +1,5 @@
+item,weight_cut_pct,nominal_pct,eff_unit_inflation_pct
+chips,15.0,0.0,17.65
+biscuit,20.0,0.0,25.00
+soap,20.0,5.0,31.25
+tissue,25.0,0.0,33.33

@@ -1,0 +1,4 @@
+tier,sale_cents,cost_cents,rev_usd_b,profit_usd_b,margin_pct
+low,1.2,0.85,4.80,1.81,37.7
+base,1.6,0.75,6.40,3.76,58.8
+prem,2,0.7,8.00,5.54,69.2

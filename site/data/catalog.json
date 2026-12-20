@@ -1,0 +1,428 @@
+{
+  "schema": "open-calc-theme-v1",
+  "repo": "sanh2o/open-calc-finance-ops",
+  "theme": "Money, finance & ops",
+  "title": "Money, Finance & Ops Studies (16)",
+  "count": 16,
+  "studies": [
+    {
+      "num": 195,
+      "slug": "upi-who-pays",
+      "chunk": 2,
+      "section": "I",
+      "section_name": "Money, finance & ops",
+      "title": "Who Pays for Free UPI?",
+      "question": "Who pays for the “free” UPI payment?",
+      "hook": "FY25 subsidy covers 6.5% (@ ₹1.25/txn)",
+      "key_stat": "FY25: 185.8B txns, ₹1,500 cr subsidy (₹0.08/txn) vs ₹23,225 cr cost @ ₹1.25/txn (₹21,725 cr gap)",
+      "blurb": "NPCI volume surge (FY20–FY25) vs Union Budget zero-MDR incentives and break-even P2M merchant fee calculator.",
+      "parent": "MoneyAtlas",
+      "places": [
+        "IN"
+      ],
+      "tone": "pine",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "MDR Lab",
+        "Methods"
+      ]
+    },
+    {
+      "num": 196,
+      "slug": "cash-after-demonetisation",
+      "chunk": 4,
+      "section": "I",
+      "section_name": "Money, finance & ops",
+      "title": "Cash After Demonetisation",
+      "question": "Why is there more cash in India now than before demonetisation?",
+      "hook": "Nominal Currency-in-Circulation jumped 2",
+      "key_stat": "Nominal Currency-in-Circulation jumped 2.24× from FY16 (₹16.63 L cr) to FY25 (₹37.30 L cr). As a share of GDP, it crashed from 12.1% → 8.7%, rebounded past FY16 to 14.4% in FY21, and has only gradually eased to 11.3% in FY25.",
+      "blurb": "Currency in circulation ÷ GDP, 2010–2026 · Sources: RBI data.",
+      "parent": "MoneyAtlas",
+      "places": [
+        "IN"
+      ],
+      "tone": "plum",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 197,
+      "slug": "bank-branch-deserts",
+      "chunk": 8,
+      "section": "I",
+      "section_name": "Money, finance & ops",
+      "title": "Bank Branch Deserts",
+      "question": "How far is your nearest bank branch?",
+      "hook": "Using Poisson nearest-neighbour spacing (0",
+      "key_stat": "Using Poisson nearest-neighbour spacing (0.5/√ρ), brick-and-mortar distance jumps 17× from Metro (0.28 km) to Sparse Tribal (4.72 km). Adding Banking Correspondents (BCs) slashes that distance by 70% down to 1.40 km.",
+      "blurb": "Villages → nearest branch distance (OSM network) · Sources: RBI branch master, Census villages.",
+      "parent": "MoneyAtlas",
+      "places": [
+        "IN"
+      ],
+      "tone": "pine",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 198,
+      "slug": "canada-india-remittance-fee",
+      "chunk": 4,
+      "section": "I",
+      "section_name": "Money, finance & ops",
+      "title": "Canada→India Remittance Fee Audit",
+      "question": "What does sending $200 from Canada to India really cost?",
+      "hook": "On a C$200 transfer, total cost spans a 9",
+      "key_stat": "On a C$200 transfer, total cost spans a 9.2× range: 1.68% (low-spread fintech, beats the UN SDG 3% target) up to 15.4% (Big-5 bank wire) — with “zero-fee” apps burying 1.85% inside the FX spread.",
+      "blurb": "Fee + FX spread across providers over time · Sources: World Bank Remittance Prices Worldwide.",
+      "parent": "MoneyAtlas",
+      "places": [
+        "CA",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 199,
+      "slug": "coin-minting-cost",
+      "chunk": 2,
+      "section": "I",
+      "section_name": "Money, finance & ops",
+      "title": "Coin Minting Cost & Seigniorage",
+      "question": "Does a ₹1 coin cost more than ₹1 to make?",
+      "hook": "Yes (₹1.11), yet 15× cheaper than notes",
+      "key_stat": "₹1 coin = ₹1.11 (1.11× face, ₹0.044/yr over 25 yrs); ₹10 = ₹5.54 (+₹4.46); US penny = 3.69×",
+      "blurb": "RBI RTI minting costs, 2019-series alloys, metal price shock simulator, and US Mint FY24 comparisons.",
+      "parent": "MoneyAtlas",
+      "places": [
+        "IN"
+      ],
+      "tone": "pine",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Metal Shock Lab",
+        "Methods"
+      ]
+    },
+    {
+      "num": 200,
+      "slug": "emi-tenure-creep",
+      "chunk": 2,
+      "section": "I",
+      "section_name": "Money, finance & ops",
+      "title": "EMI Tenure Creep Simulator",
+      "question": "When rates rise, how many years get added to your home loan?",
+      "hook": "+250 bps adds +28.6 yrs on ₹50L/20yr",
+      "key_stat": "RBI 2022–23 +250 bps (6.7→9.2%): ₹50L/20yr +28.6 yrs (+₹130.2 L int); ₹1 cr/25yr hits neg. amort.",
+      "blurb": "Closed-form floating-rate amortization simulator showing negative-amortization cliffs and EMI step-up rescues.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "IN"
+      ],
+      "tone": "pine",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Loan Simulator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 261,
+      "slug": "kenya-mpesa-vs-upi-pix-cost",
+      "chunk": 17,
+      "section": "G",
+      "section_name": "Money, finance & ops",
+      "title": "M-Pesa vs. Pix vs. UPI vs. Cards",
+      "question": "Who pays the fee across M-Pesa, Brazil Pix, India UPI, and US cards?",
+      "hook": "On a $50 purchase, total system cost spans 40×: India UPI ($0",
+      "key_stat": "On a $50 purchase, total system cost spans 40×: India UPI ($0.03 taxpayer-subsidized), Brazil Pix ($0.11, 0.22%), Kenya M-Pesa ($0.55, 1.10%), and US credit cards ($1.20, 2.40% merchant MDR).",
+      "blurb": "[Derivative] User fee + merchant MDR + telecom/gov subsidy on a $10, $50 & $200 payment across 4 rails · Sources: Safaricom tariffs, BCB Pix briefs, NPCI/budget, Fed card data.",
+      "parent": "MoneyAtlas",
+      "places": [
+        "KE",
+        "BR",
+        "IN",
+        "US"
+      ],
+      "tone": "plum",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 262,
+      "slug": "remittance-corridor-africa-latam",
+      "chunk": 17,
+      "section": "G",
+      "section_name": "Money, finance & ops",
+      "title": "Africa &amp; LatAm Remittance Fees",
+      "question": "Why do African corridors pay 3× the UN SDG 3% remittance target?",
+      "hook": "Sending $200 ranges 5",
+      "key_stat": "Sending $200 ranges 5.0×: Canada → India (2.15%) clears the UN SDG 3% target, US → Mexico (4.35%) sits mid-pack, while South Africa → SADC (9.05%) and intra-Africa banks (10.70%, 3.6× SDG) face heavy flat fees plus thin FX spreads.",
+      "blurb": "[Derivative] Flat fee + FX spread on $200 across intra-Africa, US→MX, UK→NG, CA→IN corridors · Sources: World Bank Remittance Prices Worldwide summaries.",
+      "parent": "MoneyAtlas",
+      "places": [
+        "ZA",
+        "NG",
+        "KE",
+        "MX",
+        "US"
+      ],
+      "tone": "teal",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 263,
+      "slug": "credit-card-rewards-reverse-subsidy",
+      "chunk": 17,
+      "section": "G",
+      "section_name": "Money, finance & ops",
+      "title": "Credit-Card Rewards Reverse Subsidy",
+      "question": "Do cash and debit shoppers secretly pay for credit-card airline miles?",
+      "hook": "Under uncapped 2",
+      "key_stat": "Under uncapped 2.4% merchant MDR passed into uniform shelf prices (50% card share → +1.20% shelf price), a $20k/yr cash/debit shopper pays −$240/yr, while a 1.8% rewards cardholder nets +$120/yr ($360/yr gap). Under EU 0.3% caps, cash loss shrinks to −$30/yr.",
+      "blurb": "[Derivative] Merchant interchange (1.5–3%) passed into retail price minus reward rebates by income/payment tier · Sources: Federal Reserve/BoC/EU interchange cap studies.",
+      "parent": "MoneyAtlas",
+      "places": [
+        "US",
+        "CA",
+        "EU",
+        "IN"
+      ],
+      "tone": "bronze",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 264,
+      "slug": "mortgage-prepayment-vs-rate-hike",
+      "chunk": 17,
+      "section": "G",
+      "section_name": "Money, finance & ops",
+      "title": "Mortgage Extra-EMI Prepayment Math",
+      "question": "How much does one extra EMI a year shave off a 20-year home loan?",
+      "hook": "On a 20-year loan at 8",
+      "key_stat": "On a 20-year loan at 8.5%, paying just +1 extra EMI per year cuts tenure by 3.25 years (finishing in 16.8 yrs) and erases 19.0% of lifetime interest. +2 extra EMIs/yr cuts 5.58 years.",
+      "blurb": "[Derivative] Month-by-month amortisation comparing 1 extra payment/yr or +5% step-up across 6%–10% rates · Sources: Standard amortisation formula.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "IN",
+        "CA",
+        "US",
+        "GB"
+      ],
+      "tone": "pine",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 265,
+      "slug": "argentina-inflation-note-half-life",
+      "chunk": 17,
+      "section": "G",
+      "section_name": "Money, finance & ops",
+      "title": "Banknote Purchasing-Power Half-Life",
+      "question": "How fast does inflation cut a country's largest banknote in half?",
+      "hook": "Using exact compounding t₁/₂ = ln(2)/ln(1+π), a banknote lasts 28",
+      "key_stat": "Using exact compounding t₁/₂ = ln(2)/ln(1+π), a banknote lasts 28.1 years at 2.5% CPI and 12.9 years at 5.5% — but collapses to 21 months at 50% and just 10.5 months at 120% (leaving 1.9% value after 5 years).",
+      "blurb": "[Derivative] Half-life $t_{1/2} = \\ln(2)/\\ln(1+\\pi)$ + wallet notes needed for one grocery basket (AR, TR, IN, US) · Sources: World Bank/IMF CPI annual rates, denomination specs.",
+      "parent": "MoneyAtlas",
+      "places": [
+        "AR",
+        "IN",
+        "US",
+        "GLOBAL"
+      ],
+      "tone": "terra",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 266,
+      "slug": "shrinkflation-unit-price-audit",
+      "chunk": 17,
+      "section": "G",
+      "section_name": "Money, finance & ops",
+      "title": "Shrinkflation Unit-Price Audit",
+      "question": "How much hidden inflation hides in shrinking packets at the same price?",
+      "hook": "Because 1/(1−s) − 1 > s, shrinking a pack looks smaller than the real price hike: 100 g → 85 g (",
+      "key_stat": "Because 1/(1−s) − 1 > s, shrinking a pack looks smaller than the real price hike: 100 g → 85 g (−15%) at the same sticker equals +17.6% unit inflation; −20% weight equals +25%; and −25% sheets equals +33.3%.",
+      "blurb": "[Original] Effective unit-price rise $(w_0/w_1 - 1)$ when a pack shrinks 10%–25% + nominal price shift · Sources: ONS/BLS/published grocery shrinkflation examples.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "IN",
+        "GB",
+        "US"
+      ],
+      "tone": "indigo",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 267,
+      "slug": "bond-duration-rate-shock-cliff",
+      "chunk": 17,
+      "section": "G",
+      "section_name": "Money, finance & ops",
+      "title": "Bond Duration Rate-Shock Cliff",
+      "question": "Why does a \"safe\" 20-year bond drop ~25% when interest rates rise 2%?",
+      "hook": "When yields jump +2",
+      "key_stat": "When yields jump +2.0 percentage points (3% → 5%), 2-year bonds dip just -3.7% — while 10-year notes drop -15.4%, 20-year bonds plunge -24.9%, and 30-year bonds lose -30.7% of mark-to-market value despite zero credit default.",
+      "blurb": "[Original] Exact present-value price curve + modified duration & convexity across 2/5/10/20/30-yr maturities · Sources: Standard bond pricing math.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "US",
+        "CA",
+        "IN",
+        "EU"
+      ],
+      "tone": "ochre",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 268,
+      "slug": "airline-mileage-bank-float",
+      "chunk": 17,
+      "section": "G",
+      "section_name": "Money, finance & ops",
+      "title": "Airline Mileage-Bank Float",
+      "question": "Are big airlines actually loyalty-program banks that fly planes on the side?",
+      "hook": "Selling 400B miles/yr to co-brand card banks at 1",
+      "key_stat": "Selling 400B miles/yr to co-brand card banks at 1.6¢ yields $6.4B revenue. With 12% unredeemed breakage and 0.75¢ seat cost, the loyalty unit earns $3.76B (58.8% gross margin) — dwarfing typical 3%–8% airline flying margins.",
+      "blurb": "[Original] Deferred loyalty liability ÷ market cap & annual mileage cash inflow vs passenger operating margin · Sources: Public 10-K/annual report airline loyalty disclosures.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "US",
+        "CA",
+        "GB"
+      ],
+      "tone": "plum",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 269,
+      "slug": "pension-dependency-crossover-clock",
+      "chunk": 17,
+      "section": "G",
+      "section_name": "Money, finance & ops",
+      "title": "Pension Dependency Crossover Clock",
+      "question": "When does each country drop below 2 workers per retiree?",
+      "hook": "Dropping below 2 workers per retiree triggers a 25% payroll tax just to fund a 50% pay-as-you-go",
+      "key_stat": "Dropping below 2 workers per retiree triggers a 25% payroll tax just to fund a 50% pay-as-you-go pension. Japan (1.8, crossed ~2021) is already there (27.8% implied tax), followed by Germany (2031), Korea (2033), Canada (2038), China (2042), India (2070), and Nigeria (2095) — a 74-year demographic spread.",
+      "blurb": "[Original] Cohort-aging ratio (20–64 ÷ 65+) projection & implied PAYG tax rate across KR, JP, DE, CN, CA, IN, NG · Sources: UN World Population Prospects published medians.",
+      "parent": "WorldSim",
+      "places": [
+        "KR",
+        "JP",
+        "DE",
+        "CN",
+        "CA",
+        "IN",
+        "NG"
+      ],
+      "tone": "teal",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 270,
+      "slug": "sovereign-debt-r-minus-g-clock",
+      "chunk": 17,
+      "section": "G",
+      "section_name": "Money, finance & ops",
+      "title": "Sovereign Debt r − g Dynamics",
+      "question": "At what interest rate does a country's debt ratio stop stabilizing?",
+      "hook": "Starting at 100% debt/GDP (zero primary balance): when r < g (4% vs 6%), debt self-heals to 82",
+      "key_stat": "Starting at 100% debt/GDP (zero primary balance): when r < g (4% vs 6%), debt self-heals to 82.7% in 10 yrs. Flipping to a rate shock (r=7%, g=2%) demands a +4.90% GDP primary surplus just to stand still — otherwise debt compounds to 161.4%.",
+      "blurb": "[Original] Debt dynamics $\\Delta d = (r-g)/(1+g) \\cdot d - pb$ grid showing required primary surplus · Sources: IMF WEO fiscal monitor baselines.",
+      "parent": "WorldSim",
+      "places": [
+        "JP",
+        "US",
+        "GB",
+        "FR",
+        "IN",
+        "BR"
+      ],
+      "tone": "bronze",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    }
+  ]
+}

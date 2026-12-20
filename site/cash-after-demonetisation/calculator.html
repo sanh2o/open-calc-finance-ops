@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Metric View · Cash After Demonetisation</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap"><section class="hero" style="padding-bottom:0"><div class="kicker">Interactive Chart Switcher</div><h1>Compare nominal rupees against GDP-normalized share</h1></section>
+<div class="calc"><aside class="card side">
+<div class="ctl"><label for="sel-m">Metric</label><select id="sel-m"><option value="ratio">CiC / GDP (%)</option><option value="nominal">Nominal CiC (₹ lakh cr)</option></select></div>
+<div class="ctl"><label>Baseline FY <span class="v" id="l-b"></span></label><select id="sel-b"></select></div>
+</aside><section><div class="kpis" id="calc-kpis" style="margin-bottom:16px"></div><div class="card panel"><h3 id="c-title">Selected trajectory</h3><div id="chart-c"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, renderChrome } from './js/kit.js';
+import { computeRatios } from './js/model.js';
+renderChrome({ brandMain: 'Cash After Demonetisation', brandSub: 'RBI CiC / GDP · FY12–FY25', repo: 'https://github.com/sanh2o/open-calc-finance-ops', tabs: [['home','index.html','Overview'],['calc','calculator.html','Metric View'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM analysis</span>' });
+const data = await (await fetch('./data/cic.json')).json();
+const rows = computeRatios(data.series);
+const sm = document.getElementById('sel-m'), sb = document.getElementById('sel-b');
+rows.slice(0, 6).forEach((r) => { const o = document.createElement('option'); o.value = r.fy; o.textContent = r.fy; if (r.fy==='FY16') o.selected = true; sb.appendChild(o); });
+function render() {
+  const mode = sm.value, baseFy = sb.value;
+  document.getElementById('l-b').textContent = baseFy;
+  history.replaceState(null, '', `?${new URLSearchParams({ mode, base: baseFy })}`);
+  const base = rows.find((r) => r.fy === baseFy) || rows[2], last = rows[rows.length - 1];
+  const val = (r) => mode === 'ratio' ? r.ratioPct : r.cic_lcr;
+  const diff = val(last) - val(base);
+  document.getElementById('calc-kpis').innerHTML = `<div class="kpi"><b>${val(base).toFixed(2)}${mode==='ratio'?'%':' L cr'}</b><span>${baseFy} baseline</span></div><div class="kpi warn"><b>${val(last).toFixed(2)}${mode==='ratio'?'%':' L cr'}</b><span>FY25 latest</span></div><div class="kpi ${diff>0?'bad':'good'}"><b>${diff>0?'+':''}${diff.toFixed(2)}${mode==='ratio'?' pp':' L cr'}</b><span>Change vs ${baseFy}</span></div><div class="kpi"><b>${(last.cic_lcr/base.cic_lcr).toFixed(2)}×</b><span>Nominal growth</span></div>`;
+  const host = clear(document.getElementById('chart-c')), W = 560, H = 190, vals = rows.map(val);
+  const sx = scale(0, rows.length-1, 40, W-26), sy = scale(Math.min(...vals)*0.9, Math.max(...vals)*1.08, H-30, 16);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  rows.forEach((r, i) => { const v = val(r), h = H-30-sy(v); svg('rect',{x:sx(i)-14,y:sy(v),width:28,height:h,rx:2,fill:r.fy===baseFy?COL.sage:COL.indigo},g); text(g, sx(i), H-10, r.fy, {'text-anchor':'middle','font-size':9}); });
+}
+[sm, sb].forEach((el) => el.addEventListener('input', render));
+render();
+</script></body></html>

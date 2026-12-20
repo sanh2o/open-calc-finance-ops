@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BC Lab · Bank Branch Deserts</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap"><section class="hero" style="padding-bottom:0"><div class="kicker">Interactive Access Overlay</div><h1>Toggle Banking Correspondents to see spatial impact</h1></section>
+<div class="calc"><aside class="card side">
+<div class="ctl"><label for="sel-b">Include BC agents?</label><select id="sel-b"><option value="1">Yes (Branch + BC)</option><option value="0">No (Branch only)</option></select></div>
+</aside><section><div class="kpis" id="calc-kpis" style="margin-bottom:16px"></div><div class="card panel"><h3>Expected distance across settlement tiers (km)</h3><div id="chart-c"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, renderChrome } from './js/kit.js';
+import { summarizeTiers } from './js/model.js';
+renderChrome({ brandMain: 'Bank Branch Deserts', brandSub: 'Branches vs. BC agents', repo: 'https://github.com/sanh2o/open-calc-finance-ops', tabs: [['home','index.html','Overview'],['calc','calculator.html','BC Lab'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+const data = await (await fetch('./data/banking.json')).json();
+const sb = document.getElementById('sel-b');
+function render() {
+  const bc = sb.value === '1';
+  history.replaceState(null, '', `?${new URLSearchParams({ bc: sb.value })}`);
+  const rows = summarizeTiers(data.tiers, { includeBc: bc });
+  document.getElementById('calc-kpis').innerHTML = rows.map((r) => `<div class="kpi ${r.withBcDistKm<=1.5?'good':'bad'}"><b>${r.withBcDistKm.toFixed(2)} km</b><span>${r.name.split(' ')[0]}</span></div>`).join('');
+  const host = clear(document.getElementById('chart-c')), W = 560, H = 180, sx = scale(0, 5.5, 185, W-50);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  rows.forEach((r, i) => { const y = 16 + i*38; text(g, 178, y+18, r.name.split(' District')[0], {'text-anchor':'end','font-size':11.5}); svg('rect',{x:185,y:y+4,width:sx(r.withBcDistKm)-185,height:22,rx:3,fill:r.withBcDistKm<=1.5?COL.sage:COL.terra},g); text(g, sx(r.withBcDistKm)+5, y+19, `${r.withBcDistKm.toFixed(2)} km`, {class:'lbl'}); });
+}
+sb.addEventListener('input', render);
+render();
+</script></body></html>

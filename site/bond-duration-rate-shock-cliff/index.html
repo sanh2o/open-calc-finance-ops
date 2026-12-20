@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bond Duration Rate-Shock Cliff</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #267 · Fixed Income · Original (US/CA/IN/EU)</div><h1>Why does a “safe” 20-year bond drop ~25% when interest rates rise 2%?</h1><p class="thesis" id="thesis">Computing baseline...</p></section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Mark-to-market price drop (%) on a +2.0 pp yield jump (3% → 5%)</h3><div id="chart"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Maturity ladder</h3><a class="small" href="calculator.html">Slide yield hike &amp; starting coupon →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Bond Duration Shock', brandSub: 'Price Drop vs Maturity &amp; Yield', repo: 'https://github.com/sanh2o/open-calc-finance-ops', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative open-data parameters</span><span>MIT License</span>' });
+import { shockImpact } from './js/model.js';
+const data = await (await fetch('./data/bonds.json')).json();
+const rows=data.maturities.map(m=>shockImpact(data,m));
+document.getElementById('thesis').innerHTML = `On a <strong>+2 pp yield shock (3% → 5%)</strong>, zero default risk doesn’t stop price loss: <strong>2-yr dips ${rows[0].dropPct.toFixed(1)}%</strong>, <strong>20-yr drops ${rows[3].dropPct.toFixed(1)}%</strong>, and <strong>30-yr plunges ${rows[4].dropPct.toFixed(1)}%</strong>.`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${rows[0].dropPct.toFixed(1)}%</b><span>2-yr bond</span></div><div class="kpi warn"><b>${rows[2].dropPct.toFixed(1)}%</b><span>10-yr bond</span></div><div class="kpi bad"><b>${rows[3].dropPct.toFixed(1)}%</b><span>20-yr bond</span></div><div class="kpi bad"><b>${rows[4].dropPct.toFixed(1)}%</b><span>30-yr bond</span></div>`;
+const W=680,H=205,sx=scale(0,36,120,W-65),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},document.getElementById('chart'));
+rows.forEach((r,i)=>{const y=14+i*36,d=-r.dropPct;text(g,112,y+17,`${r.years}-yr bond`,{'text-anchor':'end','font-size':11.5});svg('rect',{x:120,y:y+3,width:Math.max(3,sx(d)-120),height:20,rx:3,fill:d>20?COL.terra:d>10?COL.ochre:COL.teal},g);text(g,sx(d)+6,y+18,`−${d.toFixed(1)}% (P=${r.p1.toFixed(1)})`,{class:'lbl'});});
+document.getElementById('tbl').innerHTML=`<thead><tr><th>Maturity</th><th class="num">Price (5%)</th><th class="num">Drop %</th><th class="num">Eff. Dur.</th></tr></thead><tbody>`+rows.map(r=>`<tr><td>${r.years} yrs</td><td class="num">${r.p1.toFixed(2)}</td><td class="num">${r.dropPct.toFixed(1)}%</td><td class="num">${r.effDur.toFixed(1)}</td></tr>`).join('')+`</tbody>`;
+</script></body></html>

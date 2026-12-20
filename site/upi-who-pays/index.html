@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Who Pays for Free UPI?</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #195 · Payment-Rail Economics</div><h1>Who pays for India’s “free” UPI payment?</h1><p class="thesis">In FY25, UPI processed <strong>185.8 billion transactions</strong> while the budget subsidy fell to <strong>₹1,500 cr (₹0.08/txn)</strong>. At an illustrative ₹1.25/txn rail cost, <strong>over 93% (₹21,725 cr)</strong> is cross-subsidized by banks and PSPs.</p></section>
+<div class="kpis" id="hero-kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Total ecosystem cost (@ ₹1.25/txn) vs. govt zero-MDR subsidy (₹ crore)</h3><div id="chart-upi"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">FY20–FY25 UPI economics ledger</h3><a class="small" href="calculator.html">Test unit-cost &amp; MDR scenarios →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, fmt, svg, text, scale, hover, renderChrome } from './js/kit.js';
+import { upiEconomics } from './js/model.js';
+renderChrome({ brandMain: 'Who Pays for UPI?', brandSub: 'Zero-MDR Economics', repo: 'https://github.com/sanh2o/open-calc-finance-ops', tabs: [['home','index.html','Overview'],['calc','calculator.html','MDR Lab'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>NPCI volumes · Union Budget incentives</span><span>MIT License</span>' });
+const data = await (await fetch('./data/upi.json')).json();
+const rows = data.years.map((y) => ({ y, e: upiEconomics(y, { costPerTxnRs: 1.25 }) }));
+const fy25 = rows[rows.length-1];
+document.getElementById('hero-kpis').innerHTML = `<div class="kpi"><b>185.8B</b><span>FY25 UPI transactions</span></div><div class="kpi warn"><b>₹${fy25.e.subsidyPerTxnRs.toFixed(2)}</b><span>FY25 govt subsidy / txn</span></div><div class="kpi bad"><b>₹${fmt.n(fy25.e.uncoveredCr)} cr</b><span>Uncovered gap (@ ₹1.25/txn)</span></div><div class="kpi good"><b>${(fy25.e.coveragePct*100).toFixed(1)}%</b><span>Share covered by subsidy</span></div>`;
+const W = 680, H = 230, mx = Math.max(...rows.map((r) => r.e.totalCostCr)) * 1.15;
+const sx = scale(0, rows.length, 64, W - 20), sy = scale(0, mx, H - 30, 16);
+const s = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart-upi'));
+rows.forEach(({ y, e }, i) => {
+  const cx = sx(i + 0.5);
+  const b1 = svg('rect', { x: cx - 22, y: sy(e.totalCostCr), width: 20, height: H - 30 - sy(e.totalCostCr), rx: 3, fill: COL.terra }, s);
+  const b2 = svg('rect', { x: cx + 2, y: sy(y.subsidy_cr), width: 20, height: Math.max(0, H - 30 - sy(y.subsidy_cr)), rx: 3, fill: COL.sage }, s);
+  text(s, cx, H - 10, y.fy, { 'text-anchor': 'middle', class: 'lbl' });
+  hover(b1, `<b>${y.fy} Est. Cost</b><br>₹${fmt.n(e.totalCostCr)} cr`);
+  hover(b2, `<b>${y.fy} Budget Subsidy</b><br>₹${fmt.n(y.subsidy_cr)} cr`);
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>FY</th><th class="num">Txns</th><th class="num">Subsidy</th><th class="num">₹/Txn Sub</th><th class="num">Est. Cost</th><th class="num">Gap</th></tr></thead><tbody>` + rows.map(({y,e}) => `<tr><td>${y.fy}</td><td class="num">${y.txns_b.toFixed(1)}B</td><td class="num">₹${fmt.n(y.subsidy_cr)} cr</td><td class="num">₹${e.subsidyPerTxnRs.toFixed(2)}</td><td class="num">₹${fmt.n(e.totalCostCr)} cr</td><td class="num">₹${fmt.n(e.uncoveredCr)} cr</td></tr>`).join('') + `</tbody>`;
+</script></body></html>

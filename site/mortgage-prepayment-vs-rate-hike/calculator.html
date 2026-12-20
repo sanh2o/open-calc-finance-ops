@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calculator · Mortgage Extra-EMI Prepayment Math</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero" style="padding-bottom:0"><div class="kicker">Amortisation Lab</div><h1>Adjust interest rate % &amp; extra EMIs per year</h1></section>
+<div class="calc"><aside class="card side"><div class="ctl"><label>Interest rate (%) <span class="v" id="l-r"></span></label><input id="r-r" type="range" min="4.5" max="12" step="0.5" value="8.5"></div>
+<div class="ctl"><label>Extra EMIs / year <span class="v" id="l-e"></span></label><input id="r-e" type="range" min="0" max="4" step="1" value="1"></div></aside><section><div class="kpis" id="ck" style="margin-bottom:16px"></div><div class="card panel"><h3>Actual payoff tenure vs. 20 yrs</h3><div id="cc"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Extra-EMI Prepayment', brandSub: 'Years Shaved Off a 20-Yr Loan', repo: 'https://github.com/sanh2o/open-calc-finance-ops', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+import { amortize } from './js/model.js';
+const rr=document.getElementById('r-r'),re=document.getElementById('r-e');
+function render(){const rt=+rr.value,ex=+re.value,b=amortize(100000,rt,20,0),r=amortize(100000,rt,20,ex);document.getElementById('l-r').textContent=`${rt.toFixed(1)}%`;document.getElementById('l-e').textContent=`+${ex} EMI/yr`;
+document.getElementById('ck').innerHTML=`<div class="kpi good"><b>${r.yrs.toFixed(1)} yrs</b><span>Payoff tenure</span></div><div class="kpi good"><b>−${r.yrsSaved.toFixed(1)} yrs</b><span>Time shaved</span></div><div class="kpi"><b>−${(((b.totalInt-r.totalInt)/b.totalInt)*100).toFixed(1)}%</b><span>Interest cut</span></div><div class="kpi"><b>$${Math.round(r.emi)}</b><span>EMI / $100k</span></div>`;
+const h=clear(document.getElementById('cc')),W=560,H=120,sx=scale(0,22,135,W-55),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},h);
+[['Standard',20,COL.terra],[`+${ex} EMI/yr`,r.yrs,COL.teal]].forEach(([l,v,c],i)=>{const y=20+i*44;text(g,127,y+18,l,{'text-anchor':'end','font-size':12});svg('rect',{x:135,y:y+4,width:Math.max(3,sx(v)-135),height:22,rx:3,fill:c},g);text(g,sx(v)+6,y+19,`${v.toFixed(1)} yrs`,{class:'lbl'});});}
+[rr,re].forEach(e=>e.addEventListener('input',render));render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => el.addEventListener('input', sync));
+})();
+</script></body></html>

@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Africa &amp; LatAm Remittance Fees</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #262 · Cross-Border Rails · Derivative (ZA/NG/KE/MX/US)</div><h1>Why do African corridors pay 3× the UN SDG 3% remittance target?</h1><p class="thesis" id="thesis">Computing baseline...</p></section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Total cost (% of $200 sent) vs. UN SDG 3% target</h3><div id="chart"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Corridor comparison</h3><a class="small" href="calculator.html">Slide transfer amount →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Remittance Corridors', brandSub: 'Total Cost vs UN SDG 3% Target', repo: 'https://github.com/sanh2o/open-calc-finance-ops', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative open-data parameters</span><span>MIT License</span>' });
+import { sendCost } from './js/model.js';
+const data = await (await fetch('./data/remit.json')).json();
+const rows=data.corridors.map(c=>sendCost(c,200));
+document.getElementById('thesis').innerHTML = `On a <strong>$200 transfer</strong>, fees span <strong>${(rows[4].totalPct/rows[0].totalPct).toFixed(1)}×</strong> — from <strong>${rows[0].totalPct.toFixed(2)}% (CA→IN)</strong> up to <strong>${rows[4].totalPct.toFixed(2)}% (intra-Africa bank, ${rows[4].vsSdg.toFixed(1)}× SDG 3% goal)</strong>.`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${rows[0].totalPct.toFixed(2)}%</b><span>CA → IN (beats 3%)</span></div><div class="kpi warn"><b>${rows[1].totalPct.toFixed(2)}%</b><span>US → Mexico</span></div><div class="kpi bad"><b>${rows[3].totalPct.toFixed(2)}%</b><span>ZA → SADC</span></div><div class="kpi bad"><b>${rows[4].totalPct.toFixed(2)}%</b><span>Intra-Africa bank</span></div>`;
+const W=680,H=205,sx=scale(0,13,205,W-65),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},document.getElementById('chart'));
+svg('line',{x1:sx(3),x2:sx(3),y1:10,y2:H-16,stroke:COL.teal,'stroke-dasharray':'4,3','stroke-width':2},g);
+rows.forEach((r,i)=>{const y=14+i*36;text(g,196,y+17,r.name,{'text-anchor':'end','font-size':11.5});svg('rect',{x:205,y:y+3,width:Math.max(3,sx(r.totalPct)-205),height:20,rx:3,fill:r.totalPct<=3?COL.teal:r.totalPct<=6?COL.ochre:COL.terra},g);text(g,sx(r.totalPct)+6,y+18,`${r.totalPct.toFixed(2)}% ($${r.totalUsd.toFixed(2)})`,{class:'lbl'});});
+document.getElementById('tbl').innerHTML=`<thead><tr><th>Corridor</th><th class="num">Flat $</th><th class="num">FX %</th><th class="num">Total $</th><th class="num">% of $200</th></tr></thead><tbody>`+rows.map(r=>`<tr><td>${r.name}</td><td class="num">$${r.flat_usd.toFixed(2)}</td><td class="num">${r.fx_pct}%</td><td class="num">$${r.totalUsd.toFixed(2)}</td><td class="num">${r.totalPct.toFixed(2)}%</td></tr>`).join('')+`</tbody>`;
+</script></body></html>

@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Banknote Purchasing-Power Half-Life</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #265 · Inflation Math · Derivative (AR/IN/US/GLOBAL)</div><h1>How fast does inflation cut a country’s largest banknote in half?</h1><p class="thesis" id="thesis">Computing baseline...</p></section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Years before a banknote loses 50% of its buying power</h3><div id="chart"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Decay table</h3><a class="small" href="calculator.html">Slide inflation rate (2–150%) →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Banknote Half-Life', brandSub: 'How Fast Inflation Cuts Cash', repo: 'https://github.com/sanh2o/open-calc-finance-ops', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative open-data parameters</span><span>MIT License</span>' });
+import { halfLife } from './js/model.js';
+const data = await (await fetch('./data/halflife.json')).json();
+const rows=data.regimes.map(x=>({...x,...halfLife(x.cpi_pct)}));
+document.getElementById('thesis').innerHTML = `At <strong>2.5% CPI</strong>, a banknote keeps half its value for <strong>${rows[0].yrs.toFixed(1)} yrs</strong>. At <strong>50%</strong> it halves in <strong>${rows[3].months.toFixed(0)} months</strong>; at <strong>120%</strong> in just <strong>${rows[4].months.toFixed(1)} months</strong>.`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${rows[0].yrs.toFixed(1)} yrs</b><span>2.5% CPI target</span></div><div class="kpi"><b>${rows[1].yrs.toFixed(1)} yrs</b><span>5.5% moderate</span></div><div class="kpi warn"><b>${rows[3].months.toFixed(0)} mo</b><span>50% severe</span></div><div class="kpi bad"><b>${rows[4].months.toFixed(1)} mo</b><span>120% hyper-tier</span></div>`;
+const W=680,H=205,sx=scale(0,32,185,W-65),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},document.getElementById('chart'));
+rows.forEach((r,i)=>{const y=14+i*36;text(g,176,y+17,r.name,{'text-anchor':'end','font-size':11.5});svg('rect',{x:185,y:y+3,width:Math.max(3,sx(r.yrs)-185),height:20,rx:3,fill:r.yrs<2?COL.terra:r.yrs<8?COL.ochre:COL.teal},g);text(g,sx(r.yrs)+6,y+18,`${r.yrs<2?r.months.toFixed(1)+' mo':r.yrs.toFixed(1)+' yrs'}`,{class:'lbl'});});
+document.getElementById('tbl').innerHTML=`<thead><tr><th>Regime</th><th class="num">CPI/yr</th><th class="num">Half-life</th><th class="num">Left @ 5 yrs</th></tr></thead><tbody>`+rows.map(r=>`<tr><td>${r.name}</td><td class="num">${r.cpiPct}%</td><td class="num">${r.yrs<2?r.months.toFixed(1)+' mo':r.yrs.toFixed(1)+' yrs'}</td><td class="num">${r.pctLeft5Yr.toFixed(1)}%</td></tr>`).join('')+`</tbody>`;
+</script></body></html>

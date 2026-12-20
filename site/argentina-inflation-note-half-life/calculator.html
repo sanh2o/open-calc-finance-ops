@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calculator · Banknote Purchasing-Power Half-Life</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero" style="padding-bottom:0"><div class="kicker">Half-Life Lab</div><h1>Slide annual CPI inflation (2%–150%)</h1></section>
+<div class="calc"><aside class="card side"><div class="ctl"><label>Annual inflation (%) <span class="v" id="l-c"></span></label><input id="r-c" type="range" min="2" max="150" step="1" value="25"></div></aside><section><div class="kpis" id="ck" style="margin-bottom:16px"></div><div class="card panel"><h3>Purchasing power remaining after 1–5 years (%)</h3><div id="cc"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Banknote Half-Life', brandSub: 'How Fast Inflation Cuts Cash', repo: 'https://github.com/sanh2o/open-calc-finance-ops', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+import { halfLife } from './js/model.js';
+const rc=document.getElementById('r-c');
+function render(){const c=+rc.value,r=halfLife(c);document.getElementById('l-c').textContent=`${c}%/yr`;
+document.getElementById('ck').innerHTML=`<div class="kpi ${r.yrs<3?'bad':'good'}"><b>${r.yrs<2?r.months.toFixed(1)+' mo':r.yrs.toFixed(1)+' yrs'}</b><span>Half-life</span></div><div class="kpi warn"><b>${r.pctLeft5Yr.toFixed(1)}%</b><span>Left after 5 yrs</span></div><div class="kpi"><b>${(100/Math.max(0.1,r.pctLeft5Yr)).toFixed(1)}×</b><span>Notes needed @ 5 y</span></div><div class="kpi"><b>${c}%</b><span>Annual CPI</span></div>`;
+const h=clear(document.getElementById('cc')),W=560,H=180,sx=scale(0,100,110,W-55),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},h);
+[1,2,3,4,5].forEach((yr,i)=>{const v=(1/Math.pow(1+c/100,yr))*100,y=12+i*32;text(g,102,y+16,`Year ${yr}`,{'text-anchor':'end','font-size':11.5});svg('rect',{x:110,y:y+3,width:Math.max(3,sx(v)-110),height:18,rx:3,fill:v<50?COL.terra:COL.teal},g);text(g,sx(v)+6,y+17,`${v.toFixed(1)}%`,{class:'lbl'});});}
+rc.addEventListener('input',render);render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => el.addEventListener('input', sync));
+})();
+</script></body></html>

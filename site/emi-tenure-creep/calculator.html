@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Loan Simulator · EMI Tenure Creep</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap"><section class="hero" style="padding-bottom:0"><div class="kicker">Interactive Rate-Hike &amp; EMI Step-Up Simulator</div><h1>See how a small EMI step-up rescues your loan tenure</h1></section>
+<div class="calc"><aside class="card side">
+<div class="ctl"><label for="sel-p">Loan preset</label><select id="sel-p"></select></div>
+<div class="ctl"><label>Rate hike (bps) <span class="v" id="l-h"></span></label><input id="r-h" type="range" min="0" max="350" step="25" value="250"></div>
+<div class="ctl"><label>Voluntary EMI step-up <span class="v" id="l-e"></span></label><input id="r-e" type="range" min="0" max="25" step="1" value="0"></div>
+</aside><section><div class="kpis" id="calc-kpis" style="margin-bottom:16px"></div><div class="card panel"><h3>Added years vs. rate hike (0–350 bps)</h3><div id="chart-t"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, fmt, svg, text, scale, clear, renderChrome } from './js/kit.js';
+import { tenureCreep } from './js/model.js';
+renderChrome({ brandMain: 'EMI Tenure Creep', brandSub: 'Loan Physics', repo: 'https://github.com/sanh2o/open-calc-finance-ops', tabs: [['home','index.html','Overview'],['calc','calculator.html','Loan Simulator'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Exact amortization</span>' });
+const data = await (await fetch('./data/rates.json')).json();
+const sel = document.getElementById('sel-p'), rh = document.getElementById('r-h'), re = document.getElementById('r-e');
+data.presets.forEach((p) => { const o = document.createElement('option'); o.value = p.id; o.textContent = p.name; sel.appendChild(o); });
+sel.addEventListener('change', () => { rh.value = data.presets.find((x) => x.id === sel.value).hike_bps; render(); });
+function render() {
+  const p = data.presets.find((x) => x.id === sel.value) || data.presets[0];
+  const hike = +rh.value, step = +re.value;
+  document.getElementById('l-h').textContent = `+${hike} bps`;
+  document.getElementById('l-e').textContent = `+${step}% EMI`;
+  history.replaceState(null, '', `?${new URLSearchParams({ p: p.id, h: String(hike), e: String(step) })}`);
+  const c = tenureCreep({ principal: p.principal, years: p.years, r0Pct: p.r0, hikeBps: hike, elapsedMonths: 12, extraEmiPct: step });
+  document.getElementById('calc-kpis').innerHTML = `<div class="kpi ${c.negAmort||c.addedYears>5?'bad':'good'}"><b>${c.negAmort?'∞':'+'+c.addedYears.toFixed(1)+' yrs'}</b><span>Tenure change</span></div><div class="kpi warn"><b>${c.negAmort?'∞':'₹'+(c.extraInterest/1e5).toFixed(1)+' L'}</b><span>Extra interest</span></div><div class="kpi"><b>₹${fmt.in(c.emiNew)}</b><span>Active monthly EMI</span></div><div class="kpi"><b>${c.rNewPct.toFixed(2)}%</b><span>New interest rate</span></div>`;
+  const host = clear(document.getElementById('chart-t')), pts = [];
+  for (let b = 0; b <= 350; b += 25) { const r = tenureCreep({ principal: p.principal, years: p.years, r0Pct: p.r0, hikeBps: b, elapsedMonths: 12, extraEmiPct: step }); pts.push([b, r.negAmort ? 30 : Math.min(30, Math.max(-5, r.addedYears))]); }
+  const W = 560, H = 210, sx = scale(0, 350, 48, W-16), sy = scale(-5, 30, H-30, 16);
+  const s = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  svg('line', { x1: 48, x2: W-16, y1: sy(0), y2: sy(0), stroke: COL.slate, 'stroke-dasharray': '3,3' }, s);
+  svg('path', { d: pts.map(([b, y], i) => `${i===0?'M':'L'}${sx(b)},${sy(y)}`).join(' '), fill: 'none', stroke: COL.terra, 'stroke-width': 2.5 }, s);
+  svg('circle', { cx: sx(hike), cy: sy(c.negAmort?30:Math.min(30,Math.max(-5,c.addedYears))), r: 5, fill: COL.teal }, s);
+  [0,100,200,300].forEach((b) => text(s, sx(b), H-10, `+${b}`, {'text-anchor':'middle', class:'lbl'}));
+}
+[rh, re].forEach((el) => el.addEventListener('input', render));
+render();
+</script></body></html>

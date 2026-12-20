@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shrinkflation Unit-Price Audit</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #266 · Hidden Inflation · Original (IN/GB/US)</div><h1>How much hidden inflation hides in shrinking packets at the same price?</h1><p class="thesis" id="thesis">Computing baseline...</p></section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>True unit-price jump (%) behind flat or +5% sticker prices</h3><div id="chart"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Example pack audit</h3><a class="small" href="calculator.html">Slide pack shrink &amp; sticker Δ →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Shrinkflation Audit', brandSub: 'Hidden Rise in Shrinking Packs', repo: 'https://github.com/sanh2o/open-calc-finance-ops', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative open-data parameters</span><span>MIT License</span>' });
+import { hiddenInflation } from './js/model.js';
+const data = await (await fetch('./data/shrink.json')).json();
+const rows=data.items.map(i=>({...i,...hiddenInflation(i.w0,i.w1,i.p0,i.p1)}));
+document.getElementById('thesis').innerHTML = `Flat stickers hide steep convexity: <strong>−15% weight</strong> equals <strong>+${rows[0].effPct.toFixed(1)}% unit price</strong>; <strong>−20% weight</strong> equals <strong>+${rows[1].effPct.toFixed(0)}%</strong>; <strong>−25% sheets</strong> equals <strong>+${rows[3].effPct.toFixed(1)}%</strong>.`;
+document.getElementById('kpis').innerHTML = `<div class="kpi warn"><b>+${rows[0].effPct.toFixed(1)}%</b><span>100→85 g (flat $)</span></div><div class="kpi bad"><b>+${rows[1].effPct.toFixed(0)}%</b><span>80→64 g (flat $)</span></div><div class="kpi bad"><b>+${rows[2].effPct.toFixed(1)}%</b><span>125→100 g (+5% $)</span></div><div class="kpi bad"><b>+${rows[3].effPct.toFixed(1)}%</b><span>200→150 shts</span></div>`;
+const W=680,H=190,sx=scale(0,40,210,W-65),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},document.getElementById('chart'));
+rows.forEach((r,i)=>{const y=16+i*40;text(g,202,y+17,r.name,{'text-anchor':'end','font-size':11.5});svg('rect',{x:210,y:y+3,width:Math.max(3,sx(r.effPct)-210),height:20,rx:3,fill:COL.terra},g);text(g,sx(r.effPct)+6,y+18,`+${r.effPct.toFixed(1)}% unit price`,{class:'lbl'});});
+document.getElementById('tbl').innerHTML=`<thead><tr><th>Item</th><th class="num">Weight Cut</th><th class="num">Sticker Δ</th><th class="num">True Unit Δ</th></tr></thead><tbody>`+rows.map(r=>`<tr><td>${r.name}</td><td class="num">−${r.weightCutPct.toFixed(0)}%</td><td class="num">+${r.nominalPct.toFixed(0)}%</td><td class="num">+${r.effPct.toFixed(1)}%</td></tr>`).join('')+`</tbody>`;
+</script></body></html>

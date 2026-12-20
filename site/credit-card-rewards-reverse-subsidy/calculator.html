@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calculator · Credit-Card Rewards Reverse Subsidy</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero" style="padding-bottom:0"><div class="kicker">Interchange Redistribution Lab</div><h1>Adjust merchant interchange % &amp; pass-through</h1></section>
+<div class="calc"><aside class="card side"><div class="ctl"><label>Merchant MDR (%) <span class="v" id="l-m"></span></label><input id="r-m" type="range" min="0.2" max="3.5" step="0.1" value="2.4"></div>
+<div class="ctl"><label>Card rewards (%) <span class="v" id="l-r"></span></label><input id="r-r" type="range" min="0" max="3.0" step="0.2" value="1.8"></div></aside><section><div class="kpis" id="ck" style="margin-bottom:16px"></div><div class="card panel"><h3>Annual net impact on $20k spend</h3><div id="cc"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Rewards Reverse Subsidy', brandSub: 'Who Pays for Airline Miles?', repo: 'https://github.com/sanh2o/open-calc-finance-ops', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+import { netTransfer } from './js/model.js';
+const data = await (await fetch('./data/ccsubsidy.json')).json();
+const rm=document.getElementById('r-m'),rr=document.getElementById('r-r');
+function render(){const m=+rm.value,rw=+rr.value,r=netTransfer(data,{mdrPct:m,rewardsPct:rw});document.getElementById('l-m').textContent=`${m.toFixed(1)}%`;document.getElementById('l-r').textContent=`${rw.toFixed(1)}%`;
+document.getElementById('ck').innerHTML=`<div class="kpi warn"><b>+${r.retailLiftPct.toFixed(2)}%</b><span>Uniform price lift</span></div><div class="kpi bad"><b>−$${Math.abs(r.cashNetUsd).toFixed(0)}</b><span>Cash/debit net</span></div><div class="kpi ${r.cardNetUsd>=0?'good':'bad'}"><b>${r.cardNetUsd>=0?'+':''}$${r.cardNetUsd.toFixed(0)}</b><span>Rewards card net</span></div><div class="kpi"><b>$${r.gapUsd.toFixed(0)}</b><span>Transfer wedge</span></div>`;
+const h=clear(document.getElementById('cc')),W=560,H=120,sx=scale(-400,400,145,W-55),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},h);
+svg('line',{x1:sx(0),x2:sx(0),y1:10,y2:110,stroke:COL.indigo,'stroke-dasharray':'4,3'},g);
+[['Cash/Debit',r.cashNetUsd,COL.terra],['Rewards Card',r.cardNetUsd,r.cardNetUsd>=0?COL.teal:COL.ochre]].forEach(([l,v,c],i)=>{const y=20+i*44,x0=Math.min(sx(0),sx(v)),w=Math.max(3,Math.abs(sx(v)-sx(0)));text(g,137,y+18,l,{'text-anchor':'end','font-size':12});svg('rect',{x:x0,y:y+4,width:w,height:22,rx:3,fill:c},g);text(g,sx(v)+(v<0?-6:6),y+19,`${v>=0?'+':''}$${v.toFixed(0)}`,{'text-anchor':v<0?'end':'start',class:'lbl'});});}
+[rm,rr].forEach(e=>e.addEventListener('input',render));render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => el.addEventListener('input', sync));
+})();
+</script></body></html>

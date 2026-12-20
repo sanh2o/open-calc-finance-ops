@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sovereign Debt r − g Dynamics</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #270 · Macro Dynamics · Original (JP/US/GB/FR/IN/BR)</div><h1>At what interest rate does a country’s debt ratio stop stabilizing?</h1><p class="thesis" id="thesis">Computing baseline...</p></section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>10-year debt/GDP trajectory from 100% (zero primary balance)</h3><div id="chart"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Stabilizing surplus table</h3><a class="small" href="calculator.html">Slide r, g &amp; primary balance →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Sovereign Debt r − g', brandSub: 'Interest vs Growth Stabilizer', repo: 'https://github.com/sanh2o/open-calc-finance-ops', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative open-data parameters</span><span>MIT License</span>' });
+import { debtStep, project10Yr } from './js/model.js';
+const data = await (await fetch('./data/debt.json')).json();
+const rows=data.cases.map(c=>({...c,...debtStep(100,c.r,c.g,0),path:project10Yr(100,c.r,c.g,0)}));
+document.getElementById('thesis').innerHTML = `From <strong>100% debt/GDP</strong>, flipping <strong>r &lt; g (4% vs 6%)</strong> to <strong>r &gt; g (7% vs 2%)</strong> swings the 10-year path from <strong>${rows[0].path[10].toFixed(0)}% (self-healing)</strong> to <strong>${rows[3].path[10].toFixed(0)}% (needs +${rows[3].reqPrimaryBal.toFixed(1)}% GDP surplus)</strong>.`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${rows[0].path[10].toFixed(0)}%</b><span>r=4%, g=6% (10 yr)</span></div><div class="kpi"><b>100%</b><span>r=g knife edge</span></div><div class="kpi warn"><b>${rows[2].path[10].toFixed(0)}%</b><span>r=5%, g=3% (10 yr)</span></div><div class="kpi bad"><b>${rows[3].path[10].toFixed(0)}%</b><span>r=7%, g=2% (10 yr)</span></div>`;
+const W=680,H=200,sx=scale(0,10,50,W-50),sy=scale(70,175,H-28,16),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},document.getElementById('chart'));
+[[rows[0],COL.teal],[rows[1],COL.indigo],[rows[2],COL.ochre],[rows[3],COL.terra]].forEach(([r,col])=>{svg('path',{d:r.path.map((v,i)=>`${i===0?'M':'L'}${sx(i).toFixed(1)},${sy(v).toFixed(1)}`).join(' '),fill:'none',stroke:col,'stroke-width':2.5},g);text(g,W-46,sy(r.path[10])+4,`${r.path[10].toFixed(0)}%`,{'text-anchor':'start','font-size':10,fill:col});});
+document.getElementById('tbl').innerHTML=`<thead><tr><th>Regime</th><th class="num">Req. PB %</th><th class="num">10-yr Debt %</th></tr></thead><tbody>`+rows.map(r=>`<tr><td>${r.name}</td><td class="num">${r.reqPrimaryBal>=0?'+':''}${r.reqPrimaryBal.toFixed(2)}%</td><td class="num">${r.path[10].toFixed(1)}%</td></tr>`).join('')+`</tbody>`;
+</script></body></html>

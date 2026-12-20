@@ -1,0 +1,1 @@
+{"schema":"bond-duration-v1","sources":{"basis":"Exact discounted cash-flow bond price across maturities (par 100, 3.0% annual coupon, +2.0 pp yield shock)"},"base_yield_pct":3.0,"coupon_pct":3.0,"shock_pp":2.0,"maturities":[2,5,10,20,30]}

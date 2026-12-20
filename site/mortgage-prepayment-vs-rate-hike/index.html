@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mortgage Extra-EMI Prepayment Math</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #264 · Household Loans · Derivative (IN/CA/US/GB)</div><h1>How much does one extra EMI a year shave off a 20-year home loan?</h1><p class="thesis" id="thesis">Computing baseline...</p></section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Total loan duration (years) on 20-year @ 8.5% mortgage</h3><div id="chart"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Prepayment impact table</h3><a class="small" href="calculator.html">Slide interest rate &amp; extra EMIs →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Extra-EMI Prepayment', brandSub: 'Years Shaved Off a 20-Yr Loan', repo: 'https://github.com/sanh2o/open-calc-finance-ops', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative open-data parameters</span><span>MIT License</span>' });
+import { amortize } from './js/model.js';
+const data = await (await fetch('./data/prepay.json')).json();
+const base=amortize(data.principal,data.rate_pct,data.years,0), rows=data.cases.map(c=>({...c,...amortize(data.principal,data.rate_pct,data.years,c.extra_emis)}));
+document.getElementById('thesis').innerHTML = `On a <strong>20-yr @ 8.5% loan</strong>, just <strong>+1 extra EMI/yr</strong> shaves <strong>${rows[1].yrsSaved.toFixed(1)} years</strong> and cuts lifetime interest by <strong>${(((base.totalInt-rows[1].totalInt)/base.totalInt)*100).toFixed(1)}%</strong>.`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>20.0 yrs</b><span>Standard 12 EMIs</span></div><div class="kpi warn"><b>${rows[1].yrs.toFixed(1)} yrs</b><span>+1 EMI (−${rows[1].yrsSaved.toFixed(1)} y)</span></div><div class="kpi good"><b>${rows[2].yrs.toFixed(1)} yrs</b><span>+2 EMIs (−${rows[2].yrsSaved.toFixed(1)} y)</span></div><div class="kpi good"><b>−${(((base.totalInt-rows[1].totalInt)/base.totalInt)*100).toFixed(0)}%</b><span>Interest cut (+1)</span></div>`;
+const W=680,H=190,sx=scale(0,22,185,W-70),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},document.getElementById('chart'));
+rows.forEach((r,i)=>{const y=16+i*40;text(g,176,y+17,r.name,{'text-anchor':'end','font-size':11.5});svg('rect',{x:185,y:y+3,width:Math.max(3,sx(r.yrs)-185),height:20,rx:3,fill:i===0?COL.terra:i===1?COL.ochre:COL.teal},g);text(g,sx(r.yrs)+6,y+18,`${r.yrs.toFixed(1)} yrs (−${(((base.totalInt-r.totalInt)/base.totalInt)*100).toFixed(0)}% int.)`,{class:'lbl'});});
+document.getElementById('tbl').innerHTML=`<thead><tr><th>Schedule</th><th class="num">Tenure</th><th class="num">Years Saved</th><th class="num">Interest Cut</th></tr></thead><tbody>`+rows.map(r=>`<tr><td>${r.name}</td><td class="num">${r.yrs.toFixed(2)} yrs</td><td class="num">−${r.yrsSaved.toFixed(2)}</td><td class="num">−${(((base.totalInt-r.totalInt)/base.totalInt)*100).toFixed(1)}%</td></tr>`).join('')+`</tbody>`;
+</script></body></html>

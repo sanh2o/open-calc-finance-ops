@@ -1,0 +1,5 @@
+tier,branch_dist_km,with_bc_dist_km,reduction_pct
+"Metro / Tier-1",0.28,0.19,32.3
+"Semi-Urban Towns",0.98,0.50,49.4
+"Rural Plains District",2.11,0.71,66.2
+"Tribal / Sparse District",4.72,1.40,70.5
