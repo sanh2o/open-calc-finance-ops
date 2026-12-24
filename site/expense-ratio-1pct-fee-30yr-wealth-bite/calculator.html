@@ -1,0 +1,78 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · The &#x27;Tiny&#x27; 1% Fund Fee Eats 25% of Your Wealth</title>
+<meta name="description" content="Dial annual fund fee (%), horizon (years), and gross return (%)">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #783 · Personal Finance, Portfolios, Insurance &amp; Retirement Math</div>
+  <h1>Dial annual fund fee (%), horizon (years), and gross return (%)</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Annual fee (%) <span class="v" id="l-f"></span></label><input id="r-f" type="range" min="0.05" max="2.5" step="0.05" value="1"></div>
+<div class="ctl"><label>Horizon (years) <span class="v" id="l-y"></span></label><input id="r-y" type="range" min="5" max="45" step="1" value="30"></div>
+<div class="ctl"><label>Gross return (%) <span class="v" id="l-r"></span></label><input id="r-r" type="range" min="4" max="11" step="0.5" value="7"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Share of final nest egg eaten by fees (%)</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { feeKeptFrac, feeLostPct } from './js/model.js';
+renderChrome({"brandMain": "1−((1+r−f)/(1+r))^T", "brandSub": "Fee Compound", "repo": "https://github.com/sanh2o/open-calc-finance-ops", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rf = document.getElementById('r-f'), ry = document.getElementById('r-y'), rr = document.getElementById('r-r');
+function render() {
+  const f = +rf.value, y = +ry.value, r = +rr.value, lost = feeLostPct(f, r, y);
+  document.getElementById('l-f').textContent = `${f.toFixed(2)}%`;
+  document.getElementById('l-y').textContent = `${y} yr`;
+  document.getElementById('l-r').textContent = `${r.toFixed(1)}%`;
+  document.getElementById('ck').innerHTML = `<div class="kpi ${lost > 30 ? 'bad' : lost > 15 ? 'warn' : 'good'}"><b>−${fmt.n(lost, 1)}%</b><span>Wealth lost</span></div><div class="kpi good"><b>${fmt.n(100 - lost, 1)}%</b><span>Wealth kept</span></div><div class="kpi"><b>$${fmt.n(100 * Math.pow(1 + r / 100, y) * (lost / 100), 0)}k</b><span>Taken per $100k</span></div><div class="kpi"><b>${fmt.n(r - f, 2)}%</b><span>Net yield</span></div>`;
+  document.getElementById('cc-note').textContent = `Compounding fees quietly carve away ${fmt.n(lost, 1)}% of your final balance!`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 135, wk = ((W - 80) * (100 - lost)) / 100;
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  svg('rect', { x: 40, y: 45, width: wk, height: 34, rx: 4, fill: COL.sage }, g);
+  svg('rect', { x: 40 + wk, y: 45, width: Math.max(2, W - 80 - wk), height: 34, rx: 4, fill: COL.terra }, g);
+}
+[rf, ry, rr].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

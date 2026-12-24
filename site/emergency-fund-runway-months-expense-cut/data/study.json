@@ -1,0 +1,27 @@
+{
+  "meta": {
+    "num": 790,
+    "slug": "emergency-fund-runway-months-expense-cut",
+    "title": "Runway Leverage: Why Cutting Burn 50% Doubles Cash",
+    "question": "If you lose your job with 6 months of savings, how much extra breathing room does trimming discretionary spending 25% or 50% unlock?",
+    "parent": "FinanceAtlas",
+    "section": "BG",
+    "section_name": "Personal Finance, Portfolios, Insurance & Retirement Math",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "cuts_pct": [
+    0,
+    10,
+    20,
+    25,
+    33,
+    40,
+    50,
+    60
+  ]
+}

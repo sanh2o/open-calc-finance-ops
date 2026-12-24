@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "num": 785,
+    "slug": "dollar-cost-averaging-vs-lump-sum-drift",
+    "title": "Lump Sum vs Dollar-Cost Averaging: The Cash-Drag Math",
+    "question": "Got a $120k windfall — does trickling it in slowly over 12–24 months protect you or quietly cost you half a year’s market gains?",
+    "parent": "FinanceAtlas",
+    "section": "BG",
+    "section_name": "Personal Finance, Portfolios, Insurance & Retirement Math",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "months": [
+    1,
+    3,
+    6,
+    12,
+    18,
+    24
+  ]
+}

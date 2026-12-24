@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Iterated Prisoner’s Dilemma: Shadow of Future</title>
+<meta name="description" content="If cheating beats cooperating in every single round, how likely must a rematch be for honest cooperation to pay better forever?">
+<meta property="og:title" content="Iterated Prisoner’s Dilemma: Shadow of Future">
+<meta property="og:description" content="If cheating beats cooperating in every single round, how likely must a rematch be for honest cooperation to pay better forever?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #674 · Absurd economics, game theory, auctions &amp; social choice · KnowledgeAtlas · GLOBAL</div>
+  <h1>If cheating beats cooperating in every single round, how likely must a rematch be for honest cooperation to pay better forever?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Present value of cooperation vs betraying once (R=3, T=5, P=1)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Standard Axelrod payoff matrix: mutual coop R=3, temptation T=5, mutual defect P=1, sucker S=0.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Cooperate vs betray payoffs across rematch probability δ</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Notice why tourist-trap restaurants near highways serve worse food than neighborhood diners: tiny δ! If you&#x27;ll never see the customer again, the shadow of the future vanishes.</p><p>Robert Axelrod&#x27;s famous 1980 tournament crowned the simplest 4-line strategy ever — <strong>Tit-for-Tat</strong> (start nice, copy opponent&#x27;s last move)!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Want cooperation inside a team or market? Raise δ (repeat interactions, visible reputation, long vesting horizons).</li><li>Lowering temptation T or increasing mutual reward R shrinks δ*, locking trust in effortlessly.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { coopPV, defectPV } from './js/model.js';
+renderChrome({"brandMain": "δ* = (T−R)/(T−P)", "brandSub": "Coop Threshold", "repo": "https://github.com/sanh2o/open-calc-finance-ops", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.deltas.map(d => ({ d, c: coopPV(d), f: defectPV(d) }));
+document.getElementById('thesis').innerHTML = `Below <strong>δ = 0.50</strong>, betraying wins every time — cross <strong>0.50</strong> into repeated relationships (e.g. <strong>δ = 0.85</strong>) and cooperation crushes betrayal (<strong>${fmt.n(rows[4].c, 1)} vs ${fmt.n(rows[4].f, 1)}</strong>)!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>3.3 vs 5.1</b><span>δ=0.1 (betray)</span></div><div class="kpi warn"><b>6.0 vs 6.0</b><span>δ=0.50 exact tie</span></div><div class="kpi good"><b>20.0 vs 10.7</b><span>δ=0.85 (trust!)</span></div><div class="kpi good"><b>60.0 vs 24.0</b><span>δ=0.95 (forever)</span></div>`;
+const W = 680, H = 205, sx = scale(0.05, 0.98, 56, W - 26), sy = scale(0, 64, 175, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('path', { d: rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${sx(r.d)},${sy(r.c)}`).join(' '), fill: 'none', stroke: COL.sage, 'stroke-width': 2.5 }, g);
+svg('path', { d: rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${sx(r.d)},${sy(r.f)}`).join(' '), fill: 'none', stroke: COL.terra, 'stroke-width': 2.5 }, g);
+document.getElementById('tbl').innerHTML = `<thead><tr><th class="n">Rematch δ</th><th class="n">Cooperate PV</th><th class="n">Betray PV</th><th>Winner</th></tr></thead><tbody>` + rows.map(r => `<tr><td class="n">${r.d.toFixed(2)}</td><td class="n">${fmt.n(r.c, 1)}</td><td class="n">${fmt.n(r.f, 1)}</td><td>${r.c > r.f ? 'Cooperate' : r.c < r.f ? 'Defect' : 'Tie'}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

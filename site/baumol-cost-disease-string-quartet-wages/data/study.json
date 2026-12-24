@@ -1,0 +1,26 @@
+{
+  "meta": {
+    "num": 680,
+    "slug": "baumol-cost-disease-string-quartet-wages",
+    "title": "Baumol’s Cost Disease: Mozart Quartet Math",
+    "question": "Why did concert tickets, university tuition, and hospital bills explode far faster than inflation — while TVs got 10× cheaper?",
+    "parent": "MoneyAtlas",
+    "section": "AV",
+    "section_name": "Absurd economics, game theory, auctions & social choice",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "years": [
+    0,
+    10,
+    20,
+    30,
+    40,
+    50,
+    60
+  ]
+}

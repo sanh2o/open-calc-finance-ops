@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Median Voter Theorem: Magnetic Pull to 50%</title>
+<meta name="description" content="Why do two rival candidates sounding fiercely polar in primaries suddenly sprint straight toward the exact political center in the general election?">
+<meta property="og:title" content="Median Voter Theorem: Magnetic Pull to 50%">
+<meta property="og:description" content="Why do two rival candidates sounding fiercely polar in primaries suddenly sprint straight toward the exact political center in the general election?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #679 · Absurd economics, game theory, auctions &amp; social choice · s4w · GLOBAL · US · IN</div>
+  <h1>Why do two rival candidates sounding fiercely polar in primaries suddenly sprint straight toward the exact political center in the general election?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Candidate A vote share (%) vs stance when Rival B sits at 75</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Uniform voter axis [0, 100]; voters pick the strictly closest candidate.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Vote split against a fixed rival at 75</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Primaries split the electorate into a narrower sub-curve whose median sits near 25 or 75 — pulling candidates OUT — before the general election&#x27;s median at 50 snaps them right back!</p><p>It is literally Hotelling&#x27;s ice-cream beach problem wearing a suit and running for office!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Instant insight into why ranked-choice / proportional systems create multi-party diversity while plurality creates 2-party convergence.</li><li>Remember the theorem needs a single-peaked 1D issue axis — multi-issue coalitions break simple median dominance.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { voteShareA } from './js/model.js';
+renderChrome({"brandMain": "Vote wins @ 50", "brandSub": "Median Voter", "repo": "https://github.com/sanh2o/open-calc-finance-ops", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.pos_a.map(a => ({ a, va: voteShareA(a, 75), vb: 100 - voteShareA(a, 75) }));
+document.getElementById('thesis').innerHTML = `Against a rival stuck at <strong>75</strong>, extreme stance <strong>10 loses (${rows[0].va}%)</strong> — step to the exact median <strong>50</strong> and you sweep <strong>${rows[3].va}% to ${rows[3].vb}%</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>42.5%</b><span>A=10 vs B=75</span></div><div class="kpi warn"><b>50.0%</b><span>A=25 (tie)</span></div><div class="kpi good"><b>62.5%</b><span>A=50 median</span></div><div class="kpi good"><b>74.5%</b><span>A=74 squeeze</span></div>`;
+const W = 680, H = 205, sx = scale(5, 80, 56, W - 26), sy = scale(35, 80, 175, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('line', { x1: 56, y1: sy(50), x2: W - 26, y2: sy(50), stroke: COL.muted, 'stroke-dasharray': '5 3', 'stroke-width': 1.5 }, g);
+svg('path', { d: rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${sx(r.a)},${sy(r.va)}`).join(' '), fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+rows.forEach(r => svg('circle', { cx: sx(r.a), cy: sy(r.va), r: 5, fill: r.va > 50 ? COL.sage : COL.terra }, g));
+document.getElementById('tbl').innerHTML = `<thead><tr><th class="n">Candidate A</th><th class="n">Rival B</th><th class="n">Vote A (%)</th><th class="n">Vote B (%)</th></tr></thead><tbody>` + rows.map(r => `<tr><td class="n">${r.a}</td><td class="n">75</td><td class="n">${r.va.toFixed(1)}%</td><td class="n">${r.vb.toFixed(1)}%</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

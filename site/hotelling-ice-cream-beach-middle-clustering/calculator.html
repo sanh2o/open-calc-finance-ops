@@ -1,0 +1,78 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Hotelling’s Beach: Why Rivals Cluster Together</title>
+<meta name="description" content="Move Cart A and Cart B along the 0–100 beach!">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #673 · Absurd economics, game theory, auctions &amp; social choice</div>
+  <h1>Move Cart A and Cart B along the 0–100 beach!</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Cart A position <span class="v" id="l-a"></span></label><input id="r-a" type="range" min="0" max="100" step="1" value="35"></div>
+<div class="ctl"><label>Cart B position <span class="v" id="l-b"></span></label><input id="r-b" type="range" min="0" max="100" step="1" value="75"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">1D beach map showing Cart A vs Cart B territories</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { avgWalk, shareA } from './js/model.js';
+renderChrome({"brandMain": "Nash: (50, 50)!", "brandSub": "Hotelling Law", "repo": "https://github.com/sanh2o/open-calc-finance-ops", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const ra = document.getElementById('r-a'), rb = document.getElementById('r-b');
+function render() {
+  const a = +ra.value, b = +rb.value, w = avgWalk(a, b), sa = shareA(a, b);
+  document.getElementById('l-a').textContent = `${a}`;
+  document.getElementById('l-b').textContent = `${b}`;
+  document.getElementById('ck').innerHTML = `<div class="kpi good"><b>${sa.toFixed(1)}%</b><span>Cart A share</span></div><div class="kpi warn"><b>${(100 - sa).toFixed(1)}%</b><span>Cart B share</span></div><div class="kpi ${w > 20 ? 'bad' : w < 14 ? 'good' : 'warn'}"><b>${w.toFixed(1)}</b><span>Avg walk</span></div><div class="kpi"><b>${Math.abs(a - b)}</b><span>Cart gap</span></div>`;
+  document.getElementById('cc-note').textContent = `Try nudging the losing cart closer to 50 to steal instant market share!`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 120, sx = scale(0, 100, 32, W - 32), mid = (a + b) / 2;
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  svg('rect', { x: sx(0), y: 45, width: sx(mid) - sx(0), height: 24, fill: a <= b ? COL.teal : COL.terra }, g);
+  svg('rect', { x: sx(mid), y: 45, width: sx(100) - sx(mid), height: 24, fill: a <= b ? COL.terra : COL.teal }, g);
+  svg('circle', { cx: sx(a), cy: 57, r: 9, fill: '#F2EFE8', stroke: COL.teal, 'stroke-width': 3 }, g);
+  svg('circle', { cx: sx(b), cy: 57, r: 9, fill: '#F2EFE8', stroke: COL.terra, 'stroke-width': 3 }, g);
+}
+[ra, rb].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

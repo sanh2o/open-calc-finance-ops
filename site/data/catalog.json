@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "sanh2o/open-calc-finance-ops",
   "theme": "Money, finance & ops",
-  "title": "Money, Finance & Ops Studies (16)",
-  "count": 16,
+  "title": "Money, Finance & Ops Studies (46)",
+  "count": 46,
   "studies": [
     {
       "num": 195,
@@ -418,6 +418,776 @@
       "tone": "bronze",
       "status": "staged",
       "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 551,
+      "slug": "shrinkflation-unit-price-stealth-audit",
+      "chunk": 46,
+      "section": "AJ",
+      "section_name": "Weird behavioral finance, pricing & subscription traps",
+      "title": "Shrinkflation Stealth Unit-Price Audit",
+      "question": "When a cereal box quietly drops from 500 g to 425 g at the 'same price', how steep was the stealth hike?",
+      "hook": "Unit price scales inversely with weight: cutting a pack 15% (500 g → 425 g) at constant sticker",
+      "key_stat": "Unit price scales inversely with weight: cutting a pack 15% (500 g → 425 g) at constant sticker price raises true cost +17.6% — and adding a tiny +5% price bump hits a sneaky +23.5% effective hike!",
+      "blurb": "Exact unit-price inflation formula ((P₁/W₁) ÷ (P₀/W₀) − 1) exposing stealth pack downsizing hidden beneath flat sticker prices.",
+      "parent": "MoneyAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN",
+        "GB"
+      ],
+      "tone": "bronze",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 552,
+      "slug": "decoy-effect-popcorn-pricing-asymmetry",
+      "chunk": 46,
+      "section": "AJ",
+      "section_name": "Weird behavioral finance, pricing & subscription traps",
+      "title": "Movie Popcorn Decoy Pricing Math",
+      "question": "Why does every theater sell a 'terrible deal' Medium popcorn priced just 50¢ below Large?",
+      "hook": "Adding an asymmetrically dominated Medium decoy ($7.00 for 120 g vs Large $7.50 for 200 g) slashes",
+      "key_stat": "Adding an asymmetrically dominated Medium decoy ($7.00 for 120 g vs Large $7.50 for 200 g) slashes Large’s marginal cost to $0.006/g — nudging shoppers from Small ($4) up to Large ($7.50) and boosting ARPU!",
+      "blurb": "Unit-price & marginal-cost calculator illustrating the Huber/Ariely asymmetric dominance decoy across theater popcorn and SaaS tiers.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN"
+      ],
+      "tone": "bronze",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 553,
+      "slug": "credit-card-minimum-payment-debt-trap",
+      "chunk": 46,
+      "section": "AJ",
+      "section_name": "Weird behavioral finance, pricing & subscription traps",
+      "title": "Credit Card Minimum-Payment Trap",
+      "question": "If you owe $2,000 at 24% APR and only pay the minimum, how many years before you escape?",
+      "hook": "Paying just 2% of balance (floor $25) keeps $2,000 at 24% APR chained for ~12+ years, burning over",
+      "key_stat": "Paying just 2% of balance (floor $25) keeps $2,000 at 24% APR chained for ~12+ years, burning over $3,800 in interest — nearly DOUBLE the original purchase!",
+      "blurb": "Month-by-month amortization simulator comparing % minimum payment trap against fixed monthly payoffs at 24%–36% card APR.",
+      "parent": "MoneyAtlas",
+      "places": [
+        "US",
+        "CA",
+        "IN",
+        "GB"
+      ],
+      "tone": "bronze",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 554,
+      "slug": "rule-of-72-vs-exact-compounding-error",
+      "chunk": 46,
+      "section": "AJ",
+      "section_name": "Weird behavioral finance, pricing & subscription traps",
+      "title": "Rule of 72 vs Exact Doubling Error",
+      "question": "Where does the classic 'Rule of 72' nail doubling time — and where does it quietly miss by years?",
+      "hook": "Exact doubling is ln(2)/ln(1+r). The Rule of 72 hits perfection right at r = 7.85% (exact 0.00 yr",
+      "key_stat": "Exact doubling is ln(2)/ln(1+r). The Rule of 72 hits perfection right at r = 7.85% (exact 0.00 yr error!), stays within 2% from 4%–13%, and drifts sharply past 25% APR where Rule of 69.3 wins!",
+      "blurb": "Compares Rules of 69.3, 70, and 72 against exact compounding ln(2)/ln(1 + r) across interest rates from 1% to 50%.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "bronze",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 555,
+      "slug": "free-shipping-threshold-cart-padding-ev",
+      "chunk": 46,
+      "section": "AJ",
+      "section_name": "Weird behavioral finance, pricing & subscription traps",
+      "title": "Free-Shipping Filler-Item Break-Even",
+      "question": "If you’re $12 short of free shipping ($7 fee), when does tossing in a filler item actually save money?",
+      "hook": "Adding filler price F to dodge shipping S only beats paying S if you truly value the filler at v >",
+      "key_stat": "Adding filler price F to dodge shipping S only beats paying S if you truly value the filler at v > (F − S)/F! For a $12 filler dodging $7 shipping, you lose cash unless you genuinely value it above 42¢ per dollar!",
+      "blurb": "Exact consumer net-gain formula Net = v·F + S − F showing the exact break-even utility threshold for cart-padding traps.",
+      "parent": "MoneyAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN"
+      ],
+      "tone": "bronze",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 556,
+      "slug": "freemium-whale-pareto-revenue-split",
+      "chunk": 46,
+      "section": "AJ",
+      "section_name": "Weird behavioral finance, pricing & subscription traps",
+      "title": "Freemium Whale Revenue Pareto Split",
+      "question": "If 96% of mobile-game players pay $0, who keeps the servers running?",
+      "hook": "Under classic industry power-law presets (4% convert, top 10% of payers = 50%+ of spend), just 0.4%",
+      "key_stat": "Under classic industry power-law presets (4% convert, top 10% of payers = 50%+ of spend), just 0.4% of ALL players fund half the studio — and 96% free riders are a *feature*, not a bug!",
+      "blurb": "Segmented free/minnow/dolphin/whale ARPU breakdown showing how tiny hyper-spender tails dominate freemium revenue.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL",
+        "JP",
+        "US"
+      ],
+      "tone": "bronze",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 557,
+      "slug": "loyalty-points-devaluation-inflation-tax",
+      "chunk": 46,
+      "section": "AJ",
+      "section_name": "Weird behavioral finance, pricing & subscription traps",
+      "title": "Airline Miles Devaluation Clock",
+      "question": "Hoarding 100,000 airline miles for 'someday'? How much vanishes quietly inside 5 years?",
+      "hook": "Points earn 0% interest and face silent chart devaluations (~10–15%/yr illustrative): hoarding",
+      "key_stat": "Points earn 0% interest and face silent chart devaluations (~10–15%/yr illustrative): hoarding $1,500 worth of miles for 5 years at 12%/yr drops real purchasing power to ~$792 — a −47% silent hair-cut!",
+      "blurb": "Exponential real-value decay V(t) = V₀ · (1 − d)ᵗ comparing hoarded airline/hotel points against investing cashback in a 4% savings account.",
+      "parent": "MoneyAtlas",
+      "places": [
+        "US",
+        "CA",
+        "IN",
+        "GLOBAL"
+      ],
+      "tone": "bronze",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 558,
+      "slug": "rent-vs-buy-5-percent-unrecoverable-rule",
+      "chunk": 46,
+      "section": "AJ",
+      "section_name": "Weird behavioral finance, pricing & subscription traps",
+      "title": "Rent vs Buy: The 5% Unrecoverable Rule",
+      "question": "If 'rent is throwing money away', what invisible unrecoverable costs does owning quietly burn every month?",
+      "hook": "Ben Felix’s 5% rule sums property tax (~1%) + maintenance (~1%) + cost-of-capital (~3%): on a $600k",
+      "key_stat": "Ben Felix’s 5% rule sums property tax (~1%) + maintenance (~1%) + cost-of-capital (~3%): on a $600k home, ~$2,500/mo vanishes into unrecoverable ownership costs — so renting below $2,500/mo can actually build MORE wealth!",
+      "blurb": "Compares monthly unrecoverable ownership burn P·(tax + maint + cap_cost)/12 directly against equivalent monthly rent.",
+      "parent": "MoneyAtlas",
+      "places": [
+        "CA",
+        "US",
+        "IN",
+        "GB"
+      ],
+      "tone": "bronze",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 559,
+      "slug": "subscription-creep-annual-bleed-ledger",
+      "chunk": 46,
+      "section": "AJ",
+      "section_name": "Weird behavioral finance, pricing & subscription traps",
+      "title": "Subscription Creep: 10-Year Wealth Bleed",
+      "question": "What does '$15 a month here, $12 there' ACTUALLY cost over 10 years if invested instead?",
+      "hook": "Just 6 forgotten $15/mo subscriptions = $90/mo = $1,080/yr cash — which compounded at 7%/yr for 10",
+      "key_stat": "Just 6 forgotten $15/mo subscriptions = $90/mo = $1,080/yr cash — which compounded at 7%/yr for 10 years quietly erases ~$15,578 of future wealth!",
+      "blurb": "Compounding opportunity-cost ledger converting monthly recurring subscriptions into 5-, 10-, and 20-year invested wealth.",
+      "parent": "MoneyAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN"
+      ],
+      "tone": "bronze",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 560,
+      "slug": "dynamic-surge-pricing-wait-vs-pay-math",
+      "chunk": 46,
+      "section": "AJ",
+      "section_name": "Weird behavioral finance, pricing & subscription traps",
+      "title": "Ride-Hail Surge: Wait vs Pay Math",
+      "question": "A 2.2× Uber surge adds $14 — how much is your time actually worth per hour if you wait 20 minutes?",
+      "hook": "Implied value-of-time = (Surge − Base) ÷ (Wait minutes / 60). Dodging a $14 surge by waiting 20 min",
+      "key_stat": "Implied value-of-time = (Surge − Base) ÷ (Wait minutes / 60). Dodging a $14 surge by waiting 20 min pays you exact $42/hr tax-free — beating median after-tax wages for most commutes!",
+      "blurb": "Value-of-time threshold calculator comparing extra surge surcharge against waiting/decay duration across base fares and surge multipliers.",
+      "parent": "MargaGrid",
+      "places": [
+        "IN",
+        "US",
+        "GB",
+        "GLOBAL"
+      ],
+      "tone": "bronze",
+      "status": "published",
+      "built_at": "2026-12-23",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 671,
+      "slug": "all-pay-auction-lobbying-rent-dissipation",
+      "chunk": 58,
+      "section": "AV",
+      "section_name": "Absurd economics, game theory, auctions & social choice",
+      "title": "All-Pay Auctions: Why Lobbyists Burn 100%",
+      "question": "If N companies fight over a $100M government contract where EVERY bidder pays whether they win or lose, how much gets burned total?",
+      "hook": "In a symmetric all-pay auction (lobbying, patents, status races), exact Nash equilibrium drains",
+      "key_stat": "In a symmetric all-pay auction (lobbying, patents, status races), exact Nash equilibrium drains 100% of the prize (E[Σ b_i] = V)! Individual expected bid is V/N — yet total social waste hits the entire prize regardless of N!",
+      "blurb": "Exact symmetric mixed-strategy Nash equilibrium for N-player all-pay auctions (expected bid, CDF, and total rent dissipation).",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "pine",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 672,
+      "slug": "tragedy-of-commons-overgrazing-nash-drop",
+      "chunk": 58,
+      "section": "AV",
+      "section_name": "Absurd economics, game theory, auctions & social choice",
+      "title": "Tragedy of the Commons: N Herders Crash Yield",
+      "question": "If a pasture yields maximum milk at 50 cows, why do 10 independent herders put 91 cows on it and destroy two-thirds of the value?",
+      "hook": "Classic Cournot commons formula C_Nash = K · N/(N+1) (with K = 100, social optimum C* = 50 → yield",
+      "key_stat": "Classic Cournot commons formula C_Nash = K · N/(N+1) (with K = 100, social optimum C* = 50 → yield 2,500): at N = 10 herders, grazing hits 90.9 cows — crashing total output down to 826 (−67.0%)!",
+      "blurb": "Exact Cournot–Nash overgrazing model tracking total harvest collapse as rival users N enter a shared resource.",
+      "parent": "WorldSim",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "pine",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 673,
+      "slug": "hotelling-ice-cream-beach-middle-clustering",
+      "chunk": 58,
+      "section": "AV",
+      "section_name": "Absurd economics, game theory, auctions & social choice",
+      "title": "Hotelling’s Beach: Why Rivals Cluster Together",
+      "question": "Why are gas stations, coffee chains, and rival political parties ALWAYS glued right next to each other instead of spreading out nicely?",
+      "hook": "Place two ice-cream carts at optimal 25% & 75% (avg walk = 12.5%). Each steals sales by nudging",
+      "key_stat": "Place two ice-cream carts at optimal 25% & 75% (avg walk = 12.5%). Each steals sales by nudging inward until BOTH park back-to-back at exact 50% & 50% — DOUBLING average customer walk to 25.0%!",
+      "blurb": "Exact 1D Hotelling linear-city simulator measuring vendor market share and mean customer walk distance.",
+      "parent": "NagaraAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "pine",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 674,
+      "slug": "prisoners-dilemma-tit-for-tat-discount-delta",
+      "chunk": 58,
+      "section": "AV",
+      "section_name": "Absurd economics, game theory, auctions & social choice",
+      "title": "Iterated Prisoner’s Dilemma: Shadow of Future",
+      "question": "If cheating beats cooperating in every single round, how likely must a rematch be for honest cooperation to pay better forever?",
+      "hook": "Classic payoffs (R=3, T=5, P=1, S=0): cooperation beats betrayal ONLY when the rematch probability",
+      "key_stat": "Classic payoffs (R=3, T=5, P=1, S=0): cooperation beats betrayal ONLY when the rematch probability δ ≥ (T−R)/(T−P) = 0.50! Short 'one-shot' encounters mathematically breed defection; repeat games breed trust!",
+      "blurb": "Exact folk-theorem critical discount factor δ* comparing perpetual cooperation vs one-shot betrayal in repeated Prisoner's Dilemma.",
+      "parent": "KnowledgeAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "pine",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 675,
+      "slug": "big-mac-ppp-exchange-rate-misalignment",
+      "chunk": 58,
+      "section": "AV",
+      "section_name": "Absurd economics, game theory, auctions & social choice",
+      "title": "Big Mac Index: Purchasing Power Reality",
+      "question": "Why does $5 buy barely a sandwich in Zurich yet pay for a full meal in Mumbai — and how does a burger spot overvalued currencies?",
+      "hook": "The Economist’s Big Mac PPP compares identical local burgers against the US benchmark ($5.69",
+      "key_stat": "The Economist’s Big Mac PPP compares identical local burgers against the US benchmark ($5.69 illustrative): currencies appear ~50–60% 'undervalued' in India & Japan largely because local non-traded labor/rent costs far less!",
+      "blurb": "Illustrative purchasing-power-parity misalignment calculator comparing implied burger FX against spot market exchange rates.",
+      "parent": "MoneyAtlas",
+      "places": [
+        "US",
+        "IN",
+        "JP",
+        "EU",
+        "CA"
+      ],
+      "tone": "pine",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 676,
+      "slug": "giffen-good-budget-constraint-paradox",
+      "chunk": 58,
+      "section": "AV",
+      "section_name": "Absurd economics, game theory, auctions & social choice",
+      "title": "Giffen Paradox: Price Rises, Demand RISES",
+      "question": "Economics 101 swears higher prices cut demand — how can raising the price of rice force a poor household to buy MORE rice?",
+      "hook": "When a budget ($10) must meet a survival calorie floor (2,000 kcal) using cheap staple ($1, 250",
+      "key_stat": "When a budget ($10) must meet a survival calorie floor (2,000 kcal) using cheap staple ($1, 250 kcal) vs expensive protein ($4, 250 kcal): raising staple price from $1 → $1.10 squeezes the budget so hard that household staple purchases JUMP to stay fed!",
+      "blurb": "Exact linear-programming calorie-floor budget model demonstrating upward-sloping Giffen demand for a survival staple.",
+      "parent": "MoneyAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "pine",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 677,
+      "slug": "pareto-80-20-power-law-alpha-exponent",
+      "chunk": 58,
+      "section": "AV",
+      "section_name": "Absurd economics, game theory, auctions & social choice",
+      "title": "Pareto 80/20 Rule: Exact α = 1.161 Fractal",
+      "question": "If the top 20% own 80% of the pie in a true Pareto distribution, how much does the top 4% (20% of the 20%!) own?",
+      "hook": "Exact 80/20 locks Pareto tail exponent α = ln(5)/ln(5/4) = 1.161! Because it’s fractal, it recurses",
+      "key_stat": "Exact 80/20 locks Pareto tail exponent α = ln(5)/ln(5/4) = 1.161! Because it’s fractal, it recurses endlessly: top 20% holds 80%, top 4% holds 64%, top 0.8% holds 51.2%, and top 0.16% holds 41.0%!",
+      "blurb": "Exact Pareto Lorenz tail concentration formula S(p) = p^((α−1)/α) exploring inequality exponents α from 1.05 to 3.0.",
+      "parent": "PowerLawAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "pine",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 678,
+      "slug": "winner-curse-common-value-bid-shading",
+      "chunk": 58,
+      "section": "AV",
+      "section_name": "Absurd economics, game theory, auctions & social choice",
+      "title": "The Winner’s Curse: Why Winning Means Overpaying",
+      "question": "If 10 oil firms make unbiased estimates of an offshore lease worth $100M (±$20M), why does the highest bidder routinely lose money?",
+      "hook": "Even when every firm is 100% unbiased, winning means yours was the MOST optimistic error! Exact",
+      "key_stat": "Even when every firm is 100% unbiased, winning means yours was the MOST optimistic error! Exact order statistics put E[max] = V + ε·(N−1)/(N+1): with N = 10 rivals, the naive winner overpays by +$16.4M (+82% of ε)!",
+      "blurb": "Exact uniform order-statistic winner's curse model measuring naive overpayment vs crowd size N and noise ±ε.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "pine",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 679,
+      "slug": "median-voter-theorem-two-party-pull",
+      "chunk": 58,
+      "section": "AV",
+      "section_name": "Absurd economics, game theory, auctions & social choice",
+      "title": "Median Voter Theorem: Magnetic Pull to 50%",
+      "question": "Why do two rival candidates sounding fiercely polar in primaries suddenly sprint straight toward the exact political center in the general election?",
+      "hook": "Duncan Black’s 1948 theorem proves that on any single 0–100 policy axis with majority vote, the",
+      "key_stat": "Duncan Black’s 1948 theorem proves that on any single 0–100 policy axis with majority vote, the exact median voter (m = 50) beats every off-center stance! A centrist beats a 75-position rival 62.5% to 37.5%!",
+      "blurb": "Exact 1D Downsian/Black spatial voting simulator calculating majority vote share for any two candidate positions.",
+      "parent": "s4w",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN"
+      ],
+      "tone": "pine",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 680,
+      "slug": "baumol-cost-disease-string-quartet-wages",
+      "chunk": 58,
+      "section": "AV",
+      "section_name": "Absurd economics, game theory, auctions & social choice",
+      "title": "Baumol’s Cost Disease: Mozart Quartet Math",
+      "question": "Why did concert tickets, university tuition, and hospital bills explode far faster than inflation — while TVs got 10× cheaper?",
+      "hook": "Playing a 40-minute Mozart string quartet still takes exact 4 musicians today as in 1791 (0%",
+      "key_stat": "Playing a 40-minute Mozart string quartet still takes exact 4 musicians today as in 1791 (0% productivity growth!). If economy-wide wages rise 3%/yr from automation, relative ticket cost jumps exact 4.38× in 50 years!",
+      "blurb": "Exact Baumol & Bowen (1966) two-sector wage-cost divergence comparing stagnant labor sectors vs productive tech sectors.",
+      "parent": "MoneyAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU"
+      ],
+      "tone": "pine",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 781,
+      "slug": "compound-interest-start-age-25-vs-35-gap",
+      "chunk": 69,
+      "section": "BG",
+      "section_name": "Personal Finance, Portfolios, Insurance & Retirement Math",
+      "title": "Age 25 vs 35 Compounding: 10 Years Beats 30 Years",
+      "question": "If Alex invests $500/mo ONLY from age 25 to 35 ($60k total) and stops, can Sam investing $500/mo from 35 to 65 ($180k total!) ever catch up?",
+      "hook": "At 8% annual return (monthly compounding), Alex contributes $60,000 and retires at 65 with",
+      "key_stat": "At 8% annual return (monthly compounding), Alex contributes $60,000 and retires at 65 with $1,001,100 — while Sam contributes 3× MORE ($180,000!) over 30 years and ends at just $745,180 ($256k BEHIND!)",
+      "blurb": "Exact monthly annuity compounding comparing early-starter (10 years + 30 years idle) vs late-starter (30 years contributing).",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN"
+      ],
+      "tone": "pine",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 782,
+      "slug": "sequence-of-returns-retirement-crash-order",
+      "chunk": 69,
+      "section": "BG",
+      "section_name": "Personal Finance, Portfolios, Insurance & Retirement Math",
+      "title": "Sequence-of-Returns Risk: Same Average, Opposite Fate",
+      "question": "Two retirees earn the EXACT SAME 10-year returns in reverse order while withdrawing $50k/yr — why does one go broke while the other gets rich?",
+      "hook": "Without withdrawals, multiplication commutes (A × B = B × A). Add a fixed $50k/yr paycheck and",
+      "key_stat": "Without withdrawals, multiplication commutes (A × B = B × A). Add a fixed $50k/yr paycheck and order turns lethal! Crash FIRST (−25%, −15%, …) drains a $1M portfolio way lower than reversing the exact same decade!",
+      "blurb": "Deterministic forward vs reversed return-sequence simulator under fixed annual withdrawal ($0k → $90k/yr).",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN"
+      ],
+      "tone": "pine",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 783,
+      "slug": "expense-ratio-1pct-fee-30yr-wealth-bite",
+      "chunk": 69,
+      "section": "BG",
+      "section_name": "Personal Finance, Portfolios, Insurance & Retirement Math",
+      "title": "The 'Tiny' 1% Fund Fee Eats 25% of Your Wealth",
+      "question": "A 1.0% annual management fee sounds almost free — how much of a 30-year nest egg does it quietly siphon away?",
+      "hook": "Fees compound right alongside returns! On a 7% gross portfolio over 30 years, a 0.03% index ETF",
+      "key_stat": "Fees compound right alongside returns! On a 7% gross portfolio over 30 years, a 0.03% index ETF keeps 99.2% of final wealth, a 1.0% advisor fee steals 24.6%, and a 2.0% active fund confiscates 43.3%!",
+      "blurb": "Exact compound expense-ratio wealth drag across fees 0.03% → 2.50% and horizons 10 → 40 years.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN"
+      ],
+      "tone": "pine",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 784,
+      "slug": "mortgage-amortization-interest-frontload-trap",
+      "chunk": 69,
+      "section": "BG",
+      "section_name": "Personal Finance, Portfolios, Insurance & Retirement Math",
+      "title": "Mortgage Amortization: Why Year 1 Is 88% Interest",
+      "question": "On a 30-year mortgage at 7%, why does almost ZERO of your first monthly payment actually shrink the debt?",
+      "hook": "Your Month-1 payment ($665 per $100k!) pays $583 straight to bank interest (87.6%!) and only $82 to",
+      "key_stat": "Your Month-1 payment ($665 per $100k!) pays $583 straight to bank interest (87.6%!) and only $82 to principal! You don't cross the 50/50 principal-vs-interest line until Year 20.2 — and total interest hits $139.5k (1.40× the loan!)",
+      "blurb": "Exact fixed-rate mortgage amortization calculator showing Month-1 interest share, crossover year, and total interest ratio.",
+      "parent": "MoneyAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN",
+        "CA"
+      ],
+      "tone": "pine",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 785,
+      "slug": "dollar-cost-averaging-vs-lump-sum-drift",
+      "chunk": 69,
+      "section": "BG",
+      "section_name": "Personal Finance, Portfolios, Insurance & Retirement Math",
+      "title": "Lump Sum vs Dollar-Cost Averaging: The Cash-Drag Math",
+      "question": "Got a $120k windfall — does trickling it in slowly over 12–24 months protect you or quietly cost you half a year’s market gains?",
+      "hook": "In a positive-drift market (+8%/yr), holding cash in N equal monthly DCA tranches sits half",
+      "key_stat": "In a positive-drift market (+8%/yr), holding cash in N equal monthly DCA tranches sits half uninvested on average — sacrificing ≈ ½·μ·T! Over 24 months, expected wealth trails lump sum by ~7.7% (why lump sum beats DCA ~68% of historical periods!)",
+      "blurb": "Exact expected-value comparison between immediate lump-sum investing and N-month equal-tranche DCA in a constant-drift market.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN"
+      ],
+      "tone": "pine",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 786,
+      "slug": "deductible-vs-premium-insurance-breakeven",
+      "chunk": 69,
+      "section": "BG",
+      "section_name": "Personal Finance, Portfolios, Insurance & Retirement Math",
+      "title": "Insurance Deductible Math: The Exact Breakeven Rate",
+      "question": "Should you pay $600 more per year for a $500 deductible instead of $1,500 — or are you overpaying for tiny risks?",
+      "hook": "Exact breakeven claim rate is λ* = ΔPremium ÷ ΔDeductible! Paying $600/yr extra to shave $1,000 off",
+      "key_stat": "Exact breakeven claim rate is λ* = ΔPremium ÷ ΔDeductible! Paying $600/yr extra to shave $1,000 off your deductible only breaks even if you file ≥ 0.60 claims every year (once every 20 months — far higher than typical 0.08–0.15 auto claims/yr!)",
+      "blurb": "Expected-cost comparison between low-deductible and high-deductible insurance plans across annual claim probabilities.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "US",
+        "IN",
+        "GLOBAL"
+      ],
+      "tone": "pine",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 787,
+      "slug": "real-vs-nominal-fisher-equation-yield-bite",
+      "chunk": 69,
+      "section": "BG",
+      "section_name": "Personal Finance, Portfolios, Insurance & Retirement Math",
+      "title": "Why a 7% Fixed Deposit Loses Money After Tax",
+      "question": "Your bank celebrates a safe 7% deposit while inflation runs 6% — how negative is your REAL return once income tax hits the nominal interest?",
+      "hook": "Governments tax NOMINAL interest, not real gain! At 30% tax on a 7% deposit, you keep only 4.9%",
+      "key_stat": "Governments tax NOMINAL interest, not real gain! At 30% tax on a 7% deposit, you keep only 4.9% after tax — divide by 1.06 inflation and exact Fisher real yield collapses to −1.04% every single year!",
+      "blurb": "Exact after-tax Fisher equation r_real = (1 + i·(1 − τ)) / (1 + π) − 1 across inflation and tax brackets.",
+      "parent": "MoneyAtlas",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "US"
+      ],
+      "tone": "pine",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 788,
+      "slug": "drawdown-asymmetry-50pct-loss-needs-100pct",
+      "chunk": 69,
+      "section": "BG",
+      "section_name": "Personal Finance, Portfolios, Insurance & Retirement Math",
+      "title": "Drawdown Asymmetry: Why −50% Needs +100% Back",
+      "question": "Drop 50% and climb back 50% — you’re still down 25%! How violently does required recovery explode as drawdowns deepen?",
+      "hook": "Breaking even after drawdown d demands exact gain d / (1 − d)! A −20% dip needs +25%; −50% needs",
+      "key_stat": "Breaking even after drawdown d demands exact gain d / (1 − d)! A −20% dip needs +25%; −50% needs +100% (10.2 yrs at 7%!); −80% needs +400% (23.8 yrs!); and −90% needs a brutal +900% (34.0 yrs!)",
+      "blurb": "Exact hyperbolic recovery-gain curve d / (1 − d) and years-to-breakeven at 7%–10% annual compound growth.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "pine",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 789,
+      "slug": "fire-savings-rate-years-to-retire-curve",
+      "chunk": 69,
+      "section": "BG",
+      "section_name": "Personal Finance, Portfolios, Insurance & Retirement Math",
+      "title": "FIRE Math: Why Savings Rate Alone Sets Retirement",
+      "question": "Starting from $0, how many years until you never have to work again — and why does your salary cancel out completely?",
+      "hook": "Your income cancels straight out of the equation! At 5% real return & 4% withdrawal rate: saving",
+      "key_stat": "Your income cancels straight out of the equation! At 5% real return & 4% withdrawal rate: saving 10% takes 51.4 years; 25% takes 31.9 years; 50% drops to 16.6 years; and 70% hits freedom in just 8.8 years!",
+      "blurb": "Exact 'Shockingly Simple Math' FIRE horizon formula N = ln(1 + ((1−s)/s)·(r/w)) / ln(1+r) across savings rate 10% → 80%.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN"
+      ],
+      "tone": "pine",
+      "status": "published",
+      "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 790,
+      "slug": "emergency-fund-runway-months-expense-cut",
+      "chunk": 69,
+      "section": "BG",
+      "section_name": "Personal Finance, Portfolios, Insurance & Retirement Math",
+      "title": "Runway Leverage: Why Cutting Burn 50% Doubles Cash",
+      "question": "If you lose your job with 6 months of savings, how much extra breathing room does trimming discretionary spending 25% or 50% unlock?",
+      "hook": "Runway stretches hyperbolically as M₀ / (1 − cut)! A 25% trim stretches 6 months → 8.0 months",
+      "key_stat": "Runway stretches hyperbolically as M₀ / (1 − cut)! A 25% trim stretches 6 months → 8.0 months (+33%!); a 50% crisis trim DOUBLES 6 months straight to 12.0 months — buying half a year without earning a dime!",
+      "blurb": "Exact hyperbolic cash-runway formula M_eff = cash / (burn · (1 − cut)) showing non-linear survival leverage for households & startups.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN"
+      ],
+      "tone": "pine",
+      "status": "published",
+      "built_at": "2026-12-24",
       "tab_labels": [
         "Overview",
         "Calculator",

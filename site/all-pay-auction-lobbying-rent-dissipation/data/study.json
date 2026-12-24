@@ -1,0 +1,23 @@
+{
+  "meta": {
+    "num": 671,
+    "slug": "all-pay-auction-lobbying-rent-dissipation",
+    "title": "All-Pay Auctions: Why Lobbyists Burn 100%",
+    "question": "If N companies fight over a $100M government contract where EVERY bidder pays whether they win or lose, how much gets burned total?",
+    "parent": "FinanceAtlas",
+    "section": "AV",
+    "section_name": "Absurd economics, game theory, auctions & social choice",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "bidders": [
+    2,
+    3,
+    5,
+    10,
+    20,
+    50
+  ]
+}

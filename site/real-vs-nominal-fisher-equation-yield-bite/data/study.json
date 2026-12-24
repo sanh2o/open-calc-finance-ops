@@ -1,0 +1,26 @@
+{
+  "meta": {
+    "num": 787,
+    "slug": "real-vs-nominal-fisher-equation-yield-bite",
+    "title": "Why a 7% Fixed Deposit Loses Money After Tax",
+    "question": "Your bank celebrates a safe 7% deposit while inflation runs 6% — how negative is your REAL return once income tax hits the nominal interest?",
+    "parent": "MoneyAtlas",
+    "section": "BG",
+    "section_name": "Personal Finance, Portfolios, Insurance & Retirement Math",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "US"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "tax_pcts": [
+    0,
+    10,
+    15,
+    20,
+    25,
+    30,
+    35
+  ]
+}

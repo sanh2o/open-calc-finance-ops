@@ -1,0 +1,27 @@
+{
+  "meta": {
+    "num": 784,
+    "slug": "mortgage-amortization-interest-frontload-trap",
+    "title": "Mortgage Amortization: Why Year 1 Is 88% Interest",
+    "question": "On a 30-year mortgage at 7%, why does almost ZERO of your first monthly payment actually shrink the debt?",
+    "parent": "MoneyAtlas",
+    "section": "BG",
+    "section_name": "Personal Finance, Portfolios, Insurance & Retirement Math",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "CA"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "aprs": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    10
+  ]
+}

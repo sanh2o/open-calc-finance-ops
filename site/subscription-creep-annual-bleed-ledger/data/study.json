@@ -1,0 +1,26 @@
+{
+  "meta": {
+    "num": 559,
+    "slug": "subscription-creep-annual-bleed-ledger",
+    "title": "Subscription Creep: 10-Year Wealth Bleed",
+    "question": "What does '$15 a month here, $12 there' ACTUALLY cost over 10 years if invested instead?",
+    "parent": "MoneyAtlas",
+    "section": "AJ",
+    "section_name": "Weird behavioral finance, pricing & subscription traps",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "annual_r": 0.07,
+  "monthly_tiers": [
+    15,
+    30,
+    60,
+    90,
+    150,
+    250
+  ]
+}

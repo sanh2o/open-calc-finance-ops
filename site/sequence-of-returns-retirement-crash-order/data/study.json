@@ -1,0 +1,29 @@
+{
+  "meta": {
+    "num": 782,
+    "slug": "sequence-of-returns-retirement-crash-order",
+    "title": "Sequence-of-Returns Risk: Same Average, Opposite Fate",
+    "question": "Two retirees earn the EXACT SAME 10-year returns in reverse order while withdrawing $50k/yr — why does one go broke while the other gets rich?",
+    "parent": "FinanceAtlas",
+    "section": "BG",
+    "section_name": "Personal Finance, Portfolios, Insurance & Retirement Math",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "returns": [
+    -25,
+    -15,
+    5,
+    12,
+    14,
+    14,
+    15,
+    16,
+    18,
+    20
+  ]
+}

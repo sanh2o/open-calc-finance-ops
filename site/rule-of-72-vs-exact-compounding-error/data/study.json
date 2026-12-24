@@ -1,0 +1,23 @@
+{
+  "meta": {
+    "num": 554,
+    "slug": "rule-of-72-vs-exact-compounding-error",
+    "title": "Rule of 72 vs Exact Doubling Error",
+    "question": "Where does the classic 'Rule of 72' nail doubling time — and where does it quietly miss by years?",
+    "parent": "FinanceAtlas",
+    "section": "AJ",
+    "section_name": "Weird behavioral finance, pricing & subscription traps",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "rates": [
+    2,
+    5,
+    8,
+    12,
+    20,
+    35
+  ]
+}

@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · FIRE Math: Why Savings Rate Alone Sets Retirement</title>
+<meta name="description" content="Dial savings rate (%), real return (%), and withdrawal rate (%)">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #789 · Personal Finance, Portfolios, Insurance &amp; Retirement Math</div>
+  <h1>Dial savings rate (%), real return (%), and withdrawal rate (%)</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Savings rate (%) <span class="v" id="l-s"></span></label><input id="r-s" type="range" min="10" max="85" step="5" value="40"></div>
+<div class="ctl"><label>Real return (%) <span class="v" id="l-r"></span></label><input id="r-r" type="range" min="3" max="8" step="0.5" value="5"></div>
+<div class="ctl"><label>Withdrawal SWR (%) <span class="v" id="l-w"></span></label><input id="r-w" type="range" min="3" max="5" step="0.25" value="4"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Years to FI across savings rate (10% → 85%)</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { fireYears } from './js/model.js';
+renderChrome({"brandMain": "ln(1+(1−s)/s·r/w)", "brandSub": "FIRE Clock", "repo": "https://github.com/sanh2o/open-calc-finance-ops", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rs = document.getElementById('r-s'), rr = document.getElementById('r-r'), rw = document.getElementById('r-w');
+function render() {
+  const s = +rs.value, r = +rr.value, w = +rw.value, yr = fireYears(s, r, w);
+  document.getElementById('l-s').textContent = `${s}%`;
+  document.getElementById('l-r').textContent = `${r.toFixed(1)}%`;
+  document.getElementById('l-w').textContent = `${w.toFixed(2)}%`;
+  document.getElementById('ck').innerHTML = `<div class="kpi ${yr < 15 ? 'good' : yr < 30 ? 'warn' : 'bad'}"><b>${fmt.n(yr, 1)} yr</b><span>Years to FI</span></div><div class="kpi"><b>${fmt.n(100 / w, 1)}×</b><span>Target / spend</span></div><div class="kpi"><b>${100 - s}%</b><span>Spend ratio</span></div><div class="kpi"><b>${fmt.n(yr - fireYears(Math.min(85, s + 10), r, w), 1)} yr</b><span>+10% save trims</span></div>`;
+  document.getElementById('cc-note').textContent = `Salary cancels completely — only the % saved matters!`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 175, sx = scale(10, 85, 48, W - 24), sy = scale(0, fireYears(10, r, w) * 1.08, 148, 22);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  const pts = []; for (let x = 10; x <= 85; x += 5) pts.push(`${x === 10 ? 'M' : 'L'}${sx(x)},${sy(fireYears(x, r, w))}`);
+  svg('path', { d: pts.join(' '), fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+  svg('circle', { cx: sx(s), cy: sy(yr), r: 6, fill: COL.terra, stroke: '#F2EFE8', 'stroke-width': 2 }, g);
+}
+[rs, rr, rw].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

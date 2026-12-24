@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Tragedy of the Commons: N Herders Crash Yield</title>
+<meta name="description" content="If a pasture yields maximum milk at 50 cows, why do 10 independent herders put 91 cows on it and destroy two-thirds of the value?">
+<meta property="og:title" content="Tragedy of the Commons: N Herders Crash Yield">
+<meta property="og:description" content="If a pasture yields maximum milk at 50 cows, why do 10 independent herders put 91 cows on it and destroy two-thirds of the value?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #672 · Absurd economics, game theory, auctions &amp; social choice · WorldSim · GLOBAL</div>
+  <h1>If a pasture yields maximum milk at 50 cows, why do 10 independent herders put 91 cows on it and destroy two-thirds of the value?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Total shared yield (% of optimum) vs number of independent users N</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Quadratic return per unit: v(C) = 100 − C; social optimum C* = 50 gives total yield 2,500.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Nash total cows &amp; yield collapse across herder count N</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Every extra cow brings its owner 100% of the benefit while spreading the trampled grass cost across ALL N neighbors!</p><p>Notice Elinor Ostrom&#x27;s Nobel-winning antidote: local communities routinely beat the tragedy through transparent quotas, monitoring, and social trust — not only privatization.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Fisheries, groundwater aquifers, radio spectrum, and cloud shared pools all follow the exact N/(N+1) over-extraction curve.</li><li>Capping total extraction at C* = K/2 instantly restores 100% of lost yield!</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { nashCows, yieldPctOpt } from './js/model.js';
+renderChrome({"brandMain": "C_nash = N/(N+1)·K", "brandSub": "Commons Crash", "repo": "https://github.com/sanh2o/open-calc-finance-ops", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.ns.map(n => ({ n, c: nashCows(n), y: yieldPctOpt(n) }));
+document.getElementById('thesis').innerHTML = `At <strong>N = 10 herders</strong>, self-interest pushes grazing to <strong>${fmt.n(rows[4].c, 1)} cows</strong> — obliterating total harvest down to <strong>${fmt.n(rows[4].y, 1)}%</strong> of the social optimum (<strong>−67%</strong>)!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>100%</b><span>Optimum (N=1)</span></div><div class="kpi warn"><b>75.0%</b><span>N=3 herders</span></div><div class="kpi bad"><b>33.1%</b><span>N=10 herders</span></div><div class="kpi bad"><b>18.1%</b><span>N=20 herders</span></div>`;
+const W = 680, H = 205, sx = scale(0, 21, 56, W - 26), sy = scale(0, 105, 175, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('path', { d: rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${sx(r.n)},${sy(r.y)}`).join(' '), fill: 'none', stroke: COL.terra, 'stroke-width': 2.5 }, g);
+rows.forEach(r => svg('circle', { cx: sx(r.n), cy: sy(r.y), r: 5, fill: COL.teal }, g));
+document.getElementById('tbl').innerHTML = `<thead><tr><th class="n">Users (N)</th><th class="n">Nash Cows</th><th class="n">Optimum</th><th class="n">Yield Left</th></tr></thead><tbody>` + rows.map(r => `<tr><td class="n">${r.n}</td><td class="n">${fmt.n(r.c, 1)}</td><td class="n">50.0</td><td class="n">${fmt.n(r.y, 1)}%</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

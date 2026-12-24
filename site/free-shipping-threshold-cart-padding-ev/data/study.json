@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "num": 555,
+    "slug": "free-shipping-threshold-cart-padding-ev",
+    "title": "Free-Shipping Filler-Item Break-Even",
+    "question": "If you’re $12 short of free shipping ($7 fee), when does tossing in a filler item actually save money?",
+    "parent": "MoneyAtlas",
+    "section": "AJ",
+    "section_name": "Weird behavioral finance, pricing & subscription traps",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "cases": [
+    {
+      "label": "$6 filler, $7 shipping",
+      "gap": 6,
+      "ship": 7
+    },
+    {
+      "label": "$10 filler, $7 shipping",
+      "gap": 10,
+      "ship": 7
+    },
+    {
+      "label": "$12 filler, $7 shipping",
+      "gap": 12,
+      "ship": 7
+    },
+    {
+      "label": "$20 filler, $7 shipping",
+      "gap": 20,
+      "ship": 7
+    },
+    {
+      "label": "$35 filler, $7 shipping",
+      "gap": 35,
+      "ship": 7
+    }
+  ]
+}

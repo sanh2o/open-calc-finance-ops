@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Baumol’s Cost Disease: Mozart Quartet Math</title>
+<meta name="description" content="Why did concert tickets, university tuition, and hospital bills explode far faster than inflation — while TVs got 10× cheaper?">
+<meta property="og:title" content="Baumol’s Cost Disease: Mozart Quartet Math">
+<meta property="og:description" content="Why did concert tickets, university tuition, and hospital bills explode far faster than inflation — while TVs got 10× cheaper?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #680 · Absurd economics, game theory, auctions &amp; social choice · MoneyAtlas · GLOBAL · US · EU</div>
+  <h1>Why did concert tickets, university tuition, and hospital bills explode far faster than inflation — while TVs got 10× cheaper?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Relative real cost index (Year 0 = 1.0) over 60 years at g = 3%/yr</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Assumes stagnant-sector productivity = 0%/yr vs dynamic-sector productivity = g%/yr.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Cost divergence between string quartet &amp; factory widget (g = 3%)</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>You can&#x27;t &#x27;speed up&#x27; a string quartet, nurse bedside shift, or kindergarten teacher by 3% per year without ruining the product!</p><p>That&#x27;s NOT necessarily waste or greed — it&#x27;s pure arithmetic: musicians must still be paid market wages to keep them from switching to tech jobs!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Good news: Baumol&#x27;s disease is literally a side effect of society getting <strong>richer</strong> everywhere else!</li><li>Watch sectors with tight labor ratios (healthcare, higher ed, live arts, childcare) — they predictably outpace CPI forever.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { baumolIndex } from './js/model.js';
+renderChrome({"brandMain": "C(t) = (1 + g)^t", "brandSub": "Baumol Disease", "repo": "https://github.com/sanh2o/open-calc-finance-ops", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.years.map(t => ({ t, idx: baumolIndex(t, 3), tech: 1 / baumolIndex(t, 3) }));
+document.getElementById('thesis').innerHTML = `At just <strong>3%/yr</strong> factory productivity growth, a stagnant <strong>Mozart quartet</strong> climbs <strong>${fmt.n(rows[5].idx, 2)}× pricier</strong> in 50 years — while automated goods fall to <strong>${fmt.pct(rows[5].tech, 0)}</strong> of their starting cost!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi"><b>1.00×</b><span>Year 0</span></div><div class="kpi warn"><b>${fmt.n(rows[2].idx, 2)}×</b><span>Year 20</span></div><div class="kpi bad"><b>${fmt.n(rows[5].idx, 2)}×</b><span>Year 50 quartet</span></div><div class="kpi good"><b>${fmt.n(rows[5].tech, 2)}×</b><span>Year 50 widget</span></div>`;
+const W = 680, H = 205, sx = scale(0, 62, 56, W - 26), sy = scale(0, 6.4, 175, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('path', { d: rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${sx(r.t)},${sy(r.idx)}`).join(' '), fill: 'none', stroke: COL.terra, 'stroke-width': 2.5 }, g);
+svg('path', { d: rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${sx(r.t)},${sy(r.tech)}`).join(' '), fill: 'none', stroke: COL.sage, 'stroke-width': 2.5 }, g);
+document.getElementById('tbl').innerHTML = `<thead><tr><th class="n">Years</th><th class="n">Quartet / Health</th><th class="n">Tech / Factory</th></tr></thead><tbody>` + rows.map(r => `<tr><td class="n">${r.t} yr</td><td class="n">${fmt.n(r.idx, 2)}×</td><td class="n">${fmt.n(r.tech, 2)}×</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

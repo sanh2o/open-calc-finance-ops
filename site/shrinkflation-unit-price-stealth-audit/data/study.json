@@ -1,0 +1,55 @@
+{
+  "meta": {
+    "num": 551,
+    "slug": "shrinkflation-unit-price-stealth-audit",
+    "title": "Shrinkflation Stealth Unit-Price Audit",
+    "question": "When a cereal box quietly drops from 500 g to 425 g at the 'same price', how steep was the stealth hike?",
+    "parent": "MoneyAtlas",
+    "section": "AJ",
+    "section_name": "Weird behavioral finance, pricing & subscription traps",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "GB"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "examples": [
+    {
+      "label": "Snack bag (100→90 g, flat)",
+      "p0": 2,
+      "w0": 100,
+      "p1": 2,
+      "w1": 90
+    },
+    {
+      "label": "Cereal box (500→425 g, flat)",
+      "p0": 5,
+      "w0": 500,
+      "p1": 5,
+      "w1": 425
+    },
+    {
+      "label": "Ice cream (500→425 g, +5%)",
+      "p0": 5,
+      "w0": 500,
+      "p1": 5.25,
+      "w1": 425
+    },
+    {
+      "label": "Detergent (1000→800 g, flat)",
+      "p0": 10,
+      "w0": 1000,
+      "p1": 10,
+      "w1": 800
+    },
+    {
+      "label": "Half-cut extreme (200→100 g)",
+      "p0": 4,
+      "w0": 200,
+      "p1": 4,
+      "w1": 100
+    }
+  ]
+}

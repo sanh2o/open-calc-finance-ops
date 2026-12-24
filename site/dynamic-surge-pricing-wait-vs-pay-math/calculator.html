@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Ride-Hail Surge: Wait vs Pay Math</title>
+<meta name="description" content="Dial base fare ($), surge multiplier, and expected wait (min)">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #560 · Weird behavioral finance, pricing &amp; subscription traps</div>
+  <h1>Dial base fare ($), surge multiplier, and expected wait (min)</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Base fare ($) <span class="v" id="l-b"></span></label><input id="r-b" type="range" min="5" max="40" step="1" value="12"></div>
+<div class="ctl"><label>Surge multiplier <span class="v" id="l-m"></span></label><input id="r-m" type="range" min="1.1" max="3.5" step="0.1" value="2.2"></div>
+<div class="ctl"><label>Expected wait (min) <span class="v" id="l-w"></span></label><input id="r-w" type="range" min="5" max="45" step="5" value="20"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Implied $/hr earned by waiting vs $30/hr anchor</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { impliedVotHr } from './js/model.js';
+renderChrome({"brandMain": "VOT* = Δ$/Δt", "brandSub": "Surge Time Value", "repo": "https://github.com/sanh2o/open-calc-finance-ops", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rb = document.getElementById('r-b'), rm = document.getElementById('r-m'), rw = document.getElementById('r-w');
+function render() {
+  const base = +rb.value, mult = +rm.value, wait = +rw.value;
+  const extra = (mult - 1) * base, vot = impliedVotHr(base, mult, wait);
+  document.getElementById('l-b').textContent = `$${base}`;
+  document.getElementById('l-m').textContent = `${mult.toFixed(1)}×`;
+  document.getElementById('l-w').textContent = `${wait} min`;
+  document.getElementById('ck').innerHTML = `<div class="kpi warn"><b>$${fmt.n(vot, 1)}/hr</b><span>Implied wait pay</span></div><div class="kpi bad"><b>+$${fmt.n(extra, 2)}</b><span>Surge surcharge</span></div><div class="kpi"><b>$${fmt.n(base + extra, 2)}</b><span>Total fare now</span></div><div class="kpi ${vot > 30 ? 'good' : 'bad'}"><b>${vot > 30 ? 'WAIT!' : 'RIDE NOW'}</b><span>vs $30/hr</span></div>`;
+  document.getElementById('cc-note').textContent = vot > 30 ? `Waiting pays $${fmt.n(vot, 0)}/hr tax-free — above a $30/hr benchmark!` : `Cheap enough to ride now unless you enjoy standing around.`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 185, sx = scale(5, 45, 48, W - 24), sy = scale(0, Math.max(80, impliedVotHr(base, mult, 5) * 1.05), 155, 20);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  svg('line', { x1: 48, x2: W - 24, y1: sy(30), y2: sy(30), stroke: COL.sage, 'stroke-dasharray': '4,3' }, g);
+  const pts = []; for (let w = 5; w <= 45; w += 2) pts.push(`${w === 5 ? 'M' : 'L'}${sx(w)},${sy(impliedVotHr(base, mult, w))}`);
+  svg('path', { d: pts.join(' '), fill: 'none', stroke: COL.ochre, 'stroke-width': 2.5 }, g);
+  svg('circle', { cx: sx(wait), cy: sy(vot), r: 6, fill: vot > 30 ? COL.sage : COL.terra, stroke: '#F2EFE8', 'stroke-width': 2 }, g);
+}
+[rb, rm, rw].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

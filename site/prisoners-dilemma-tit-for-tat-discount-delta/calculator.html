@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Iterated Prisoner’s Dilemma: Shadow of Future</title>
+<meta name="description" content="Dial temptation T (betray reward) and rematch probability δ">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #674 · Absurd economics, game theory, auctions &amp; social choice</div>
+  <h1>Dial temptation T (betray reward) and rematch probability δ</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Rematch prob δ <span class="v" id="l-d"></span></label><input id="r-d" type="range" min="0.1" max="0.9" step="0.05" value="0.65"></div>
+<div class="ctl"><label>Betrayal reward T <span class="v" id="l-t"></span></label><input id="r-t" type="range" min="3.5" max="9" step="0.5" value="5"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Cooperate vs betray PV across δ</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { critDelta, coopPV, defectPV } from './js/model.js';
+renderChrome({"brandMain": "δ* = (T−R)/(T−P)", "brandSub": "Coop Threshold", "repo": "https://github.com/sanh2o/open-calc-finance-ops", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rd = document.getElementById('r-d'), rt = document.getElementById('r-t');
+function render() {
+  const d = +rd.value, T = +rt.value, cd = critDelta(3, T, 1), cp = coopPV(d, 3), dp = defectPV(d, T, 1);
+  document.getElementById('l-d').textContent = d.toFixed(2);
+  document.getElementById('l-t').textContent = T.toFixed(1);
+  document.getElementById('ck').innerHTML = `<div class="kpi ${cp >= dp ? 'good' : 'bad'}"><b>${cp.toFixed(1)}</b><span>Cooperate PV</span></div><div class="kpi warn"><b>${dp.toFixed(1)}</b><span>Betray PV</span></div><div class="kpi"><b>δ* = ${cd.toFixed(2)}</b><span>Trust threshold</span></div><div class="kpi"><b>${cp >= dp ? 'TRUST!' : 'DEFECT!'}</b><span>Best move</span></div>`;
+  document.getElementById('cc-note').textContent = `Need rematch chance ≥ ${(cd * 100).toFixed(0)}% to sustain honesty when betrayal pays ${T}!`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 185, sx = scale(0.1, 0.9, 48, W - 24), sy = scale(0, Math.max(coopPV(0.9, 3), defectPV(0.9, T, 1)) * 1.05, 155, 22);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  const pc = [], pd = []; for (let k = 0.1; k <= 0.91; k += 0.05) { pc.push(`${k === 0.1 ? 'M' : 'L'}${sx(k)},${sy(coopPV(k, 3))}`); pd.push(`${k === 0.1 ? 'M' : 'L'}${sx(k)},${sy(defectPV(k, T, 1))}`); }
+  svg('path', { d: pc.join(' '), fill: 'none', stroke: COL.sage, 'stroke-width': 2.5 }, g);
+  svg('path', { d: pd.join(' '), fill: 'none', stroke: COL.terra, 'stroke-width': 2.5 }, g);
+  svg('circle', { cx: sx(d), cy: sy(cp), r: 5.5, fill: COL.sage }, g);
+  svg('circle', { cx: sx(d), cy: sy(dp), r: 5.5, fill: COL.terra }, g);
+}
+[rd, rt].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

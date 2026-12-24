@@ -1,0 +1,8 @@
+index,study_num,slug,param,value
+1,788,drawdown-asymmetry-50pct-loss-needs-100pct,drops_pct,10
+2,788,drawdown-asymmetry-50pct-loss-needs-100pct,drops_pct,20
+3,788,drawdown-asymmetry-50pct-loss-needs-100pct,drops_pct,30
+4,788,drawdown-asymmetry-50pct-loss-needs-100pct,drops_pct,50
+5,788,drawdown-asymmetry-50pct-loss-needs-100pct,drops_pct,65
+6,788,drawdown-asymmetry-50pct-loss-needs-100pct,drops_pct,80
+7,788,drawdown-asymmetry-50pct-loss-needs-100pct,drops_pct,90

@@ -1,0 +1,23 @@
+{
+  "meta": {
+    "num": 677,
+    "slug": "pareto-80-20-power-law-alpha-exponent",
+    "title": "Pareto 80/20 Rule: Exact α = 1.161 Fractal",
+    "question": "If the top 20% own 80% of the pie in a true Pareto distribution, how much does the top 4% (20% of the 20%!) own?",
+    "parent": "PowerLawAtlas",
+    "section": "AV",
+    "section_name": "Absurd economics, game theory, auctions & social choice",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "tops": [
+    0.2,
+    0.1,
+    0.04,
+    0.01,
+    0.008,
+    0.001
+  ]
+}

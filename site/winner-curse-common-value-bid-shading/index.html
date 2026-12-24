@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>The Winner’s Curse: Why Winning Means Overpaying</title>
+<meta name="description" content="If 10 oil firms make unbiased estimates of an offshore lease worth $100M (±$20M), why does the highest bidder routinely lose money?">
+<meta property="og:title" content="The Winner’s Curse: Why Winning Means Overpaying">
+<meta property="og:description" content="If 10 oil firms make unbiased estimates of an offshore lease worth $100M (±$20M), why does the highest bidder routinely lose money?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #678 · Absurd economics, game theory, auctions &amp; social choice · FinanceAtlas · GLOBAL</div>
+  <h1>If 10 oil firms make unbiased estimates of an offshore lease worth $100M (±$20M), why does the highest bidder routinely lose money?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Expected overpayment (% of noise ±ε) vs number of competing bidders N</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Exact expectation of max(N) i.i.d. Uniform[−ε, +ε] estimation errors: (N − 1) / (N + 1).</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Expected overpayment on a $100M lease (±$20M error)</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Petroleum geologists coined the Winner&#x27;s Curse in 1971 after watching oil companies consistently earn dismal returns on Gulf of Mexico auctions!</p><p>More competition does NOT just lower margins — it selects an ever-more-extreme lucky hallucination from the right tail!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Shade your bid strictly BELOW your unbiased estimate whenever bidding on common-value assets (M&amp;A, oil, spectrum, housing!).</li><li>Ask: &#x27;Assuming I just won this bid, what bad news does that reveal about everyone else&#x27;s estimate?&#x27;</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { overpayFrac, overpayAmt } from './js/model.js';
+renderChrome({"brandMain": "V+ε(N−1)/(N+1)", "brandSub": "Winner’s Curse", "repo": "https://github.com/sanh2o/open-calc-finance-ops", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.ns.map(n => ({ n, f: overpayFrac(n), a: overpayAmt(20, n) }));
+document.getElementById('thesis').innerHTML = `On a <strong>$100M asset (±$20M noise)</strong>, even unbiased bidders get slammed: <strong>N = 10 rivals</strong> forces the winner to overpay <strong>+$${rows[4].a.toFixed(1)}M</strong> (<strong>${fmt.pct(rows[4].f, 1)} of max error!</strong>)`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>$0.0M</b><span>1 bidder</span></div><div class="kpi warn"><b>+$${rows[2].a.toFixed(1)}M</b><span>3 bidders</span></div><div class="kpi bad"><b>+$${rows[4].a.toFixed(1)}M</b><span>10 bidders</span></div><div class="kpi bad"><b>+$${rows[6].a.toFixed(1)}M</b><span>50 bidders</span></div>`;
+const W = 680, H = 205, sx = scale(0, 52, 56, W - 26), sy = scale(0, 105, 175, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('path', { d: rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${sx(r.n)},${sy(r.f * 100)}`).join(' '), fill: 'none', stroke: COL.terra, 'stroke-width': 2.5 }, g);
+rows.forEach(r => svg('circle', { cx: sx(r.n), cy: sy(r.f * 100), r: 5, fill: COL.teal }, g));
+document.getElementById('tbl').innerHTML = `<thead><tr><th class="n">Bidders (N)</th><th class="n">% of ±ε</th><th class="n">Overpay ($M)</th><th class="n">Winning Bid</th></tr></thead><tbody>` + rows.map(r => `<tr><td class="n">${r.n}</td><td class="n">${fmt.pct(r.f, 1)}</td><td class="n">+$${r.a.toFixed(1)}M</td><td class="n">$${(100 + r.a).toFixed(1)}M</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

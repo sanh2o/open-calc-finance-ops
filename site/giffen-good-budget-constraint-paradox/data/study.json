@@ -1,0 +1,23 @@
+{
+  "meta": {
+    "num": 676,
+    "slug": "giffen-good-budget-constraint-paradox",
+    "title": "Giffen Paradox: Price Rises, Demand RISES",
+    "question": "Economics 101 swears higher prices cut demand — how can raising the price of rice force a poor household to buy MORE rice?",
+    "parent": "MoneyAtlas",
+    "section": "AV",
+    "section_name": "Absurd economics, game theory, auctions & social choice",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "prices": [
+    0.6,
+    0.8,
+    1.0,
+    1.1,
+    1.2,
+    1.25
+  ]
+}

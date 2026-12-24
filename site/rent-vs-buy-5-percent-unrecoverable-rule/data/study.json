@@ -1,0 +1,28 @@
+{
+  "meta": {
+    "num": 558,
+    "slug": "rent-vs-buy-5-percent-unrecoverable-rule",
+    "title": "Rent vs Buy: The 5% Unrecoverable Rule",
+    "question": "If 'rent is throwing money away', what invisible unrecoverable costs does owning quietly burn every month?",
+    "parent": "MoneyAtlas",
+    "section": "AJ",
+    "section_name": "Weird behavioral finance, pricing & subscription traps",
+    "places": [
+      "CA",
+      "US",
+      "IN",
+      "GB"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "prices": [
+    250000,
+    400000,
+    600000,
+    800000,
+    1000000
+  ],
+  "tax": 0.01,
+  "maint": 0.01,
+  "cap": 0.03
+}

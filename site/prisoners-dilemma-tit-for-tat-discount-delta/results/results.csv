@@ -1,0 +1,7 @@
+index,study_num,slug,param,value
+1,674,prisoners-dilemma-tit-for-tat-discount-delta,deltas,0.1
+2,674,prisoners-dilemma-tit-for-tat-discount-delta,deltas,0.3
+3,674,prisoners-dilemma-tit-for-tat-discount-delta,deltas,0.5
+4,674,prisoners-dilemma-tit-for-tat-discount-delta,deltas,0.7
+5,674,prisoners-dilemma-tit-for-tat-discount-delta,deltas,0.85
+6,674,prisoners-dilemma-tit-for-tat-discount-delta,deltas,0.95

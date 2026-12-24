@@ -1,0 +1,28 @@
+{
+  "meta": {
+    "num": 560,
+    "slug": "dynamic-surge-pricing-wait-vs-pay-math",
+    "title": "Ride-Hail Surge: Wait vs Pay Math",
+    "question": "A 2.2× Uber surge adds $14 — how much is your time actually worth per hour if you wait 20 minutes?",
+    "parent": "MargaGrid",
+    "section": "AJ",
+    "section_name": "Weird behavioral finance, pricing & subscription traps",
+    "places": [
+      "IN",
+      "US",
+      "GB",
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "base_fare": 12,
+  "wait_min": 20,
+  "mults": [
+    1.2,
+    1.5,
+    1.8,
+    2.2,
+    2.6,
+    3.0
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "meta": {
+    "num": 672,
+    "slug": "tragedy-of-commons-overgrazing-nash-drop",
+    "title": "Tragedy of the Commons: N Herders Crash Yield",
+    "question": "If a pasture yields maximum milk at 50 cows, why do 10 independent herders put 91 cows on it and destroy two-thirds of the value?",
+    "parent": "WorldSim",
+    "section": "AV",
+    "section_name": "Absurd economics, game theory, auctions & social choice",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "ns": [
+    1,
+    2,
+    3,
+    5,
+    10,
+    20
+  ]
+}

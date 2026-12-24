@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "num": 788,
+    "slug": "drawdown-asymmetry-50pct-loss-needs-100pct",
+    "title": "Drawdown Asymmetry: Why −50% Needs +100% Back",
+    "question": "Drop 50% and climb back 50% — you’re still down 25%! How violently does required recovery explode as drawdowns deepen?",
+    "parent": "FinanceAtlas",
+    "section": "BG",
+    "section_name": "Personal Finance, Portfolios, Insurance & Retirement Math",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "drops_pct": [
+    10,
+    20,
+    30,
+    50,
+    65,
+    80,
+    90
+  ]
+}

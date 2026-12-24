@@ -1,0 +1,42 @@
+{
+  "meta": {
+    "num": 553,
+    "slug": "credit-card-minimum-payment-debt-trap",
+    "title": "Credit Card Minimum-Payment Trap",
+    "question": "If you owe $2,000 at 24% APR and only pay the minimum, how many years before you escape?",
+    "parent": "MoneyAtlas",
+    "section": "AJ",
+    "section_name": "Weird behavioral finance, pricing & subscription traps",
+    "places": [
+      "US",
+      "CA",
+      "IN",
+      "GB"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "balance": 2000,
+  "apr": 0.24,
+  "plans": [
+    {
+      "label": "2% min ($25 floor)",
+      "mode": "pct",
+      "val": 0.02
+    },
+    {
+      "label": "3% min ($25 floor)",
+      "mode": "pct",
+      "val": 0.03
+    },
+    {
+      "label": "Fixed $80 / mo",
+      "mode": "fix",
+      "val": 80
+    },
+    {
+      "label": "Fixed $150 / mo",
+      "mode": "fix",
+      "val": 150
+    }
+  ]
+}

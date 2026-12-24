@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Giffen Paradox: Price Rises, Demand RISES</title>
+<meta name="description" content="Economics 101 swears higher prices cut demand — how can raising the price of rice force a poor household to buy MORE rice?">
+<meta property="og:title" content="Giffen Paradox: Price Rises, Demand RISES">
+<meta property="og:description" content="Economics 101 swears higher prices cut demand — how can raising the price of rice force a poor household to buy MORE rice?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #676 · Absurd economics, game theory, auctions &amp; social choice · MoneyAtlas · GLOBAL</div>
+  <h1>Economics 101 swears higher prices cut demand — how can raising the price of rice force a poor household to buy MORE rice?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Staple units purchased vs staple price (Budget = $10, Floor = 2,000 kcal)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Illustrative Jensen &amp; Miller (2008) subsistence model: staple = 250 kcal/unit, meat = 250 kcal/unit @ $4.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Optimal calorie-floor bundle as staple price climbs</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Raise the price of rice slightly and poor families can&#x27;t afford BOTH rice and meat anymore — dumping meat frees up just enough cash to replace those missing calories with... EVEN MORE rice!</p><p>Real-world proof arrived in 2008 (Jensen &amp; Miller, AER) among ultra-poor rice/wheat households in China.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Giffen goods require two rare ingredients: (1) strongly inferior staple, and (2) huge share of total income.</li><li>Remember the income effect can overpower the substitution effect inside tight subsistence budgets.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { giffenQty } from './js/model.js';
+renderChrome({"brandMain": "p↑ ⇒ q_staple↑", "brandSub": "Giffen Paradox", "repo": "https://github.com/sanh2o/open-calc-finance-ops", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.prices.map(p => ({ p, qs: giffenQty(p), qm: 8 - giffenQty(p) }));
+document.getElementById('thesis').innerHTML = `Raising staple price from <strong>$0.60 → $1.25</strong> forces the household to drop tasty meat and buy <strong>${fmt.n(rows[0].qs, 2)} → ${fmt.n(rows[5].qs, 2)} staple units</strong> — textbook upward-sloping Giffen demand!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${fmt.n(rows[0].qs, 2)}</b><span>Qty @ $0.60</span></div><div class="kpi warn"><b>${fmt.n(rows[2].qs, 2)}</b><span>Qty @ $1.00</span></div><div class="kpi bad"><b>${fmt.n(rows[5].qs, 2)}</b><span>Qty @ $1.25 (all!)</span></div><div class="kpi"><b>$10</b><span>Tight budget</span></div>`;
+const W = 680, H = 205, sx = scale(0.55, 1.30, 56, W - 26), sy = scale(5.8, 8.4, 175, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('path', { d: rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${sx(r.p)},${sy(r.qs)}`).join(' '), fill: 'none', stroke: COL.terra, 'stroke-width': 2.5 }, g);
+rows.forEach(r => svg('circle', { cx: sx(r.p), cy: sy(r.qs), r: 5, fill: COL.teal }, g));
+document.getElementById('tbl').innerHTML = `<thead><tr><th class="n">Staple Price</th><th class="n">Staple Qty</th><th class="n">Meat Qty</th><th class="n">Total Spend</th></tr></thead><tbody>` + rows.map(r => `<tr><td class="n">$${r.p.toFixed(2)}</td><td class="n">${r.qs.toFixed(2)}</td><td class="n">${r.qm.toFixed(2)}</td><td class="n">$${(r.qs * r.p + r.qm * 4).toFixed(2)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

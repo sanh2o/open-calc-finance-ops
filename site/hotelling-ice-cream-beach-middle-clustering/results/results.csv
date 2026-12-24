@@ -1,0 +1,6 @@
+name,a,b
+"Social optimal (25, 75)",25,75
+"Drifting (35, 65)",35,65
+"Tight (45, 55)",45,55
+"Pure Nash (50, 50)",50,50
+"Extreme ends (0, 100)",0,100

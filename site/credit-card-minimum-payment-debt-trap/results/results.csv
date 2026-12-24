@@ -1,0 +1,5 @@
+label,mode,val
+"2% min ($25 floor)","pct",0.02
+"3% min ($25 floor)","pct",0.03
+"Fixed $80 / mo","fix",80
+"Fixed $150 / mo","fix",150

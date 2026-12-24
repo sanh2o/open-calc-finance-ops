@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Sequence-of-Returns Risk: Same Average, Opposite Fate</title>
+<meta name="description" content="Two retirees earn the EXACT SAME 10-year returns in reverse order while withdrawing $50k/yr — why does one go broke while the other gets rich?">
+<meta property="og:title" content="Sequence-of-Returns Risk: Same Average, Opposite Fate">
+<meta property="og:description" content="Two retirees earn the EXACT SAME 10-year returns in reverse order while withdrawing $50k/yr — why does one go broke while the other gets rich?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #782 · Personal Finance, Portfolios, Insurance &amp; Retirement Math · FinanceAtlas · GLOBAL · US · IN</div>
+  <h1>Two retirees earn the EXACT SAME 10-year returns in reverse order while withdrawing $50k/yr — why does one go broke while the other gets rich?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Portfolio balance ($k) over 10 years: Early Crash vs Late Crash (exact same returns!)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Exact mirrored 10-year cycle: [−25, −15, +5, +12, +14, +14, +15, +16, +18, +20]% vs reversed!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Year-by-year ending balance ($k) withdrawing $70k/yr from $1,000k</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Selling shares to buy groceries during a Year-1 bear market locks in permanent loss — robbing your future recovery of units to compound!</p><p>That&#x27;s why the 5 years before and after retirement are called the &#x27;fragile decade&#x27; — cash buffers save retirees far more than extra return!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Keep 1–2 years of essential spending in short bonds/cash entering retirement so you never sell stocks inside a −25% crash.</li><li>Dynamic guardrails (trimming spend −10% in bear years) slash sequence-of-returns ruin massively!</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { simSeq } from './js/model.js';
+renderChrome({"brandMain": "Order(r_i)!", "brandSub": "Sequence Risk", "repo": "https://github.com/sanh2o/open-calc-finance-ops", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rev = [...data.returns].reverse();
+const pe = simSeq(1000, 70, data.returns), pl = simSeq(1000, 70, rev);
+document.getElementById('thesis').innerHTML = `Exact same 10 annual returns (avg <strong>+7.4%</strong>) with <strong>$70k/yr draw</strong> from $1M: <strong>Early Crash</strong> ends at <strong>$${fmt.n(pe.at(-1), 0)}k</strong> — <strong>Late Crash</strong> finishes at <strong>$${fmt.n(pl.at(-1), 0)}k (+$${fmt.n(pl.at(-1) - pe.at(-1), 0)}k richer!)</strong>`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>$${fmt.n(pe.at(-1), 0)}k</b><span>Crash first (Yr 1–2)</span></div><div class="kpi good"><b>$${fmt.n(pl.at(-1), 0)}k</b><span>Crash last (Yr 9–10)</span></div><div class="kpi warn"><b>+$${fmt.n(pl.at(-1) - pe.at(-1), 0)}k</b><span>Pure order gap</span></div><div class="kpi"><b>$0 gap</b><span>If $0 drawn</span></div>`;
+const W = 680, H = 205, sx = scale(0, 10, 56, W - 26), sy = scale(0, Math.max(...pl) * 1.1, 175, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('path', { d: pl.map((v, i) => `${i === 0 ? 'M' : 'L'}${sx(i)},${sy(v)}`).join(' '), fill: 'none', stroke: COL.sage, 'stroke-width': 2.6 }, g);
+svg('path', { d: pe.map((v, i) => `${i === 0 ? 'M' : 'L'}${sx(i)},${sy(v)}`).join(' '), fill: 'none', stroke: COL.terra, 'stroke-width': 2.5 }, g);
+document.getElementById('tbl').innerHTML = `<thead><tr><th class="n">Year</th><th class="n">Crash First</th><th class="n">Crash Last</th><th class="n">Order Gap</th></tr></thead><tbody>` + pe.map((v, i) => `<tr><td class="n">${i}</td><td class="n">$${fmt.n(v, 0)}k</td><td class="n">$${fmt.n(pl[i], 0)}k</td><td class="n">+$${fmt.n(pl[i] - v, 0)}k</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

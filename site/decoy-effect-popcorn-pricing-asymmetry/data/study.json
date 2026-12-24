@@ -1,0 +1,34 @@
+{
+  "meta": {
+    "num": 552,
+    "slug": "decoy-effect-popcorn-pricing-asymmetry",
+    "title": "Movie Popcorn Decoy Pricing Math",
+    "question": "Why does every theater sell a 'terrible deal' Medium popcorn priced just 50¢ below Large?",
+    "parent": "FinanceAtlas",
+    "section": "AJ",
+    "section_name": "Weird behavioral finance, pricing & subscription traps",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "tiers": [
+    {
+      "label": "Small (80 g)",
+      "price": 4.0,
+      "grams": 80
+    },
+    {
+      "label": "Medium DECOY (120 g)",
+      "price": 7.0,
+      "grams": 120
+    },
+    {
+      "label": "Large TARGET (200 g)",
+      "price": 7.5,
+      "grams": 200
+    }
+  ]
+}

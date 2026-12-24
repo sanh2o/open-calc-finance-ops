@@ -1,0 +1,27 @@
+{
+  "meta": {
+    "num": 789,
+    "slug": "fire-savings-rate-years-to-retire-curve",
+    "title": "FIRE Math: Why Savings Rate Alone Sets Retirement",
+    "question": "Starting from $0, how many years until you never have to work again — and why does your salary cancel out completely?",
+    "parent": "FinanceAtlas",
+    "section": "BG",
+    "section_name": "Personal Finance, Portfolios, Insurance & Retirement Math",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "rates": [
+    10,
+    15,
+    25,
+    35,
+    50,
+    60,
+    70,
+    80
+  ]
+}

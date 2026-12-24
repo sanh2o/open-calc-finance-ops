@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "num": 679,
+    "slug": "median-voter-theorem-two-party-pull",
+    "title": "Median Voter Theorem: Magnetic Pull to 50%",
+    "question": "Why do two rival candidates sounding fiercely polar in primaries suddenly sprint straight toward the exact political center in the general election?",
+    "parent": "s4w",
+    "section": "AV",
+    "section_name": "Absurd economics, game theory, auctions & social choice",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "pos_a": [
+    10,
+    25,
+    40,
+    50,
+    60,
+    74
+  ]
+}

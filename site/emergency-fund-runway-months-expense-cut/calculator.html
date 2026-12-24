@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Runway Leverage: Why Cutting Burn 50% Doubles Cash</title>
+<meta name="description" content="Dial baseline cash runway (months) and emergency expense cut (%)">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #790 · Personal Finance, Portfolios, Insurance &amp; Retirement Math</div>
+  <h1>Dial baseline cash runway (months) and emergency expense cut (%)</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Normal runway (mo) <span class="v" id="l-b"></span></label><input id="r-b" type="range" min="1" max="18" step="1" value="6"></div>
+<div class="ctl"><label>Expense cut (%) <span class="v" id="l-c"></span></label><input id="r-c" type="range" min="0" max="70" step="5" value="30"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Effective runway (months) vs expense cut %</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { effRunway, runwayMult } from './js/model.js';
+renderChrome({"brandMain": "M = M₀ / (1 − cut)", "brandSub": "Cash Runway", "repo": "https://github.com/sanh2o/open-calc-finance-ops", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rb = document.getElementById('r-b'), rc = document.getElementById('r-c');
+function render() {
+  const b = +rb.value, c = +rc.value, m = effRunway(b, c);
+  document.getElementById('l-b').textContent = `${b} mo`;
+  document.getElementById('l-c').textContent = `−${c}%`;
+  document.getElementById('ck').innerHTML = `<div class="kpi good"><b>${fmt.n(m, 1)} mo</b><span>Stretched runway</span></div><div class="kpi warn"><b>+${fmt.n(m - b, 1)} mo</b><span>Extra time</span></div><div class="kpi"><b>${fmt.n(runwayMult(c), 2)}×</b><span>Leverage</span></div><div class="kpi"><b>${100 - c}%</b><span>Crisis burn</span></div>`;
+  document.getElementById('cc-note').textContent = `Every deeper slice of burn yields bigger and bigger extra months!`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 175, sx = scale(0, 70, 48, W - 24), sy = scale(0, effRunway(b, 70) * 1.1, 148, 22);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  const pts = []; for (let x = 0; x <= 70; x += 5) pts.push(`${x === 0 ? 'M' : 'L'}${sx(x)},${sy(effRunway(b, x))}`);
+  svg('path', { d: pts.join(' '), fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+  svg('circle', { cx: sx(c), cy: sy(m), r: 6, fill: COL.terra, stroke: '#F2EFE8', 'stroke-width': 2 }, g);
+}
+[rb, rc].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

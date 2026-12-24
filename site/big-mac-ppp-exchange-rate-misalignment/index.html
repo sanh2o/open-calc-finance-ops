@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Big Mac Index: Purchasing Power Reality</title>
+<meta name="description" content="Why does $5 buy barely a sandwich in Zurich yet pay for a full meal in Mumbai — and how does a burger spot overvalued currencies?">
+<meta property="og:title" content="Big Mac Index: Purchasing Power Reality">
+<meta property="og:description" content="Why does $5 buy barely a sandwich in Zurich yet pay for a full meal in Mumbai — and how does a burger spot overvalued currencies?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #675 · Absurd economics, game theory, auctions &amp; social choice · MoneyAtlas · US · IN · JP · EU · CA</div>
+  <h1>Why does $5 buy barely a sandwich in Zurich yet pay for a full meal in Mumbai — and how does a burger spot overvalued currencies?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Illustrative burger price in USD &amp; implied % vs US ($5.69)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Illustrative reference spot rates and local burger prices inspired by The Economist Big Mac Index (2024–2025 style).</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Illustrative Big Mac PPP comparison across 5 economies</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Balassa–Samuelson explains why the burger test never converges to 0%: haircuts, waiters, and kitchen rent don&#x27;t get shipped in containers — rich high-wage countries naturally charge higher local prices!</p><p>Still, as a quick travel-budget radar, PPP beats headline GDP per capita by miles.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Use GDP-adjusted PPP (not raw FX) when comparing salaries across Bangalore, Tokyo, London, and San Francisco.</li><li>Formula: Misalignment % = ((Local_USD / US_USD) − 1) × 100.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { pppGapPct, burgersFor100 } from './js/model.js';
+renderChrome({"brandMain": "PPP = P_loc / P_US", "brandSub": "Big Mac PPP", "repo": "https://github.com/sanh2o/open-calc-finance-ops", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.countries.map(c => ({ ...c, gap: pppGapPct(c.usd, data.us_usd), n100: burgersFor100(c.usd) }));
+document.getElementById('thesis').innerHTML = `Same <strong>$100 bill</strong> buys <strong>${fmt.n(rows[0].n100, 0)} burgers in India</strong>, <strong>${fmt.n(rows[3].n100, 1)} in the US</strong>, and only <strong>${fmt.n(rows[5].n100, 1)} in Switzerland</strong> — a <strong>3.2× purchasing-power swing</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${rows[0].gap.toFixed(0)}%</b><span>India vs US</span></div><div class="kpi good"><b>${rows[1].gap.toFixed(0)}%</b><span>Japan vs US</span></div><div class="kpi"><b>0%</b><span>US ($5.69)</span></div><div class="kpi bad"><b>+${rows[5].gap.toFixed(0)}%</b><span>Switzerland</span></div>`;
+const W = 680, H = 225, sx = scale(0, 9.2, 155, W - 45);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('line', { x1: sx(5.69), y1: 15, x2: sx(5.69), y2: 210, stroke: COL.muted, 'stroke-dasharray': '5 3', 'stroke-width': 1.5 }, g);
+rows.forEach((r, i) => {
+  const y = 20 + i * 32;
+  text(g, 148, y + 15, r.name, { 'text-anchor': 'end', 'font-size': 10.5 });
+  svg('rect', { x: 155, y, width: sx(r.usd) - 155, height: 22, rx: 3, fill: r.gap > 10 ? COL.terra : r.gap < -15 ? COL.sage : COL.teal }, g);
+  text(g, sx(r.usd) + 6, y + 15, `$${r.usd.toFixed(2)} (${r.gap >= 0 ? '+' : ''}${r.gap.toFixed(0)}%)`, { 'font-size': 9.8, fill: COL.ink });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Economy</th><th class="n">USD Price</th><th class="n">vs US</th><th class="n">Per $100</th></tr></thead><tbody>` + rows.map(r => `<tr><td>${r.name}</td><td class="n">$${r.usd.toFixed(2)}</td><td class="n">${r.gap >= 0 ? '+' : ''}${r.gap.toFixed(1)}%</td><td class="n">${r.n100.toFixed(1)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

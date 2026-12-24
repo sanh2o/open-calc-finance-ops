@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>All-Pay Auctions: Why Lobbyists Burn 100%</title>
+<meta name="description" content="If N companies fight over a $100M government contract where EVERY bidder pays whether they win or lose, how much gets burned total?">
+<meta property="og:title" content="All-Pay Auctions: Why Lobbyists Burn 100%">
+<meta property="og:description" content="If N companies fight over a $100M government contract where EVERY bidder pays whether they win or lose, how much gets burned total?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #671 · Absurd economics, game theory, auctions &amp; social choice · FinanceAtlas · GLOBAL</div>
+  <h1>If N companies fight over a $100M government contract where EVERY bidder pays whether they win or lose, how much gets burned total?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Symmetric Nash equilibrium bid CDF F(b) = (b / V)^(1/(N−1))</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Full rent dissipation: expected total spending across all N bidders equals exact 100% of prize V!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Expected individual bid vs total spending ($100 prize)</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Even when 20 rivals jump in, nobody gets rich: each lowers their average bid to $5 — yet 20 × $5 STILL burns the entire $100 prize into pure smoke!</p><p>That&#x27;s why economists call lobbying wars, patent races, and arms races <strong>Tullock contests</strong> — huge effort, zero net wealth created.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Spot all-pay traps anywhere losers forfeit effort: unpaid design pitches, aggressive RFPs, prestige exams, and bidding wars.</li><li>Set explicit spending caps or shift to second-price sealed auctions when you want honest pricing without burned effort.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { allPayCdf, expectedBid, totalSpent } from './js/model.js';
+renderChrome({"brandMain": "E[Σ bids] = V", "brandSub": "All-Pay Auction", "repo": "https://github.com/sanh2o/open-calc-finance-ops", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.bidders.map(n => ({ n, eb: expectedBid(100, n), tot: totalSpent(100, n), p50: allPayCdf(50, 100, n) }));
+document.getElementById('thesis').innerHTML = `Whether <strong>2 rivals or 50 rivals</strong> fight over a $100 prize, average individual bids shrink from <strong>$50 → $2</strong> — yet combined spending stays pinned at exact <strong>$100 (100% rent dissipation!)</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi warn"><b>$50.0</b><span>Avg bid (N=2)</span></div><div class="kpi warn"><b>$10.0</b><span>Avg bid (N=10)</span></div><div class="kpi good"><b>$2.0</b><span>Avg bid (N=50)</span></div><div class="kpi bad"><b>$100 (100%)</b><span>Total burned</span></div>`;
+const W = 680, H = 205, sx = scale(0, 100, 56, W - 26), sy = scale(0, 1.05, 175, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+[[2, COL.teal], [5, COL.ochre], [20, COL.terra]].forEach(([n, col]) => {
+  const pts = []; for (let b = 0; b <= 100; b += 4) pts.push(`${b === 0 ? 'M' : 'L'}${sx(b)},${sy(allPayCdf(b, 100, n))}`);
+  svg('path', { d: pts.join(' '), fill: 'none', stroke: col, 'stroke-width': 2.5 }, g);
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th class="n">Bidders (N)</th><th class="n">Avg Bid / Player</th><th class="n">P(bid ≤ $50)</th><th class="n">Total Burned</th></tr></thead><tbody>` + rows.map(r => `<tr><td class="n">${r.n}</td><td class="n">$${r.eb.toFixed(2)}</td><td class="n">${fmt.pct(r.p50, 1)}</td><td class="n">$${r.tot.toFixed(0)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

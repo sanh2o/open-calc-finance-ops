@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "num": 786,
+    "slug": "deductible-vs-premium-insurance-breakeven",
+    "title": "Insurance Deductible Math: The Exact Breakeven Rate",
+    "question": "Should you pay $600 more per year for a $500 deductible instead of $1,500 — or are you overpaying for tiny risks?",
+    "parent": "FinanceAtlas",
+    "section": "BG",
+    "section_name": "Personal Finance, Portfolios, Insurance & Retirement Math",
+    "places": [
+      "US",
+      "IN",
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "d_prems": [
+    100,
+    200,
+    350,
+    500,
+    600,
+    800
+  ]
+}

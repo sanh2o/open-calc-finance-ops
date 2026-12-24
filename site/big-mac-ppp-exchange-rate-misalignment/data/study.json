@@ -1,0 +1,46 @@
+{
+  "meta": {
+    "num": 675,
+    "slug": "big-mac-ppp-exchange-rate-misalignment",
+    "title": "Big Mac Index: Purchasing Power Reality",
+    "question": "Why does $5 buy barely a sandwich in Zurich yet pay for a full meal in Mumbai — and how does a burger spot overvalued currencies?",
+    "parent": "MoneyAtlas",
+    "section": "AV",
+    "section_name": "Absurd economics, game theory, auctions & social choice",
+    "places": [
+      "US",
+      "IN",
+      "JP",
+      "EU",
+      "CA"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "us_usd": 5.69,
+  "countries": [
+    {
+      "name": "India (INR)",
+      "usd": 2.55
+    },
+    {
+      "name": "Japan (JPY)",
+      "usd": 3.1
+    },
+    {
+      "name": "Canada (CAD)",
+      "usd": 5.2
+    },
+    {
+      "name": "USA (USD)",
+      "usd": 5.69
+    },
+    {
+      "name": "Euro Area (EUR)",
+      "usd": 6.1
+    },
+    {
+      "name": "Switzerland (CHF)",
+      "usd": 8.05
+    }
+  ]
+}

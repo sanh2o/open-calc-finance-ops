@@ -1,0 +1,6 @@
+label,p0,w0,p1,w1
+"Snack bag (100→90 g, flat)",2,100,2,90
+"Cereal box (500→425 g, flat)",5,500,5,425
+"Ice cream (500→425 g, +5%)",5,500,5.25,425
+"Detergent (1000→800 g, flat)",10,1000,10,800
+"Half-cut extreme (200→100 g)",4,200,4,100

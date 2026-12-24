@@ -1,0 +1,9 @@
+index,study_num,slug,param,value
+1,789,fire-savings-rate-years-to-retire-curve,rates,10
+2,789,fire-savings-rate-years-to-retire-curve,rates,15
+3,789,fire-savings-rate-years-to-retire-curve,rates,25
+4,789,fire-savings-rate-years-to-retire-curve,rates,35
+5,789,fire-savings-rate-years-to-retire-curve,rates,50
+6,789,fire-savings-rate-years-to-retire-curve,rates,60
+7,789,fire-savings-rate-years-to-retire-curve,rates,70
+8,789,fire-savings-rate-years-to-retire-curve,rates,80

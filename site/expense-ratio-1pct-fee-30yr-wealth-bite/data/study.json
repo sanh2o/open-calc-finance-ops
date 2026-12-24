@@ -1,0 +1,26 @@
+{
+  "meta": {
+    "num": 783,
+    "slug": "expense-ratio-1pct-fee-30yr-wealth-bite",
+    "title": "The 'Tiny' 1% Fund Fee Eats 25% of Your Wealth",
+    "question": "A 1.0% annual management fee sounds almost free — how much of a 30-year nest egg does it quietly siphon away?",
+    "parent": "FinanceAtlas",
+    "section": "BG",
+    "section_name": "Personal Finance, Portfolios, Insurance & Retirement Math",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "fees_pct": [
+    0.03,
+    0.1,
+    0.25,
+    0.5,
+    1.0,
+    1.5,
+    2.0
+  ]
+}

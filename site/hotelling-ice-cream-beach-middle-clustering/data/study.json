@@ -1,0 +1,42 @@
+{
+  "meta": {
+    "num": 673,
+    "slug": "hotelling-ice-cream-beach-middle-clustering",
+    "title": "Hotelling’s Beach: Why Rivals Cluster Together",
+    "question": "Why are gas stations, coffee chains, and rival political parties ALWAYS glued right next to each other instead of spreading out nicely?",
+    "parent": "NagaraAtlas",
+    "section": "AV",
+    "section_name": "Absurd economics, game theory, auctions & social choice",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "pairs": [
+    {
+      "name": "Social optimal (25, 75)",
+      "a": 25,
+      "b": 75
+    },
+    {
+      "name": "Drifting (35, 65)",
+      "a": 35,
+      "b": 65
+    },
+    {
+      "name": "Tight (45, 55)",
+      "a": 45,
+      "b": 55
+    },
+    {
+      "name": "Pure Nash (50, 50)",
+      "a": 50,
+      "b": 50
+    },
+    {
+      "name": "Extreme ends (0, 100)",
+      "a": 0,
+      "b": 100
+    }
+  ]
+}
