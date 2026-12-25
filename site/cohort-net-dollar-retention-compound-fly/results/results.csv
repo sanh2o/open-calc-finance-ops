@@ -1,0 +1,7 @@
+name,ndr
+"Leaky SMB (80% NDR)",0.8
+"Average SMB (90% NDR)",0.9
+"Flat (100% NDR)",1
+"Solid B2B (110% NDR)",1.1
+"Elite SaaS (120% NDR)",1.2
+"Usage cloud (135% NDR)",1.35

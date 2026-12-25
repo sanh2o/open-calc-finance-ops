@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Black–Scholes Options: Convexity, Gamma &amp; Put–Call Parity</title>
+<meta name="description" content="Why does an option gain MORE when the stock jumps +10% than it loses when the stock drops −10%?">
+<meta property="og:title" content="Black–Scholes Options: Convexity, Gamma &amp; Put–Call Parity">
+<meta property="og:description" content="Why does an option gain MORE when the stock jumps +10% than it loses when the stock drops −10%?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #939 · Portfolio Math, Corporate Finance, Queues &amp; Pricing Mechanics · FinanceAtlas · GLOBAL · US · IN</div>
+  <h1>Why does an option gain MORE when the stock jumps +10% than it loses when the stock drops −10%?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Call value (teal) vs. intrinsic payoff max(S−K, 0) (dashed) · K=$100, σ=25%, T=0.25y</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">The vertical gap above intrinsic value is pure time value bought for convexity!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Exact Black–Scholes call, put, delta, and gamma (K=$100, T=0.25 yr, r=4%, σ=25%)</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Every option buyer pays daily time-decay (theta) rent purely to hold that upward-curving Gamma smile — while option sellers collect rent until a sudden tail gap punishes them!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>C − P = S − K·e^(−rT)</strong> locks calls and puts together identically.</li><li>Positive <strong>Gamma</strong> bends gains steeper than losses.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { bsPrice } from './js/model.js';
+renderChrome({"brandMain": "C = S·N(d₁) − Ke⁻ʳᵗN(d₂)", "brandSub": "Black-Scholes", "repo": "https://github.com/sanh2o/open-calc-finance-ops", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const atm = bsPrice(100, 100, 0.25, 0.04, 0.25);
+const up = bsPrice(110, 100, 0.25, 0.04, 0.25).call - atm.call;
+const dn = bsPrice(90, 100, 0.25, 0.04, 0.25).call - atm.call;
+document.getElementById('thesis').innerHTML = `On an ATM 3-month call ($100 strike, 25% vol), a <strong>+10% jump</strong> makes <strong>+$${up.toFixed(2)}</strong> while a <strong>−10% drop</strong> loses only <strong>−$${Math.abs(dn).toFixed(2)}</strong>! That asymmetric smile is positive <strong>Gamma (${atm.gamma.toFixed(3)})</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>$${atm.call.toFixed(2)}</b><span>ATM Call</span></div><div class="kpi"><b>$${atm.put.toFixed(2)}</b><span>ATM Put</span></div><div class="kpi warn"><b>${atm.delta.toFixed(2)}</b><span>ATM Delta</span></div><div class="kpi good"><b>${atm.gamma.toFixed(3)}</b><span>ATM Gamma</span></div>`;
+const W = 680, H = 220, sx = scale(75, 135, 50, W - 24), sy = scale(0, 40, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('path', { d: `M${sx(75)},${sy(0)}L${sx(100)},${sy(0)}L${sx(135)},${sy(35)}`, fill: 'none', stroke: COL.line2, 'stroke-dasharray': '4 3', 'stroke-width': 2 }, g);
+let d = ''; for (let s = 75; s <= 135; s += 1) d += `${s===75?'M':'L'}${sx(s)},${sy(bsPrice(s,100,0.25,0.04,0.25).call)}`;
+svg('path', { d, fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+svg('circle', { cx: sx(100), cy: sy(atm.call), r: 5, fill: COL.terra }, g);
+text(g, W / 2, 202, 'Spot price S ($75 → $135, strike K = $100)', { 'text-anchor': 'middle', 'font-size': 10 });
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Spot</th><th class="n">Call</th><th class="n">Put</th><th class="n">Delta</th><th class="n">Gamma</th></tr></thead><tbody>` + data.spots.map(sp => {
+  const b = bsPrice(sp.s, 100, 0.25, 0.04, 0.25);
+  return `<tr><td>${sp.name}</td><td class="n">$${b.call.toFixed(2)}</td><td class="n">$${b.put.toFixed(2)}</td><td class="n">${b.delta.toFixed(3)}</td><td class="n">${b.gamma.toFixed(4)}</td></tr>`;
+}).join('') + `</tbody>`;
+</script>
+</body></html>

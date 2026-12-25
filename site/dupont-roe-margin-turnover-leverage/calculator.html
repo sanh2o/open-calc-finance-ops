@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · DuPont ROE: Three Totally Different Ways to Earn 18%</title>
+<meta name="description" content="Dial profit margin, asset turnover, and equity multiplier">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #932 · Portfolio Math, Corporate Finance, Queues &amp; Pricing Mechanics</div>
+  <h1>Dial profit margin, asset turnover, and equity multiplier</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Net margin (%) <span class="v" id="l-m"></span></label><input id="r-m" type="range" min="1" max="35" step="0.5" value="10"></div>
+<div class="ctl"><label>Asset turnover (×) <span class="v" id="l-t"></span></label><input id="r-t" type="range" min="0.1" max="4" step="0.1" value="1.0"></div>
+<div class="ctl"><label>Equity multiplier (×) <span class="v" id="l-l"></span></label><input id="r-l" type="range" min="1" max="12" step="0.2" value="1.8"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">ROA vs. levered ROE (terracotta when leverage &gt; 4×)</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { dupontRoe, dupontRoa } from './js/model.js';
+renderChrome({"brandMain": "ROE = M · T · L", "brandSub": "DuPont Identity", "repo": "https://github.com/sanh2o/open-calc-finance-ops", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rm=document.getElementById('r-m'), rt=document.getElementById('r-t'), rl=document.getElementById('r-l');
+function render() {
+  const m=+rm.value/100, t=+rt.value, l=+rl.value, roa=dupontRoa(m,t), roe=dupontRoe(m,t,l);
+  document.getElementById('l-m').textContent=`${(m*100).toFixed(1)}%`; document.getElementById('l-t').textContent=`${t.toFixed(1)}×`; document.getElementById('l-l').textContent=`${l.toFixed(1)}×`;
+  document.getElementById('ck').innerHTML = `<div class="kpi ${l>4?'bad':'good'}"><b>${(roe*100).toFixed(1)}%</b><span>ROE (M×T×L)</span></div><div class="kpi"><b>${(roa*100).toFixed(1)}%</b><span>ROA (M×T)</span></div><div class="kpi warn"><b>+${((roe-roa)*100).toFixed(1)} pp</b><span>Leverage boost</span></div><div class="kpi"><b>${((l-1)/l*100).toFixed(0)}%</b><span>Debt / Assets</span></div>`;
+  document.getElementById('cc-note').textContent = `Always check ROA before praising high ROE — leverage magnifies losses symmetrically too!`;
+  const host=clear(document.getElementById('cc')), W=560, H=140, sx=scale(0,Math.max(0.3,roe*1.15),90,W-30);
+  const g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},host);
+  svg('rect',{x:90,y:28,width:Math.max(4,sx(roa)-90),height:32,rx:3,fill:COL.teal},g);
+  svg('rect',{x:90,y:76,width:Math.max(4,sx(roe)-90),height:32,rx:3,fill:l>4?COL.terra:COL.indigo},g);
+  text(g,82,49,'ROA',{'text-anchor':'end','font-size':11});
+  text(g,82,97,'ROE',{'text-anchor':'end','font-size':11});
+  text(g,sx(roa)+6,49,`${(roa*100).toFixed(1)}%`,{'font-size':11});
+  text(g,sx(roe)+6,97,`${(roe*100).toFixed(1)}%`,{'font-size':11});
+}
+[rm,rt,rl].forEach(x=>{x.addEventListener('input',render);x.addEventListener('change',render);});
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

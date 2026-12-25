@@ -1,0 +1,7 @@
+name,r,g
+"Bubble edge (r−g = 1.5%)",0.065,0.05
+"High growth (r−g = 2.5%)",0.075,0.05
+"Quality compounder (3.5%)",0.08,0.045
+"Core market (r−g = 5.0%)",0.09,0.04
+"Value stock (r−g = 7.0%)",0.1,0.03
+"Distressed / high r (10%)",0.12,0.02

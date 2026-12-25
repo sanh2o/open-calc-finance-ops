@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "num": 937,
+    "slug": "inventory-turns-gmroi-retail-shelf-math",
+    "title": "Retail GMROI: Why Low-Margin Milk Beats High-Margin Jewelry",
+    "question": "How can a supermarket selling milk at 15% margin earn 4× more cash per shelf dollar than a jeweler at 60% margin?",
+    "parent": "OperationsStudio",
+    "section": "BV",
+    "section_name": "Portfolio Math, Corporate Finance, Queues & Pricing Mechanics",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "categories": [
+    {
+      "name": "Fine jewelry",
+      "gmPct": 60,
+      "turns": 1.0
+    },
+    {
+      "name": "Furniture",
+      "gmPct": 45,
+      "turns": 2.5
+    },
+    {
+      "name": "Electronics",
+      "gmPct": 22,
+      "turns": 8.0
+    },
+    {
+      "name": "Apparel",
+      "gmPct": 50,
+      "turns": 3.5
+    },
+    {
+      "name": "Supermarket dry",
+      "gmPct": 25,
+      "turns": 12.0
+    },
+    {
+      "name": "Fresh dairy / milk",
+      "gmPct": 15,
+      "turns": 30.0
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "num": 934,
+    "slug": "erlang-c-call-center-staffing-sla-cliff",
+    "title": "Erlang-C Staffing: Why One Extra Agent Saves a Call Center",
+    "question": "If 10 agents handle 9.5 Erlangs of traffic, how brutally do wait times collapse if you drop just ONE agent?",
+    "parent": "OperationsStudio",
+    "section": "BV",
+    "section_name": "Portfolio Math, Corporate Finance, Queues & Pricing Mechanics",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "US"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "staffing": [
+    {
+      "name": "9 agents (89% busy)",
+      "a": 8,
+      "c": 9
+    },
+    {
+      "name": "10 agents (80% busy)",
+      "a": 8,
+      "c": 10
+    },
+    {
+      "name": "11 agents (73% busy)",
+      "a": 8,
+      "c": 11
+    },
+    {
+      "name": "12 agents (67% busy)",
+      "a": 8,
+      "c": 12
+    },
+    {
+      "name": "13 agents (62% busy)",
+      "a": 8,
+      "c": 13
+    },
+    {
+      "name": "14 agents (57% busy)",
+      "a": 8,
+      "c": 14
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Operating Leverage: Why Airlines Print Billions or Go Bust</title>
+<meta name="description" content="Why does a −10% revenue dip turn a SaaS or airline profit straight into a catastrophic −50% crash?">
+<meta property="og:title" content="Operating Leverage: Why Airlines Print Billions or Go Bust">
+<meta property="og:description" content="Why does a −10% revenue dip turn a SaaS or airline profit straight into a catastrophic −50% crash?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #935 · Portfolio Math, Corporate Finance, Queues &amp; Pricing Mechanics · OperationsStudio · GLOBAL · US · IN</div>
+  <h1>Why does a −10% revenue dip turn a SaaS or airline profit straight into a catastrophic −50% crash?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Degree of Operating Leverage (% profit swing per 1% sales move)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">High fixed costs amplify BOTH boom-time windfalls and recession wipeouts!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Break-even revenue, profit margin, and DOL at $100M sales</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>That exact straight line creates Hollywood-style booms and busts for planes, hotels, foundries, and pure SaaS: once you clear fixed overhead, every incremental seat or license drops almost straight to the bottom line!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>DOL = CM / EBIT</strong> jumps steeply right near break-even.</li><li>Software and airlines share extreme upside AND downside leverage.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { ebit, breakEvenRev, dol } from './js/model.js';
+renderChrome({"brandMain": "DOL = CM / EBIT", "brandSub": "Operating Leverage", "repo": "https://github.com/sanh2o/open-calc-finance-ops", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+document.getElementById('thesis').innerHTML = `A <strong>consulting shop</strong> ($20M fixed) shows DOL = <strong>${dol(100,0.65,20).toFixed(2)}×</strong>. An <strong>airline</strong> ($52M fixed) spikes to <strong>${dol(100,0.40,52).toFixed(2)}×</strong> — meaning a tiny <strong>−10% passenger dip</strong> wipes out <strong>${Math.min(100,dol(100,0.40,52)*10).toFixed(0)}% of operating profit</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${dol(100,0.65,20).toFixed(2)}×</b><span>Consulting DOL</span></div><div class="kpi warn"><b>${dol(100,0.55,35).toFixed(2)}×</b><span>Factory DOL</span></div><div class="kpi bad"><b>${dol(100,0.40,52).toFixed(2)}×</b><span>Airline DOL</span></div><div class="kpi bad"><b>$${breakEvenRev(0.40,52).toFixed(0)}M</b><span>Airline BEP</span></div>`;
+const W = 680, H = 220, sy = scale(0, 9, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.firms.forEach((f, i) => {
+  const d = dol(f.rev, f.varPct, f.fixed), x = 52 + i * 102;
+  svg('rect', { x, y: Math.max(24, sy(d)), width: 46, height: Math.max(2, 180 - Math.max(24, sy(d))), rx: 3, fill: d > 5 ? COL.terra : COL.teal }, g);
+  text(g, x + 23, 198, f.name.split(' ')[0], { 'text-anchor': 'middle', 'font-size': 9.5 });
+  text(g, x + 23, Math.max(24, sy(d)) - 5, `${d.toFixed(1)}×`, { 'text-anchor': 'middle', 'font-size': 10 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Business</th><th class="n">CM %</th><th class="n">Fixed</th><th class="n">BEP</th><th class="n">EBIT</th><th class="n">DOL</th></tr></thead><tbody>` + data.firms.map(f => `<tr><td>${f.name}</td><td class="n">${((1-f.varPct)*100).toFixed(0)}%</td><td class="n">$${f.fixed}M</td><td class="n">$${breakEvenRev(f.varPct,f.fixed).toFixed(1)}M</td><td class="n">$${ebit(f.rev,f.varPct,f.fixed).toFixed(1)}M</td><td class="n">${dol(f.rev,f.varPct,f.fixed).toFixed(2)}×</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

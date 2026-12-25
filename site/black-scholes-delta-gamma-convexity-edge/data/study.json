@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "num": 939,
+    "slug": "black-scholes-delta-gamma-convexity-edge",
+    "title": "Black–Scholes Options: Convexity, Gamma & Put–Call Parity",
+    "question": "Why does an option gain MORE when the stock jumps +10% than it loses when the stock drops −10%?",
+    "parent": "FinanceAtlas",
+    "section": "BV",
+    "section_name": "Portfolio Math, Corporate Finance, Queues & Pricing Mechanics",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "spots": [
+    {
+      "name": "Deep OTM ($80)",
+      "s": 80
+    },
+    {
+      "name": "OTM ($90)",
+      "s": 90
+    },
+    {
+      "name": "ATM ($100)",
+      "s": 100
+    },
+    {
+      "name": "ITM ($110)",
+      "s": 110
+    },
+    {
+      "name": "Deep ITM ($125)",
+      "s": 125
+    },
+    {
+      "name": "Very deep ($140)",
+      "s": 140
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Erlang-C Staffing: Why One Extra Agent Saves a Call Center</title>
+<meta name="description" content="Adjust traffic intensity (Erlangs), headcount, and average handle time">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #934 · Portfolio Math, Corporate Finance, Queues &amp; Pricing Mechanics</div>
+  <h1>Adjust traffic intensity (Erlangs), headcount, and average handle time</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Traffic load a (Erlangs) <span class="v" id="l-a"></span></label><input id="r-a" type="range" min="2" max="20" step="1" value="8"></div>
+<div class="ctl"><label>Staff agents c <span class="v" id="l-c"></span></label><input id="r-c" type="range" min="3" max="28" step="1" value="11"></div>
+<div class="ctl"><label>Avg handle time (s) <span class="v" id="l-t"></span></label><input id="r-t" type="range" min="60" max="600" step="15" value="180"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">20-second SLA % as agents increase from ⌈a+1⌉ upward</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { erlangC, avgWaitSec, slaPct } from './js/model.js';
+renderChrome({"brandMain": "C(c, a) · SLA", "brandSub": "Erlang-C Queue", "repo": "https://github.com/sanh2o/open-calc-finance-ops", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const ra=document.getElementById('r-a'), rc=document.getElementById('r-c'), rt=document.getElementById('r-t');
+function render() {
+  const a=+ra.value, c=+rc.value, aht=+rt.value;
+  const ec=erlangC(a,c), wt=avgWaitSec(a,c,aht), sl=slaPct(a,c,aht,20);
+  document.getElementById('l-a').textContent=`${a} E`; document.getElementById('l-c').textContent=`${c}`; document.getElementById('l-t').textContent=`${aht} s`;
+  document.getElementById('ck').innerHTML = `<div class="kpi ${sl>0.8?'good':'bad'}"><b>${(sl*100).toFixed(1)}%</b><span>20 s SLA</span></div><div class="kpi warn"><b>${(ec*100).toFixed(1)}%</b><span>P(must wait)</span></div><div class="kpi"><b>${Number.isFinite(wt)?wt.toFixed(0)+' s':'∞'}</b><span>Avg wait</span></div><div class="kpi"><b>${Math.min(100,a/c*100).toFixed(0)}%</b><span>Occupancy</span></div>`;
+  document.getElementById('cc-note').textContent = `Because pooling shrinks variance, larger centers run at higher occupancy while keeping the same 80/20 SLA!`;
+  const host=clear(document.getElementById('cc')), W=560, H=180, cLo=a+1, cHi=a+10, sx=scale(cLo,cHi,48,W-20), sy=scale(0,1,145,22);
+  const g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},host);
+  svg('line',{x1:48,y1:sy(0.8),x2:W-20,y2:sy(0.8),stroke:COL.terra,'stroke-dasharray':'4 3'},g);
+  let d=''; for(let k=cLo;k<=cHi;k++){ d+=`${k===cLo?'M':'L'}${sx(k)},${sy(slaPct(a,k,aht,20))}`; svg('circle',{cx:sx(k),cy:sy(slaPct(a,k,aht,20)),r:3.5,fill:COL.teal},g); }
+  svg('path',{d,fill:'none',stroke:COL.teal,'stroke-width':2.2},g);
+  text(g,W/2,165,`Agents c (${cLo} → ${cHi}) — dashed = 80% SLA target`,{'text-anchor':'middle','font-size':10});
+}
+[ra,rc,rt].forEach(x=>{x.addEventListener('input',render);x.addEventListener('change',render);});
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

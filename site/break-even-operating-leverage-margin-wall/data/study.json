@@ -1,0 +1,56 @@
+{
+  "meta": {
+    "num": 935,
+    "slug": "break-even-operating-leverage-margin-wall",
+    "title": "Operating Leverage: Why Airlines Print Billions or Go Bust",
+    "question": "Why does a −10% revenue dip turn a SaaS or airline profit straight into a catastrophic −50% crash?",
+    "parent": "OperationsStudio",
+    "section": "BV",
+    "section_name": "Portfolio Math, Corporate Finance, Queues & Pricing Mechanics",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "firms": [
+    {
+      "name": "Consulting agency",
+      "rev": 100,
+      "varPct": 0.65,
+      "fixed": 20
+    },
+    {
+      "name": "Retail chain",
+      "rev": 100,
+      "varPct": 0.7,
+      "fixed": 20
+    },
+    {
+      "name": "Auto factory",
+      "rev": 100,
+      "varPct": 0.55,
+      "fixed": 35
+    },
+    {
+      "name": "Airline",
+      "rev": 100,
+      "varPct": 0.4,
+      "fixed": 52
+    },
+    {
+      "name": "Hotel resort",
+      "rev": 100,
+      "varPct": 0.25,
+      "fixed": 62
+    },
+    {
+      "name": "Pure software",
+      "rev": 100,
+      "varPct": 0.15,
+      "fixed": 70
+    }
+  ]
+}

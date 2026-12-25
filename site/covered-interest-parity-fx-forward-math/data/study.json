@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 938,
+    "slug": "covered-interest-parity-fx-forward-math",
+    "title": "Covered Interest Parity: Why High-Yield Currencies Trade Down",
+    "question": "If Indian bonds yield 7% and Japanese bonds yield 0.5%, why can’t you lock in a free +6.5% carry profit?",
+    "parent": "MoneyAtlas",
+    "section": "BV",
+    "section_name": "Portfolio Math, Corporate Finance, Queues & Pricing Mechanics",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "JP"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "pairs": [
+    {
+      "name": "USD / JPY",
+      "spot": 150,
+      "iDom": 0.045,
+      "iFor": 0.005
+    },
+    {
+      "name": "USD / EUR",
+      "spot": 0.92,
+      "iDom": 0.045,
+      "iFor": 0.03
+    },
+    {
+      "name": "INR / USD",
+      "spot": 84.0,
+      "iDom": 0.07,
+      "iFor": 0.045
+    },
+    {
+      "name": "INR / JPY",
+      "spot": 0.56,
+      "iDom": 0.07,
+      "iFor": 0.005
+    },
+    {
+      "name": "BRL / USD",
+      "spot": 5.8,
+      "iDom": 0.115,
+      "iFor": 0.045
+    },
+    {
+      "name": "CHF / USD",
+      "spot": 0.88,
+      "iDom": 0.012,
+      "iFor": 0.045
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+name,rho
+"Perfect lockstep (ρ=+1.0)",1
+"High (ρ=+0.7)",0.7
+"Moderate (ρ=+0.3)",0.3
+"Uncorrelated (ρ=0.0)",0
+"Negative hedge (ρ=−0.5)",-0.5
+"Perfect mirror (ρ=−1.0)",-1

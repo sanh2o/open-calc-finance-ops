@@ -1,0 +1,78 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Gordon Growth Cliff: Why +1% Rate Moves Smash Stock Multiples</title>
+<meta name="description" content="Adjust discount rate r and perpetual growth g to feel the asymptote">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #933 · Portfolio Math, Corporate Finance, Queues &amp; Pricing Mechanics</div>
+  <h1>Adjust discount rate r and perpetual growth g to feel the asymptote</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Discount rate r (%) <span class="v" id="l-r"></span></label><input id="r-r" type="range" min="4" max="15" step="0.25" value="8"></div>
+<div class="ctl"><label>Perpetual growth g (%) <span class="v" id="l-g"></span></label><input id="r-g" type="range" min="0" max="6" step="0.25" value="4"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Valuation multiple P / D₁ vs. discount rate r</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { gordonMultiple, gordonDuration, pctDropForRateHike } from './js/model.js';
+renderChrome({"brandMain": "P = D₁ / (r − g)", "brandSub": "Gordon Growth", "repo": "https://github.com/sanh2o/open-calc-finance-ops", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rr=document.getElementById('r-r'), rg=document.getElementById('r-g');
+function render() {
+  const r=+rr.value/100, g=+rg.value/100, spread=r-g;
+  const m=gordonMultiple(r,g), drop=pctDropForRateHike(r,g,0.01);
+  document.getElementById('l-r').textContent=`${+rr.value}%`; document.getElementById('l-g').textContent=`${+rg.value}%`;
+  document.getElementById('ck').innerHTML = `<div class="kpi ${spread<0.02?'bad':'good'}"><b>${m.toFixed(1)}×</b><span>P / D₁ multiple</span></div><div class="kpi warn"><b>${(spread*100).toFixed(2)}%</b><span>Spread (r − g)</span></div><div class="kpi bad"><b>${(drop*100).toFixed(1)}%</b><span>+1 pp rate shock</span></div><div class="kpi"><b>${m.toFixed(1)} yr</b><span>Equity duration</span></div>`;
+  document.getElementById('cc-note').textContent = spread <= 0.01 ? 'Near r = g, perpetuity math breaks — tiny model errors swing value wildly!' : `Notice equity duration is literally 1 / (r − g) years!`;
+  const host=clear(document.getElementById('cc')), W=560, H=180, sx=scale(0.01,0.12,48,W-20), sy=scale(0,80,145,22);
+  const gv=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},host);
+  let d=''; for(let rx=g+0.01;rx<=g+0.12;rx+=0.005){ const s=rx-g; d+=`${rx===g+0.01?'M':'L'}${sx(s)},${sy(Math.min(80,1/s))}`; }
+  svg('path',{d,fill:'none',stroke:COL.teal,'stroke-width':2.5},gv);
+  svg('circle',{cx:sx(Math.min(0.12,Math.max(0.01,spread))),cy:sy(Math.min(80,m)),r:5.5,fill:COL.terra},gv);
+  text(gv,W/2,165,'Spread r − g (1% → 12%)',{'text-anchor':'middle','font-size':10});
+}
+[rr,rg].forEach(x=>{x.addEventListener('input',render);x.addEventListener('change',render);});
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "num": 933,
+    "slug": "gordon-growth-terminal-value-sensitivity",
+    "title": "Gordon Growth Cliff: Why +1% Rate Moves Smash Stock Multiples",
+    "question": "Why can nudging the discount rate from 7% to 8% wipe 33% off a long-duration company’s valuation?",
+    "parent": "FinanceAtlas",
+    "section": "BV",
+    "section_name": "Portfolio Math, Corporate Finance, Queues & Pricing Mechanics",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "spreads": [
+    {
+      "name": "Bubble edge (r−g = 1.5%)",
+      "r": 0.065,
+      "g": 0.05
+    },
+    {
+      "name": "High growth (r−g = 2.5%)",
+      "r": 0.075,
+      "g": 0.05
+    },
+    {
+      "name": "Quality compounder (3.5%)",
+      "r": 0.08,
+      "g": 0.045
+    },
+    {
+      "name": "Core market (r−g = 5.0%)",
+      "r": 0.09,
+      "g": 0.04
+    },
+    {
+      "name": "Value stock (r−g = 7.0%)",
+      "r": 0.1,
+      "g": 0.03
+    },
+    {
+      "name": "Distressed / high r (10%)",
+      "r": 0.12,
+      "g": 0.02
+    }
+  ]
+}

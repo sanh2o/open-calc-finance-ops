@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "open-calc-finance-ops",
   "theme": "Money, finance & ops",
-  "title": "Money, Finance & Ops Studies (56)",
-  "count": 56,
+  "title": "Money, Finance & Ops Studies (66)",
+  "count": 66,
   "studies": [
     {
       "num": 195,
@@ -1447,6 +1447,267 @@
         "IN"
       ],
       "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 931,
+      "slug": "modern-portfolio-two-asset-correlation",
+      "chunk": 84,
+      "section": "BV",
+      "section_name": "Portfolio Math, Corporate Finance, Queues & Pricing Mechanics",
+      "title": "Markowitz’s Only Free Lunch: Two-Asset Diversification",
+      "question": "If two assets both swing ±16% a year, how low can their combined volatility fall when you mix them 50/50?",
+      "hook": "Correlation ρ drives portfolio risk! Mix two 16% volatility assets 50/50: at ρ=+1.0 risk stays",
+      "key_stat": "Correlation ρ drives portfolio risk! Mix two 16% volatility assets 50/50: at ρ=+1.0 risk stays 16.0%. At ρ=0.0 it drops to 11.3% (free −29% risk cut!). At ρ=−1.0 it hits literally 0.0%!",
+      "blurb": "Exact Markowitz two-asset portfolio variance and efficient-frontier calculator plotting risk vs. return across correlation ρ.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 932,
+      "slug": "dupont-roe-margin-turnover-leverage",
+      "chunk": 84,
+      "section": "BV",
+      "section_name": "Portfolio Math, Corporate Finance, Queues & Pricing Mechanics",
+      "title": "DuPont ROE: Three Totally Different Ways to Earn 18%",
+      "question": "How can a low-margin grocer, a luxury brand, and a bank ALL report the exact same 18% Return on Equity?",
+      "hook": "DuPont’s identity splits ROE = Net Margin × Asset Turnover × Equity Multiplier! Luxury earns",
+      "key_stat": "DuPont’s identity splits ROE = Net Margin × Asset Turnover × Equity Multiplier! Luxury earns 18% via 25% margin; grocery earns 18% via 3.0× shelf turnover; banks earn 18% via 10× leverage — completely different risk profiles!",
+      "blurb": "Exact 3-factor DuPont Return on Equity decomposition comparing margin-driven, turnover-driven, and leverage-driven business models.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 933,
+      "slug": "gordon-growth-terminal-value-sensitivity",
+      "chunk": 84,
+      "section": "BV",
+      "section_name": "Portfolio Math, Corporate Finance, Queues & Pricing Mechanics",
+      "title": "Gordon Growth Cliff: Why +1% Rate Moves Smash Stock Multiples",
+      "question": "Why can nudging the discount rate from 7% to 8% wipe 33% off a long-duration company’s valuation?",
+      "hook": "Under Gordon Growth P/D₁ = 1 / (r − g), valuation sensitivity equals exact duration 1/(r − g)!",
+      "key_stat": "Under Gordon Growth P/D₁ = 1 / (r − g), valuation sensitivity equals exact duration 1/(r − g)! When g = 4% and r shifts 7% → 8%, the fair multiple plunges from 33.3× to 25.0× (−25%) — and shifts 6% → 8% slice it straight in HALF (−50%)!",
+      "blurb": "Hyperbolic dividend/FCF perpetuity valuation model illustrating extreme (r − g) sensitivity and implied equity duration.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 934,
+      "slug": "erlang-c-call-center-staffing-sla-cliff",
+      "chunk": 84,
+      "section": "BV",
+      "section_name": "Portfolio Math, Corporate Finance, Queues & Pricing Mechanics",
+      "title": "Erlang-C Staffing: Why One Extra Agent Saves a Call Center",
+      "question": "If 10 agents handle 9.5 Erlangs of traffic, how brutally do wait times collapse if you drop just ONE agent?",
+      "hook": "Agner Erlang’s 1917 M/M/c formula powers every call center, ER desk, and cloud autoscaler! With",
+      "key_stat": "Agner Erlang’s 1917 M/M/c formula powers every call center, ER desk, and cloud autoscaler! With traffic load a = 8 Erlangs, 9 agents leave ~60% waiting (mean wait ~2.3 min) — adding just 2 agents (11 total) slashes wait probability to ~16%!",
+      "blurb": "Exact Erlang-C M/M/c queueing calculator computing delay probability, expected wait time, agent occupancy, and SLA %.",
+      "parent": "OperationsStudio",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "US"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 935,
+      "slug": "break-even-operating-leverage-margin-wall",
+      "chunk": 84,
+      "section": "BV",
+      "section_name": "Portfolio Math, Corporate Finance, Queues & Pricing Mechanics",
+      "title": "Operating Leverage: Why Airlines Print Billions or Go Bust",
+      "question": "Why does a −10% revenue dip turn a SaaS or airline profit straight into a catastrophic −50% crash?",
+      "hook": "Degree of Operating Leverage DOL = Contribution Margin / Profit! With $80M fixed costs and 80%",
+      "key_stat": "Degree of Operating Leverage DOL = Contribution Margin / Profit! With $80M fixed costs and 80% contribution margin on $100M sales, EBIT is $0 (DOL = ∞)! At $120M sales (EBIT $16M), a mere −10% sales dip crushes profits by −60%!",
+      "blurb": "Exact fixed-vs-variable cost break-even and Degree of Operating Leverage (DOL) sensitivity model.",
+      "parent": "OperationsStudio",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 936,
+      "slug": "rule-of-40-saas-growth-vs-margin-trade",
+      "chunk": 84,
+      "section": "BV",
+      "section_name": "Portfolio Math, Corporate Finance, Queues & Pricing Mechanics",
+      "title": "The SaaS Rule of 40: Growth vs. Profit Margin Trade-Off",
+      "question": "Why can a fast-growing software firm losing −15% margin still be valued like a cash cow earning +30% margin?",
+      "hook": "The Rule of 40 (Revenue Growth % + FCF Margin % ≥ 40%) treats growth and cash profit 1-for-1! A",
+      "key_stat": "The Rule of 40 (Revenue Growth % + FCF Margin % ≥ 40%) treats growth and cash profit 1-for-1! A hyper-growth startup (+55% growth, −15% FCF) and a mature giant (+10% growth, +30% FCF) both hit exact 40 — though growth compounds higher long-term!",
+      "blurb": "Interactive Rule-of-40 SaaS scorecard comparing 5-year cash-flow compounding across hyper-growth vs. mature-margin strategies.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 937,
+      "slug": "inventory-turns-gmroi-retail-shelf-math",
+      "chunk": 84,
+      "section": "BV",
+      "section_name": "Portfolio Math, Corporate Finance, Queues & Pricing Mechanics",
+      "title": "Retail GMROI: Why Low-Margin Milk Beats High-Margin Jewelry",
+      "question": "How can a supermarket selling milk at 15% margin earn 4× more cash per shelf dollar than a jeweler at 60% margin?",
+      "hook": "Gross Margin Return on Inventory Investment = (GM% / (1 − GM%)) × Inventory Turns! Milk at 15%",
+      "key_stat": "Gross Margin Return on Inventory Investment = (GM% / (1 − GM%)) × Inventory Turns! Milk at 15% margin turning 30×/yr yields $5.29 gross profit per $1 of stock — crushing jewelry at 60% margin turning 1.0×/yr ($1.50)!",
+      "blurb": "Exact retail GMROI and shelf-capital productivity calculator comparing high-turn staples against slow-moving high-margin goods.",
+      "parent": "OperationsStudio",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 938,
+      "slug": "covered-interest-parity-fx-forward-math",
+      "chunk": 84,
+      "section": "BV",
+      "section_name": "Portfolio Math, Corporate Finance, Queues & Pricing Mechanics",
+      "title": "Covered Interest Parity: Why High-Yield Currencies Trade Down",
+      "question": "If Indian bonds yield 7% and Japanese bonds yield 0.5%, why can’t you lock in a free +6.5% carry profit?",
+      "hook": "Covered Interest Parity F = S · (1 + i_d)^t / (1 + i_f)^t forces the 1-year forward exchange",
+      "key_stat": "Covered Interest Parity F = S · (1 + i_d)^t / (1 + i_f)^t forces the 1-year forward exchange rate to weaken by almost the EXACT interest gap (~6.5% weaker INR, ~4.5% weaker vs USD) — eliminating risk-free arbitrage instantly!",
+      "blurb": "Exact no-arbitrage FX forward rate calculator demonstrating Covered Interest Parity across major global currency pairs.",
+      "parent": "MoneyAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN",
+        "JP"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 939,
+      "slug": "black-scholes-delta-gamma-convexity-edge",
+      "chunk": 84,
+      "section": "BV",
+      "section_name": "Portfolio Math, Corporate Finance, Queues & Pricing Mechanics",
+      "title": "Black–Scholes Options: Convexity, Gamma & Put–Call Parity",
+      "question": "Why does an option gain MORE when the stock jumps +10% than it loses when the stock drops −10%?",
+      "hook": "Positive Gamma bends an option’s payoff upward like a smile! On an ATM 3-month call ($100",
+      "key_stat": "Positive Gamma bends an option’s payoff upward like a smile! On an ATM 3-month call ($100 stock, 25% vol, 4% risk-free), a +10% jump adds +$7.12 while a −10% drop loses only −$3.76 — paying theta rent every day for that curve!",
+      "blurb": "Exact Black–Scholes–Merton call/put pricer verifying put-call parity, delta, and positive gamma convexity.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 940,
+      "slug": "cohort-net-dollar-retention-compound-fly",
+      "chunk": 84,
+      "section": "BV",
+      "section_name": "Portfolio Math, Corporate Finance, Queues & Pricing Mechanics",
+      "title": "Net Dollar Retention: The Silent Compounding Flywheel",
+      "question": "If you never signed another customer again, how big would a $10M cohort be in 5 years at 120% vs. 85% NDR?",
+      "hook": "Existing revenue compounds strictly as NDRᵗ! At 85% NDR, a $10M cohort shrinks to $4.44M in 5",
+      "key_stat": "Existing revenue compounds strictly as NDRᵗ! At 85% NDR, a $10M cohort shrinks to $4.44M in 5 years (−56%). Flip to 120% NDR (expansion beats churn!) and that SAME cohort balloons to $24.88M (+149%) with zero new logos!",
+      "blurb": "Exact exponential cohort retention calculator quantifying how net dollar retention (NDR) transforms business durability.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN"
+      ],
+      "tone": "sage",
       "status": "published",
       "built_at": "2026-12-25",
       "tab_labels": [

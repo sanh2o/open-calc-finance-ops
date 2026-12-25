@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "num": 940,
+    "slug": "cohort-net-dollar-retention-compound-fly",
+    "title": "Net Dollar Retention: The Silent Compounding Flywheel",
+    "question": "If you never signed another customer again, how big would a $10M cohort be in 5 years at 120% vs. 85% NDR?",
+    "parent": "FinanceAtlas",
+    "section": "BV",
+    "section_name": "Portfolio Math, Corporate Finance, Queues & Pricing Mechanics",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "cohorts": [
+    {
+      "name": "Leaky SMB (80% NDR)",
+      "ndr": 0.8
+    },
+    {
+      "name": "Average SMB (90% NDR)",
+      "ndr": 0.9
+    },
+    {
+      "name": "Flat (100% NDR)",
+      "ndr": 1.0
+    },
+    {
+      "name": "Solid B2B (110% NDR)",
+      "ndr": 1.1
+    },
+    {
+      "name": "Elite SaaS (120% NDR)",
+      "ndr": 1.2
+    },
+    {
+      "name": "Usage cloud (135% NDR)",
+      "ndr": 1.35
+    }
+  ]
+}

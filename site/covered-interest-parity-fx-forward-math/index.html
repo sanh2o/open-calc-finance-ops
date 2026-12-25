@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Covered Interest Parity: Why High-Yield Currencies Trade Down</title>
+<meta name="description" content="If Indian bonds yield 7% and Japanese bonds yield 0.5%, why can’t you lock in a free +6.5% carry profit?">
+<meta property="og:title" content="Covered Interest Parity: Why High-Yield Currencies Trade Down">
+<meta property="og:description" content="If Indian bonds yield 7% and Japanese bonds yield 0.5%, why can’t you lock in a free +6.5% carry profit?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #938 · Portfolio Math, Corporate Finance, Queues &amp; Pricing Mechanics · MoneyAtlas · GLOBAL · US · IN · JP</div>
+  <h1>If Indian bonds yield 7% and Japanese bonds yield 0.5%, why can’t you lock in a free +6.5% carry profit?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>1-year implied FX forward premium/discount (%) of foreign currency</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Positive = higher-rate domestic currency trades weaker forward to kill free carry arbitrage.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Spot, interest rates, 1-yr forward rate, and implied annual shift</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>That single identity catches thousands of retail savers off guard: earning 7% instead of 4% on a hedged foreign bond yields literally the SAME 4% in your home currency once forward hedging costs are deducted!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>F = S · (1 + i_d) / (1 + i_f)</strong> eliminates hedged carry arbitrage.</li><li>Hedging cost equals the <strong>exact interest-rate differential</strong>.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { forwardRate, forwardPremPct } from './js/model.js';
+renderChrome({"brandMain": "F = S·(1+i_d)/(1+i_f)", "brandSub": "FX Forward Parity", "repo": "https://github.com/sanh2o/open-calc-finance-ops", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const pIJ = forwardPremPct(0.070, 0.005), pCU = forwardPremPct(0.012, 0.045);
+document.getElementById('thesis').innerHTML = `At 7.0% INR vs. 0.5% JPY yields, Covered Interest Parity automatically discounts the 1-year forward rupee by <strong>${pIJ.toFixed(2)}%</strong> — wiping out the free carry trade completely! Meanwhile CHF (1.2% vs 4.5%) trades at a <strong>${Math.abs(pCU).toFixed(2)}% forward premium</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi warn"><b>+${forwardPremPct(0.045,0.005).toFixed(2)}%</b><span>USD/JPY 1y fwd</span></div><div class="kpi"><b>+${forwardPremPct(0.07,0.045).toFixed(2)}%</b><span>INR/USD 1y fwd</span></div><div class="kpi bad"><b>+${pIJ.toFixed(2)}%</b><span>INR/JPY 1y fwd</span></div><div class="kpi good"><b>${pCU.toFixed(2)}%</b><span>CHF/USD 1y fwd</span></div>`;
+const W = 680, H = 220, sy = scale(-4, 8, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('line', { x1: 45, y1: sy(0), x2: W - 20, y2: sy(0), stroke: COL.ink2 }, g);
+data.pairs.forEach((p, i) => {
+  const pr = forwardPremPct(p.iDom, p.iFor), x = 52 + i * 102;
+  const yTop = pr >= 0 ? sy(pr) : sy(0), h = Math.abs(sy(pr) - sy(0));
+  svg('rect', { x, y: yTop, width: 46, height: Math.max(2, h), rx: 3, fill: pr >= 0 ? COL.terra : COL.teal }, g);
+  text(g, x + 23, 198, p.name, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Pair</th><th class="n">Spot</th><th class="n">i_dom</th><th class="n">i_for</th><th class="n">1y Fwd</th><th class="n">Shift %</th></tr></thead><tbody>` + data.pairs.map(p => `<tr><td>${p.name}</td><td class="n">${p.spot}</td><td class="n">${(p.iDom*100).toFixed(1)}%</td><td class="n">${(p.iFor*100).toFixed(1)}%</td><td class="n">${forwardRate(p.spot,p.iDom,p.iFor,1).toFixed(2)}</td><td class="n">${forwardPremPct(p.iDom,p.iFor).toFixed(2)}%</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

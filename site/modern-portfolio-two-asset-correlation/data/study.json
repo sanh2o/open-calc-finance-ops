@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "num": 931,
+    "slug": "modern-portfolio-two-asset-correlation",
+    "title": "Markowitz’s Only Free Lunch: Two-Asset Diversification",
+    "question": "If two assets both swing ±16% a year, how low can their combined volatility fall when you mix them 50/50?",
+    "parent": "FinanceAtlas",
+    "section": "BV",
+    "section_name": "Portfolio Math, Corporate Finance, Queues & Pricing Mechanics",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "corrs": [
+    {
+      "name": "Perfect lockstep (ρ=+1.0)",
+      "rho": 1.0
+    },
+    {
+      "name": "High (ρ=+0.7)",
+      "rho": 0.7
+    },
+    {
+      "name": "Moderate (ρ=+0.3)",
+      "rho": 0.3
+    },
+    {
+      "name": "Uncorrelated (ρ=0.0)",
+      "rho": 0.0
+    },
+    {
+      "name": "Negative hedge (ρ=−0.5)",
+      "rho": -0.5
+    },
+    {
+      "name": "Perfect mirror (ρ=−1.0)",
+      "rho": -1.0
+    }
+  ]
+}

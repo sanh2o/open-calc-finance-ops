@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>DuPont ROE: Three Totally Different Ways to Earn 18%</title>
+<meta name="description" content="How can a low-margin grocer, a luxury brand, and a bank ALL report the exact same 18% Return on Equity?">
+<meta property="og:title" content="DuPont ROE: Three Totally Different Ways to Earn 18%">
+<meta property="og:description" content="How can a low-margin grocer, a luxury brand, and a bank ALL report the exact same 18% Return on Equity?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #932 · Portfolio Math, Corporate Finance, Queues &amp; Pricing Mechanics · FinanceAtlas · GLOBAL · US · IN</div>
+  <h1>How can a low-margin grocer, a luxury brand, and a bank ALL report the exact same 18% Return on Equity?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Return on Assets (gray) vs. Levered Return on Equity (teal)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Banks generate tiny ~1.8% ROA, magnified 10× by debt/deposits into 18% ROE!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Exact 3-factor DuPont breakdown across 6 archetypes</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Two identical 18% ROE headlines hide night-and-day business engines — DuPont's 1919 identity strips away financial-engineering camouflage in two multiplications!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>ROE = Margin × Turnover × Leverage</strong> separates business quality from debt.</li><li>A 1.8% ROA bank and a 9.0% ROA grocer both hit <strong>18% ROE</strong>.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { dupontRoe, dupontRoa } from './js/model.js';
+renderChrome({"brandMain": "ROE = M · T · L", "brandSub": "DuPont Identity", "repo": "https://github.com/sanh2o/open-calc-finance-ops", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+document.getElementById('thesis').innerHTML = `A <strong>grocery chain</strong> (3% margin, 3× turnover, 2× leverage) and a <strong>commercial bank</strong> (24% margin, 0.075× turnover, 10× leverage) both report exact <strong>18.0% ROE</strong> — yet one earns <strong>9.0% ROA</strong> while the other earns just <strong>1.8% ROA</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>18.0%</b><span>Grocery ROE</span></div><div class="kpi good"><b>18.0%</b><span>Bank ROE</span></div><div class="kpi good"><b>9.0%</b><span>Grocery ROA</span></div><div class="kpi bad"><b>1.8%</b><span>Bank ROA (10× lev)</span></div>`;
+const W = 680, H = 220, sy = scale(0, 0.25, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.archetypes.forEach((a, i) => {
+  const roa = dupontRoa(a.margin, a.turn), roe = dupontRoe(a.margin, a.turn, a.lev), x = 52 + i * 102;
+  svg('rect', { x, y: sy(roa), width: 22, height: Math.max(2, 180 - sy(roa)), rx: 2, fill: COL.line2 }, g);
+  svg('rect', { x: x + 24, y: sy(roe), width: 22, height: Math.max(2, 180 - sy(roe)), rx: 2, fill: a.lev > 5 ? COL.terra : COL.teal }, g);
+  text(g, x + 23, 198, a.name.split(' ')[0], { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Archetype</th><th class="n">Margin</th><th class="n">Turnover</th><th class="n">Lev</th><th class="n">ROA</th><th class="n">ROE</th></tr></thead><tbody>` + data.archetypes.map(a => `<tr><td>${a.name}</td><td class="n">${(a.margin*100).toFixed(1)}%</td><td class="n">${a.turn.toFixed(2)}×</td><td class="n">${a.lev.toFixed(1)}×</td><td class="n">${(dupontRoa(a.margin,a.turn)*100).toFixed(1)}%</td><td class="n">${(dupontRoe(a.margin,a.turn,a.lev)*100).toFixed(1)}%</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>
