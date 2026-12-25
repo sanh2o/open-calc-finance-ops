@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "num": 837,
+    "slug": "market-impact-square-root-whale-slippage",
+    "title": "Market Impact: Why Whale Orders Move Prices as √Q",
+    "question": "If an institutional fund dumps 10% of a stock’s daily volume in one order, how much price slippage does it inflict on itself?",
+    "parent": "FinanceAtlas",
+    "section": "BL",
+    "section_name": "Inventory, Microstructure, SaaS, Options & Operations Math",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "orders": [
+    {
+      "name": "Retail (0.01% ADV)",
+      "pctAdv": 0.0001,
+      "sigma": 0.02
+    },
+    {
+      "name": "Small fund (0.1%)",
+      "pctAdv": 0.001,
+      "sigma": 0.02
+    },
+    {
+      "name": "Mid block (1% ADV)",
+      "pctAdv": 0.01,
+      "sigma": 0.02
+    },
+    {
+      "name": "Institutional (5%)",
+      "pctAdv": 0.05,
+      "sigma": 0.02
+    },
+    {
+      "name": "Large exit (10% ADV)",
+      "pctAdv": 0.1,
+      "sigma": 0.02
+    },
+    {
+      "name": "Whale dump (25% ADV)",
+      "pctAdv": 0.25,
+      "sigma": 0.02
+    }
+  ]
+}

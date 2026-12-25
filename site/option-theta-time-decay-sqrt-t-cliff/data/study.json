@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "num": 836,
+    "slug": "option-theta-time-decay-sqrt-t-cliff",
+    "title": "Option Time Decay: Why the Final 30 Days Evaporate",
+    "question": "An at-the-money option with 1 year left costs $10 — so why does the exact same option with 30 days left still cost ~$2.87 instead of $0.82?",
+    "parent": "FinanceAtlas",
+    "section": "BL",
+    "section_name": "Inventory, Microstructure, SaaS, Options & Operations Math",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "tenors": [
+    {
+      "name": "1 year (360 d)",
+      "days": 360
+    },
+    {
+      "name": "6 months (180 d)",
+      "days": 180
+    },
+    {
+      "name": "3 months (90 d)",
+      "days": 90
+    },
+    {
+      "name": "2 months (60 d)",
+      "days": 60
+    },
+    {
+      "name": "1 month (30 d)",
+      "days": 30
+    },
+    {
+      "name": "1 week (7 d)",
+      "days": 7
+    }
+  ]
+}

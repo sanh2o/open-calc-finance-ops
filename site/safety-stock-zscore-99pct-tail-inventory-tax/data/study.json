@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "num": 833,
+    "slug": "safety-stock-zscore-99pct-tail-inventory-tax",
+    "title": "Safety Stock Cliff: Why 99.9% Costs Double 95%",
+    "question": "If you promise customers 99.9% in-stock reliability instead of 95%, how much extra cash gets trapped in warehouse safety stock?",
+    "parent": "OperationsStudio",
+    "section": "BL",
+    "section_name": "Inventory, Microstructure, SaaS, Options & Operations Math",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "levels": [
+    {
+      "name": "Basic (85%)",
+      "csl": 0.85,
+      "z": 1.036
+    },
+    {
+      "name": "Economy (90%)",
+      "csl": 0.9,
+      "z": 1.282
+    },
+    {
+      "name": "Standard (95%)",
+      "csl": 0.95,
+      "z": 1.645
+    },
+    {
+      "name": "Premium (98%)",
+      "csl": 0.98,
+      "z": 2.054
+    },
+    {
+      "name": "Critical (99%)",
+      "csl": 0.99,
+      "z": 2.326
+    },
+    {
+      "name": "Medical (99.9%)",
+      "csl": 0.999,
+      "z": 3.09
+    }
+  ]
+}

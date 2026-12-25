@@ -1,9 +1,9 @@
 {
   "schema": "open-calc-theme-v1",
-  "repo": "sanh2o/open-calc-finance-ops",
+  "repo": "open-calc-finance-ops",
   "theme": "Money, finance & ops",
-  "title": "Money, Finance & Ops Studies (46)",
-  "count": 46,
+  "title": "Money, Finance & Ops Studies (56)",
+  "count": 56,
   "studies": [
     {
       "num": 195,
@@ -1188,6 +1188,267 @@
       "tone": "pine",
       "status": "published",
       "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 831,
+      "slug": "eoq-square-root-inventory-batch-law",
+      "chunk": 74,
+      "section": "BL",
+      "section_name": "Inventory, Microstructure, SaaS, Options & Operations Math",
+      "title": "EOQ Square-Root Law: Why 4× Sales Only Needs 2× Stock",
+      "question": "If your store's demand quadruples, why do you only need to DOUBLE your batch order size instead of quadrupling it?",
+      "hook": "Wilson’s 1913 EOQ formula Q* = √(2·D·S / H) scales with the SQUARE ROOT of demand! Even better",
+      "key_stat": "Wilson’s 1913 EOQ formula Q* = √(2·D·S / H) scales with the SQUARE ROOT of demand! Even better: ordering anywhere from 0.7× to 1.4× Q* raises total inventory + setup cost by under 6%!",
+      "blurb": "Exact Economic Order Quantity (EOQ) calculator mapping setup cost, holding cost, total annual cost flat-valley sensitivity, and inventory turns.",
+      "parent": "OperationsStudio",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 832,
+      "slug": "newsvendor-critical-fractile-overstock-opt",
+      "chunk": 74,
+      "section": "BL",
+      "section_name": "Inventory, Microstructure, SaaS, Options & Operations Math",
+      "title": "Newsvendor Problem: How Much Perishable Stock to Buy?",
+      "question": "If you stock croissants once a morning with random demand, why should a 70%-margin bakery intentionally over-order — yet a 20% grocer under-order?",
+      "hook": "The critical fractile F(Q*) = C_u / (C_u + C_o) says stock past the average whenever profit",
+      "key_stat": "The critical fractile F(Q*) = C_u / (C_u + C_o) says stock past the average whenever profit margin beats scrap loss! A 70%-margin bakery targets the 70th demand percentile — throwing away extra loaves on purpose to stop missing high-margin sales!",
+      "blurb": "Exact newsvendor critical-fractile optimizer balancing underage margin loss (C_u) against overage scrap/markdown cost (C_o) under normal demand.",
+      "parent": "OperationsStudio",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 833,
+      "slug": "safety-stock-zscore-99pct-tail-inventory-tax",
+      "chunk": 74,
+      "section": "BL",
+      "section_name": "Inventory, Microstructure, SaaS, Options & Operations Math",
+      "title": "Safety Stock Cliff: Why 99.9% Costs Double 95%",
+      "question": "If you promise customers 99.9% in-stock reliability instead of 95%, how much extra cash gets trapped in warehouse safety stock?",
+      "hook": "Safety stock grows with the normal tail z-score: 90% needs 1.28σ, 95% needs 1.64σ, 99% needs",
+      "key_stat": "Safety stock grows with the normal tail z-score: 90% needs 1.28σ, 95% needs 1.64σ, 99% needs 2.33σ, and 99.9% explodes to 3.09σ — nearly DOUBLE the buffer of 95% just to chase the last 4.9%!",
+      "blurb": "Normal z-score tail multiplier calculator showing how pushing cycle service level from 90% → 99.99% triggers explosive buffer-inventory costs.",
+      "parent": "OperationsStudio",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 834,
+      "slug": "saas-monthly-churn-half-life-ltv-ceiling",
+      "chunk": 74,
+      "section": "BL",
+      "section_name": "Inventory, Microstructure, SaaS, Options & Operations Math",
+      "title": "SaaS Churn Half-Life: The Silent Revenue Ceiling",
+      "question": "If a subscription app loses 'only' 5% of customers a month, how fast does half its user base vanish — and what's the hard ceiling on its size?",
+      "hook": "A 'tiny' 5% monthly churn wipes out 46% of customers in 12 months (half-life = 13.5 months) and",
+      "key_stat": "A 'tiny' 5% monthly churn wipes out 46% of customers in 12 months (half-life = 13.5 months) and caps gross LTV at just 20× monthly margin! Drop churn to 1% and LTV leaps 5× to 100×!",
+      "blurb": "Exponential subscription churn calculator exposing customer half-life, annual retention, LTV ceiling, and steady-state subscriber plateau.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 835,
+      "slug": "sharpe-ratio-years-needed-to-prove-skill",
+      "chunk": 74,
+      "section": "BL",
+      "section_name": "Inventory, Microstructure, SaaS, Options & Operations Math",
+      "title": "Sharpe Ratio Noise: Years Needed to Prove Skill",
+      "question": "If a hedge fund manager truly earns a 0.50 Sharpe ratio above cash, how many years of returns do you need to be 95% sure it isn't pure luck?",
+      "hook": "Standard error of an annualized Sharpe ratio is ~1 / √T! Proving SR > 0 at 95% one-sided",
+      "key_stat": "Standard error of an annualized Sharpe ratio is ~1 / √T! Proving SR > 0 at 95% one-sided confidence (z = 1.645) takes T = (z / SR)² years: 10.8 years for SR = 0.50, 43 years for SR = 0.25, and 173 years for SR = 0.125!",
+      "blurb": "Exact Lo (2002) t-statistic horizon calculator showing how many decades of track record are required to separate genuine alpha from random volatility.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL",
+        "US"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 836,
+      "slug": "option-theta-time-decay-sqrt-t-cliff",
+      "chunk": 74,
+      "section": "BL",
+      "section_name": "Inventory, Microstructure, SaaS, Options & Operations Math",
+      "title": "Option Time Decay: Why the Final 30 Days Evaporate",
+      "question": "An at-the-money option with 1 year left costs $10 — so why does the exact same option with 30 days left still cost ~$2.87 instead of $0.82?",
+      "hook": "Black-Scholes ATM option value scales as √T (not T!), so daily theta bleed accelerates as −1 /",
+      "key_stat": "Black-Scholes ATM option value scales as √T (not T!), so daily theta bleed accelerates as −1 / √T! The final 30 days of a 360-day option shed 28.9% of total premium — 3.5× faster than linear!",
+      "blurb": "Exact Black-Scholes ATM approximation (V ≈ 0.3989·S·σ·√T) tracking accelerating sqrt-T time decay and daily theta across expiration horizons.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 837,
+      "slug": "market-impact-square-root-whale-slippage",
+      "chunk": 74,
+      "section": "BL",
+      "section_name": "Inventory, Microstructure, SaaS, Options & Operations Math",
+      "title": "Market Impact: Why Whale Orders Move Prices as √Q",
+      "question": "If an institutional fund dumps 10% of a stock’s daily volume in one order, how much price slippage does it inflict on itself?",
+      "hook": "Across equities, futures, and crypto, metaorder market impact obeys the universal Square-Root",
+      "key_stat": "Across equities, futures, and crypto, metaorder market impact obeys the universal Square-Root Law ΔP/P ≈ Y · σ · √(Q / V)! At σ = 2%/day and Y = 0.7, trading 1% of daily volume moves price ~14 bps; trading 25% moves it ~70 bps (5× higher, NOT 25×)!",
+      "blurb": "Universal square-root market-impact law calculator estimating execution slippage (bps) and total dollar impact from trade size vs. daily volume.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 838,
+      "slug": "amortizing-loan-biweekly-extra-payment-cut",
+      "chunk": 74,
+      "section": "BL",
+      "section_name": "Inventory, Microstructure, SaaS, Options & Operations Math",
+      "title": "Biweekly Mortgage Trick: How 1 Extra Payment Saves 5 Years",
+      "question": "If you pay half your mortgage every 2 weeks instead of once a month, how many YEARS and tens of thousands of interest vanish?",
+      "hook": "52 weeks ÷ 2 = 26 half-payments = 13 FULL monthly payments per year! On a $400k, 30-year",
+      "key_stat": "52 weeks ÷ 2 = 26 half-payments = 13 FULL monthly payments per year! On a $400k, 30-year mortgage at 6.5%, that single extra payment/yr slices 5.1 years off the loan and saves $98,000+ in interest!",
+      "blurb": "Exact month-by-month amortization engine comparing standard 12-payment vs. accelerated 13-payment/yr schedules across rates and principal.",
+      "parent": "MoneyAtlas",
+      "places": [
+        "US",
+        "CA",
+        "IN",
+        "GLOBAL"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 839,
+      "slug": "invoice-net-60-working-capital-cash-trap",
+      "chunk": 74,
+      "section": "BL",
+      "section_name": "Inventory, Microstructure, SaaS, Options & Operations Math",
+      "title": "Invoice Terms Trap: Why '2/10 Net 30' Is a 37% Loan",
+      "question": "When a buyer refuses a 2% discount for paying in 10 days and waits until day 30 instead, what crazy annual interest rate did the seller just pay?",
+      "hook": "Standard trade credit '2/10 Net 30' charges 2% for 20 extra days of cash — which annualizes to",
+      "key_stat": "Standard trade credit '2/10 Net 30' charges 2% for 20 extra days of cash — which annualizes to 37.2% simple (or 44.6% compounded)! Even 'Net 90' terms lock up 25% of annual revenue permanently as working capital!",
+      "blurb": "Exact annualized cost of early-payment discounts (2/10 Net 30, 1/15 Net 60) and working-capital cash tied up by payment-term days.",
+      "parent": "OperationsStudio",
+      "places": [
+        "IN",
+        "US",
+        "EU",
+        "GLOBAL"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 840,
+      "slug": "two-sided-marketplace-liquidity-match-cliff",
+      "chunk": 74,
+      "section": "BL",
+      "section_name": "Inventory, Microstructure, SaaS, Options & Operations Math",
+      "title": "Two-Sided Marketplaces: The Cold-Start Match Cliff",
+      "question": "Why does losing just half the drivers on a ride-hail app destroy WAY more than half of completed trips?",
+      "hook": "Under random matching P(match) = 1 − (1 − p)^(B·S), cutting supply in half across sparse",
+      "key_stat": "Under random matching P(match) = 1 − (1 − p)^(B·S), cutting supply in half across sparse neighborhoods triggers a vicious death spiral: wait times jump, riders churn, driving supply down further — collapsing matches far faster than linearly!",
+      "blurb": "Cobb-Douglas / urn-ball two-sided matching simulator showing cold-start thresholds, supply-demand imbalance drag, and liquidity tipping points.",
+      "parent": "OperationsStudio",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-25",
       "tab_labels": [
         "Overview",
         "Calculator",

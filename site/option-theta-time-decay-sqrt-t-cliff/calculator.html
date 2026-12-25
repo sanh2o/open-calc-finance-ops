@@ -1,0 +1,84 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Option Time Decay: Why the Final 30 Days Evaporate</title>
+<meta name="description" content="Dial underlying spot price, implied volatility, and days left">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #836 · Inventory, Microstructure, SaaS, Options &amp; Operations Math</div>
+  <h1>Dial underlying spot price, implied volatility, and days left</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Spot price ($) <span class="v" id="l-s"></span></label><input id="r-s" type="range" min="20" max="500" step="10" value="100"></div>
+<div class="ctl"><label>Implied vol (IV %) <span class="v" id="l-v"></span></label><input id="r-v" type="range" min="10" max="100" step="2" value="25"></div>
+<div class="ctl"><label>Days to expiry <span class="v" id="l-d"></span></label><input id="r-d" type="range" min="1" max="365" step="1" value="30"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Daily theta decay accelerates sharply near expiration (−1 / √T)</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { atmOptionPrice, atmThetaPerDay } from './js/model.js';
+renderChrome({"brandMain": "V_ATM ∝ √T", "brandSub": "Option Theta Cliff", "repo": "https://github.com/sanh2o/open-calc-finance-ops", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rs = document.getElementById('r-s'), rv = document.getElementById('r-v'), rd = document.getElementById('r-d');
+function render() {
+  const S = +rs.value, iv = +rv.value / 100, dy = +rd.value;
+  const pr = atmOptionPrice(S, iv, dy), th = atmThetaPerDay(S, iv, dy);
+  document.getElementById('l-s').textContent = `$${S}`;
+  document.getElementById('l-v').textContent = `${+rv.value}%`;
+  document.getElementById('l-d').textContent = `${dy} d`;
+  document.getElementById('ck').innerHTML = `<div class="kpi good"><b>$${fmt.n(pr, 2)}</b><span>ATM value</span></div><div class="kpi bad"><b>−$${fmt.n(Math.abs(th), 3)}/d</b><span>Daily theta</span></div><div class="kpi warn"><b>${fmt.pct(Math.abs(th) / pr, 1)}/d</b><span>Daily % bleed</span></div><div class="kpi"><b>$${fmt.n(atmOptionPrice(S, iv, 90), 2)}</b><span>90-day ref</span></div>`;
+  document.getElementById('cc-note').textContent = `At ${dy} days left, theta destroys ${fmt.pct(Math.abs(th) / pr, 1)} of the option’s value every single calendar day!`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 175, sx = scale(180, 0, 48, W - 24);
+  const mx = atmOptionPrice(S, iv, 180) * 1.1;
+  const sy = scale(0, mx, 145, 22);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  let p = '';
+  for (let x = 180; x >= 0; x -= 3) p += `${x === 180 ? 'M' : 'L'}${sx(x)},${sy(atmOptionPrice(S, iv, x))}`;
+  svg('path', { d: p, fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+  svg('circle', { cx: sx(Math.min(180, dy)), cy: sy(Math.min(mx, pr)), r: 6, fill: COL.terra }, g);
+  text(g, W / 2, 165, 'Days left (180 → 0)', { 'text-anchor': 'middle', 'font-size': 10 });
+}
+[rs, rv, rd].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

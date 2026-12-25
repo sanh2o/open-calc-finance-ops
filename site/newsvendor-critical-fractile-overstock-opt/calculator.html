@@ -1,0 +1,88 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Newsvendor Problem: How Much Perishable Stock to Buy?</title>
+<meta name="description" content="Dial unit price, cost, salvage value, and demand uncertainty (σ)">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #832 · Inventory, Microstructure, SaaS, Options &amp; Operations Math</div>
+  <h1>Dial unit price, cost, salvage value, and demand uncertainty (σ)</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Selling price ($) <span class="v" id="l-p"></span></label><input id="r-p" type="range" min="2" max="100" step="1" value="20"></div>
+<div class="ctl"><label>Unit cost ($) <span class="v" id="l-c"></span></label><input id="r-c" type="range" min="1" max="90" step="1" value="6"></div>
+<div class="ctl"><label>Salvage value ($) <span class="v" id="l-s"></span></label><input id="r-s" type="range" min="0" max="40" step="1" value="0"></div>
+<div class="ctl"><label>Demand SD (σ) <span class="v" id="l-sd"></span></label><input id="r-sd" type="range" min="5" max="45" step="1" value="25"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Normal demand curve showing optimal stock Q* (mean = 100)</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { criticalFractile, optimalStock } from './js/model.js';
+renderChrome({"brandMain": "CR = C_u / (C_u + C_o)", "brandSub": "Newsvendor Rule", "repo": "https://github.com/sanh2o/open-calc-finance-ops", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rp = document.getElementById('r-p'), rc = document.getElementById('r-c'), rs = document.getElementById('r-s'), rsd = document.getElementById('r-sd');
+function render() {
+  const p = +rp.value, c = Math.min(p - 0.5, +rc.value), sv = Math.min(c, +rs.value), sd = +rsd.value;
+  const o = optimalStock(100, sd, p, c, sv);
+  document.getElementById('l-p').textContent = `$${p}`;
+  document.getElementById('l-c').textContent = `$${c.toFixed(1)}`;
+  document.getElementById('l-s').textContent = `$${sv.toFixed(1)}`;
+  document.getElementById('l-sd').textContent = `±${sd}`;
+  document.getElementById('ck').innerHTML = `<div class="kpi good"><b>${fmt.pct(o.cr, 1)}</b><span>Critical fractile</span></div><div class="kpi warn"><b>${Math.round(o.qStar)}</b><span>Optimal stock Q*</span></div><div class="kpi"><b>${o.z.toFixed(2)} σ</b><span>Safety z-score</span></div><div class="kpi"><b>$${(p - c).toFixed(1)}/$${(c - sv).toFixed(1)}</b><span>Cu / Co</span></div>`;
+  document.getElementById('cc-note').textContent = o.z > 0 ? `High margin justifies stocking +${Math.round(o.qStar - 100)} extra units above mean demand!` : `Thin margin makes leftover scrap painful — stock ${Math.round(100 - o.qStar)} units BELOW average demand!`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 175, sx = scale(0, 200, 48, W - 24);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  const peak = 1 / (sd * Math.sqrt(2 * Math.PI)), sy = scale(0, peak * 1.2, 145, 22);
+  let d = '';
+  for (let x = 0; x <= 200; x += 2) {
+    const z = (x - 100) / sd, y = Math.exp(-0.5 * z * z) / (sd * Math.sqrt(2 * Math.PI));
+    d += `${x === 0 ? 'M' : 'L'}${sx(x)},${sy(y)}`;
+  }
+  svg('path', { d, fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+  svg('line', { x1: sx(Math.min(200, o.qStar)), y1: 22, x2: sx(Math.min(200, o.qStar)), y2: 145, stroke: COL.terra, 'stroke-dasharray': '4 3', 'stroke-width': 2 }, g);
+  text(g, sx(Math.min(200, o.qStar)), 165, `Q* = ${Math.round(o.qStar)}`, { 'text-anchor': 'middle', 'font-size': 10, fill: COL.terra });
+}
+[rp, rc, rs, rsd].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

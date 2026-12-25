@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Sharpe Ratio Noise: Years Needed to Prove Skill</title>
+<meta name="description" content="If a hedge fund manager truly earns a 0.50 Sharpe ratio above cash, how many years of returns do you need to be 95% sure it isn&#x27;t pure luck?">
+<meta property="og:title" content="Sharpe Ratio Noise: Years Needed to Prove Skill">
+<meta property="og:description" content="If a hedge fund manager truly earns a 0.50 Sharpe ratio above cash, how many years of returns do you need to be 95% sure it isn&#x27;t pure luck?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #835 · Inventory, Microstructure, SaaS, Options &amp; Operations Math · FinanceAtlas · GLOBAL · US</div>
+  <h1>If a hedge fund manager truly earns a 0.50 Sharpe ratio above cash, how many years of returns do you need to be 95% sure it isn&#x27;t pure luck?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Years of live returns needed to reject &#x27;pure luck&#x27; (95% one-sided, z = 1.645)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Assumes i.i.d. normal excess returns; autocorrelation and multiple-testing selection bias push required years even higher!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Years required at 95% (z=1.645) and 99% (z=2.326) confidence</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Mutual funds advertise '3-year Morningstar ratings' as proof of genius — yet for a realistic 0.3–0.5 Sharpe edge, <strong>3 years is overwhelmingly noise</strong>!</p><p>And if you screen 1,000 funds and pick the #1 winner, selection bias requires even higher z (≥3.0) — pushing proof horizons past 35 years!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>3 years of outperformance proves almost nothing</strong> for a 0.50 Sharpe manager!</li><li>Always discount headline Sharpe ratios when thousands of strategies compete for your eyes.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { yearsToProve, tStat } from './js/model.js';
+renderChrome({"brandMain": "T = (z / SR)²", "brandSub": "Sharpe Proof Clock", "repo": "https://github.com/sanh2o/open-calc-finance-ops", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const y50 = yearsToProve(0.50), y25 = yearsToProve(0.25);
+document.getElementById('thesis').innerHTML = `Proving a genuine <strong>0.50 Sharpe</strong> isn’t luck takes <strong>${fmt.n(y50, 1)} years</strong>! For a <strong>0.25 Sharpe</strong>, you need <strong>${fmt.n(y25, 0)} years</strong> — longer than a human career!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>${fmt.n(y25, 0)} yr</b><span>SR = 0.25 (95%)</span></div><div class="kpi warn"><b>${fmt.n(y50, 1)} yr</b><span>SR = 0.50 (95%)</span></div><div class="kpi good"><b>${fmt.n(yearsToProve(1.0), 1)} yr</b><span>SR = 1.00 (95%)</span></div><div class="kpi"><b>(z / SR)²</b><span>Inverse-square law</span></div>`;
+const W = 680, H = 220, sy = scale(0, 48, 180, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.managers.forEach((m, i) => {
+  const y = yearsToProve(m.sr), x = 58 + i * 100;
+  svg('rect', { x, y: sy(y), width: 48, height: Math.max(2, 180 - sy(y)), rx: 3, fill: y > 10 ? COL.terra : COL.teal }, g);
+  text(g, x + 24, 198, `SR ${m.sr.toFixed(2)}`, { 'text-anchor': 'middle', 'font-size': 10 });
+  text(g, x + 24, sy(y) - 5, `${fmt.n(y, 1)}y`, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Profile</th><th class="n">True SR</th><th class="n">95% Proof (yr)</th><th class="n">99% Proof (yr)</th><th class="n">t-stat @ 3 yr</th></tr></thead><tbody>` + data.managers.map(m => `<tr><td>${m.name}</td><td class="n">${m.sr.toFixed(2)}</td><td class="n">${fmt.n(yearsToProve(m.sr, 1.645), 1)}</td><td class="n">${fmt.n(yearsToProve(m.sr, 2.326), 1)}</td><td class="n">${fmt.n(tStat(m.sr, 3), 2)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

@@ -1,0 +1,7 @@
+name,sr
+"Typical equity (SR=0.25)",0.25
+"Solid active (SR=0.40)",0.4
+"Good fund (SR=0.50)",0.5
+"Strong hedge (SR=0.75)",0.75
+"Elite desk (SR=1.00)",1
+"Rare quant (SR=1.50)",1.5

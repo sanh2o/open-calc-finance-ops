@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Two-Sided Marketplaces: The Cold-Start Match Cliff</title>
+<meta name="description" content="Why does losing just half the drivers on a ride-hail app destroy WAY more than half of completed trips?">
+<meta property="og:title" content="Two-Sided Marketplaces: The Cold-Start Match Cliff">
+<meta property="og:description" content="Why does losing just half the drivers on a ride-hail app destroy WAY more than half of completed trips?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #840 · Inventory, Microstructure, SaaS, Options &amp; Operations Math · OperationsStudio · GLOBAL · US · IN</div>
+  <h1>Why does losing just half the drivers on a ride-hail app destroy WAY more than half of completed trips?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Buyer match probability 1 − (1 − p)^S across active seller pool sizes</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Below ~15–20 compatible local sellers (at p=4%), buyers mostly bounce empty-handed!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Expected matches and fill rate across 6 two-sided market densities</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Every successful marketplace (Uber, Airbnb, Tinder, eBay) solved cold start by <strong>shrinking the initial geography or niche</strong> until local density jumped past the steep left-hand slope!</p><p>100 active users in 1 neighborhood beats 10,000 scattered across 100 cities.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Liquidity rule of thumb: to hit 80% match rate, you need <strong>S ≈ 1.61 / p</strong> active sellers!</li><li>Concentrate 100 users in one neighborhood instead of spreading 1,000 across twenty.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { buyerMatchProb, expectedMatches, fillRate } from './js/model.js';
+renderChrome({"brandMain": "M = A · B^α · S^(1−α)", "brandSub": "Liquidity Cliff", "repo": "https://github.com/sanh2o/open-calc-finance-ops", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const low = fillRate(10, 10, 0.04), hi = fillRate(40, 40, 0.04);
+document.getElementById('thesis').innerHTML = `At <strong>4% pairwise compatibility</strong>, <strong>10×10 participants</strong> fill only <strong>${fmt.pct(low, 0)}</strong> of demand! Scale to <strong>40×40</strong> and fill rate leaps to <strong>${fmt.pct(hi, 0)}</strong> — classic cold-start magic!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>${fmt.pct(buyerMatchProb(5, 0.04), 0)}</b><span>Match prob (5 sellers)</span></div><div class="kpi warn"><b>${fmt.pct(low, 0)}</b><span>10×10 fill rate</span></div><div class="kpi good"><b>${fmt.pct(hi, 0)}</b><span>40×40 fill rate</span></div><div class="kpi bad"><b>${fmt.pct(fillRate(50, 5, 0.04), 0)}</b><span>Unbalanced 50×5</span></div>`;
+const W = 680, H = 220, sx = scale(0, 80, 56, W - 24), sy = scale(0, 1, 180, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+let d = '';
+for (let s = 0; s <= 80; s += 2) d += `${s === 0 ? 'M' : 'L'}${sx(s)},${sy(buyerMatchProb(s, 0.04))}`;
+svg('path', { d, fill: 'none', stroke: COL.teal, 'stroke-width': 3 }, g);
+svg('line', { x1: 56, y1: sy(0.8), x2: W - 24, y2: sy(0.8), stroke: COL.sage, 'stroke-dasharray': '4 3', 'stroke-width': 1.5 }, g);
+text(g, W / 2, 202, 'Active local sellers S (compatible match p = 4%)', { 'text-anchor': 'middle', 'font-size': 10 });
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Market State</th><th class="n">Buyers</th><th class="n">Sellers</th><th class="n">Matches</th><th class="n">Buyer Fill %</th></tr></thead><tbody>` + data.markets.map(m => `<tr><td>${m.name}</td><td class="n">${m.b}</td><td class="n">${m.s}</td><td class="n">${fmt.n(expectedMatches(m.b, m.s, m.p), 1)}</td><td class="n">${fmt.pct(fillRate(m.b, m.s, m.p), 1)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

@@ -1,12 +1,12 @@
-# Money, Finance & Ops Studies (46)
+# Money, Finance & Ops Studies (56)
 
-46 interactive open-data calculation studies covering payment rails, remittances, inflation half-life, shrinkflation, bond duration, mortgages, pensions, and sovereign debt math.
+56 interactive open-data calculation studies covering payment rails, remittances, inflation half-life, shrinkflation, bond duration, mortgages, pensions, and sovereign debt math.
 
 - **Live Scrollable Hub:** https://sanh2o.github.io/open-calc-finance-ops/
 - **Portfolio Index:** https://sanh2o.github.io/
 - **Machine-readable Catalog:** `site/data/catalog.json`
 
-## Studies (46)
+## Studies (56)
 
 | # | Study | Question | Calculator |
 |---:|---|---|---|
@@ -56,7 +56,13 @@
 | #788 | [Drawdown Asymmetry: Why −50% Needs +100% Back](https://sanh2o.github.io/open-calc-finance-ops/drawdown-asymmetry-50pct-loss-needs-100pct/) | Drop 50% and climb back 50% — you’re still down 25%! How violently does required recovery explode as drawdowns deepen? | [drawdown-asymmetry-50pct-loss-needs-100pct](https://sanh2o.github.io/open-calc-finance-ops/drawdown-asymmetry-50pct-loss-needs-100pct/calculator.html) |
 | #789 | [FIRE Math: Why Savings Rate Alone Sets Retirement](https://sanh2o.github.io/open-calc-finance-ops/fire-savings-rate-years-to-retire-curve/) | Starting from $0, how many years until you never have to work again — and why does your salary cancel out completely? | [fire-savings-rate-years-to-retire-curve](https://sanh2o.github.io/open-calc-finance-ops/fire-savings-rate-years-to-retire-curve/calculator.html) |
 | #790 | [Runway Leverage: Why Cutting Burn 50% Doubles Cash](https://sanh2o.github.io/open-calc-finance-ops/emergency-fund-runway-months-expense-cut/) | If you lose your job with 6 months of savings, how much extra breathing room does trimming discretionary spending 25% or 50% unlock? | [emergency-fund-runway-months-expense-cut](https://sanh2o.github.io/open-calc-finance-ops/emergency-fund-runway-months-expense-cut/calculator.html) |
-
-## License & Limits
-
-MIT License. All calculators use static client-side JavaScript and open benchmark parameters; each study includes a *What This Calculation Cannot Say* section in its `results/RESULTS.md`.
+| #831 | [EOQ Square-Root Law: Why 4× Sales Only Needs 2× Stock](https://sanh2o.github.io/open-calc-finance-ops/eoq-square-root-inventory-batch-law/) | If your store's demand quadruples, why do you only need to DOUBLE your batch order size instead of quadrupling it? | [eoq-square-root-inventory-batch-law](https://sanh2o.github.io/open-calc-finance-ops/eoq-square-root-inventory-batch-law/calculator.html) |
+| #832 | [Newsvendor Problem: How Much Perishable Stock to Buy?](https://sanh2o.github.io/open-calc-finance-ops/newsvendor-critical-fractile-overstock-opt/) | If you stock croissants once a morning with random demand, why should a 70%-margin bakery intentionally over-order — yet a 20% grocer under-order? | [newsvendor-critical-fractile-overstock-opt](https://sanh2o.github.io/open-calc-finance-ops/newsvendor-critical-fractile-overstock-opt/calculator.html) |
+| #833 | [Safety Stock Cliff: Why 99.9% Costs Double 95%](https://sanh2o.github.io/open-calc-finance-ops/safety-stock-zscore-99pct-tail-inventory-tax/) | If you promise customers 99.9% in-stock reliability instead of 95%, how much extra cash gets trapped in warehouse safety stock? | [safety-stock-zscore-99pct-tail-inventory-tax](https://sanh2o.github.io/open-calc-finance-ops/safety-stock-zscore-99pct-tail-inventory-tax/calculator.html) |
+| #834 | [SaaS Churn Half-Life: The Silent Revenue Ceiling](https://sanh2o.github.io/open-calc-finance-ops/saas-monthly-churn-half-life-ltv-ceiling/) | If a subscription app loses 'only' 5% of customers a month, how fast does half its user base vanish — and what's the hard ceiling on its size? | [saas-monthly-churn-half-life-ltv-ceiling](https://sanh2o.github.io/open-calc-finance-ops/saas-monthly-churn-half-life-ltv-ceiling/calculator.html) |
+| #835 | [Sharpe Ratio Noise: Years Needed to Prove Skill](https://sanh2o.github.io/open-calc-finance-ops/sharpe-ratio-years-needed-to-prove-skill/) | If a hedge fund manager truly earns a 0.50 Sharpe ratio above cash, how many years of returns do you need to be 95% sure it isn't pure luck? | [sharpe-ratio-years-needed-to-prove-skill](https://sanh2o.github.io/open-calc-finance-ops/sharpe-ratio-years-needed-to-prove-skill/calculator.html) |
+| #836 | [Option Time Decay: Why the Final 30 Days Evaporate](https://sanh2o.github.io/open-calc-finance-ops/option-theta-time-decay-sqrt-t-cliff/) | An at-the-money option with 1 year left costs $10 — so why does the exact same option with 30 days left still cost ~$2.87 instead of $0.82? | [option-theta-time-decay-sqrt-t-cliff](https://sanh2o.github.io/open-calc-finance-ops/option-theta-time-decay-sqrt-t-cliff/calculator.html) |
+| #837 | [Market Impact: Why Whale Orders Move Prices as √Q](https://sanh2o.github.io/open-calc-finance-ops/market-impact-square-root-whale-slippage/) | If an institutional fund dumps 10% of a stock’s daily volume in one order, how much price slippage does it inflict on itself? | [market-impact-square-root-whale-slippage](https://sanh2o.github.io/open-calc-finance-ops/market-impact-square-root-whale-slippage/calculator.html) |
+| #838 | [Biweekly Mortgage Trick: How 1 Extra Payment Saves 5 Years](https://sanh2o.github.io/open-calc-finance-ops/amortizing-loan-biweekly-extra-payment-cut/) | If you pay half your mortgage every 2 weeks instead of once a month, how many YEARS and tens of thousands of interest vanish? | [amortizing-loan-biweekly-extra-payment-cut](https://sanh2o.github.io/open-calc-finance-ops/amortizing-loan-biweekly-extra-payment-cut/calculator.html) |
+| #839 | [Invoice Terms Trap: Why '2/10 Net 30' Is a 37% Loan](https://sanh2o.github.io/open-calc-finance-ops/invoice-net-60-working-capital-cash-trap/) | When a buyer refuses a 2% discount for paying in 10 days and waits until day 30 instead, what crazy annual interest rate did the seller just pay? | [invoice-net-60-working-capital-cash-trap](https://sanh2o.github.io/open-calc-finance-ops/invoice-net-60-working-capital-cash-trap/calculator.html) |
+| #840 | [Two-Sided Marketplaces: The Cold-Start Match Cliff](https://sanh2o.github.io/open-calc-finance-ops/two-sided-marketplace-liquidity-match-cliff/) | Why does losing just half the drivers on a ride-hail app destroy WAY more than half of completed trips? | [two-sided-marketplace-liquidity-match-cliff](https://sanh2o.github.io/open-calc-finance-ops/two-sided-marketplace-liquidity-match-cliff/calculator.html) |

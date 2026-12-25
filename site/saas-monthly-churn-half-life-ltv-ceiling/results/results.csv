@@ -1,0 +1,7 @@
+name,mChurn
+"Enterprise (0.5%/mo)",0.005
+"Mid-market B2B (1%/mo)",0.01
+"Sticky pro (2%/mo)",0.02
+"SMB SaaS (3.5%/mo)",0.035
+"Consumer app (5%/mo)",0.05
+"Leaky trial (10%/mo)",0.1

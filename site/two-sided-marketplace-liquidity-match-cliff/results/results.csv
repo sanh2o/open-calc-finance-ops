@@ -1,0 +1,7 @@
+name,b,s,p
+"Desert launch (5×5)",5,5,0.04
+"Sparse suburb (10×10)",10,10,0.04
+"Early city (20×20)",20,20,0.04
+"Unbalanced (50×5)",50,5,0.04
+"Healthy core (40×40)",40,40,0.04
+"Dense metro (80×80)",80,80,0.04

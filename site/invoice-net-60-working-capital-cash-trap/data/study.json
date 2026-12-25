@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 839,
+    "slug": "invoice-net-60-working-capital-cash-trap",
+    "title": "Invoice Terms Trap: Why '2/10 Net 30' Is a 37% Loan",
+    "question": "When a buyer refuses a 2% discount for paying in 10 days and waits until day 30 instead, what crazy annual interest rate did the seller just pay?",
+    "parent": "OperationsStudio",
+    "section": "BL",
+    "section_name": "Inventory, Microstructure, SaaS, Options & Operations Math",
+    "places": [
+      "IN",
+      "US",
+      "EU",
+      "GLOBAL"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "terms": [
+    {
+      "name": "2/10 Net 30",
+      "disc": 0.02,
+      "earlyDays": 10,
+      "netDays": 30
+    },
+    {
+      "name": "1/10 Net 30",
+      "disc": 0.01,
+      "earlyDays": 10,
+      "netDays": 30
+    },
+    {
+      "name": "2/10 Net 60",
+      "disc": 0.02,
+      "earlyDays": 10,
+      "netDays": 60
+    },
+    {
+      "name": "3/10 Net 45",
+      "disc": 0.03,
+      "earlyDays": 10,
+      "netDays": 45
+    },
+    {
+      "name": "1.5/15 Net 45",
+      "disc": 0.015,
+      "earlyDays": 15,
+      "netDays": 45
+    },
+    {
+      "name": "2/15 Net 90",
+      "disc": 0.02,
+      "earlyDays": 15,
+      "netDays": 90
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Market Impact: Why Whale Orders Move Prices as √Q</title>
+<meta name="description" content="If an institutional fund dumps 10% of a stock’s daily volume in one order, how much price slippage does it inflict on itself?">
+<meta property="og:title" content="Market Impact: Why Whale Orders Move Prices as √Q">
+<meta property="og:description" content="If an institutional fund dumps 10% of a stock’s daily volume in one order, how much price slippage does it inflict on itself?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #837 · Inventory, Microstructure, SaaS, Options &amp; Operations Math · FinanceAtlas · GLOBAL · US · IN</div>
+  <h1>If an institutional fund dumps 10% of a stock’s daily volume in one order, how much price slippage does it inflict on itself?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Execution slippage (basis points) across order size as % of Average Daily Volume (ADV)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Assumes universal empirical Y ≈ 0.7 and daily volatility σ = 2% — notice how concavely √Q rises!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Slippage in bps and $ cost per $10M traded (σ = 2%/day, Y = 0.7)</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Why is market impact <strong>square-root</strong> instead of linear? Latent order books refill gradually — larger orders sweep deeper price levels whose liquidity grows linearly with distance from mid-price, integrating to Q ∝ (ΔP)²!</p><p>That is why giant index funds spread rebalances across days instead of dumping all at once at 3:59 PM.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Rule of thumb: <strong>ΔP/P ≈ 0.7 · σ · √(Order / ADV)</strong> across global liquid markets.</li><li>Retail orders are effectively invisible; whale funds pay tens of basis points moving their own price.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { impactBps } from './js/model.js';
+renderChrome({"brandMain": "ΔP/P ≈ Y·σ·√(Q/V)", "brandSub": "Square-Root Impact", "repo": "https://github.com/sanh2o/open-calc-finance-ops", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const i1 = impactBps(0.01, 0.02), i25 = impactBps(0.25, 0.02);
+document.getElementById('thesis').innerHTML = `At <strong>σ = 2%/day</strong>, trading <strong>1% of daily volume</strong> costs <strong>${Math.round(i1)} bps</strong>. Jumping 25× larger (<strong>25% ADV</strong>) raises impact only <strong>5×</strong> to <strong>${Math.round(i25)} bps</strong> — the universal <strong>√(Q/V)</strong> law!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${fmt.n(impactBps(0.0001, 0.02), 1)} bps</b><span>Retail (0.01% ADV)</span></div><div class="kpi"><b>${Math.round(i1)} bps</b><span>1% ADV order</span></div><div class="kpi warn"><b>${Math.round(impactBps(0.10, 0.02))} bps</b><span>10% ADV order</span></div><div class="kpi bad"><b>${Math.round(i25)} bps</b><span>25% ADV whale</span></div>`;
+const W = 680, H = 220, sy = scale(0, 80, 180, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.orders.forEach((o, i) => {
+  const b = impactBps(o.pctAdv, o.sigma), x = 58 + i * 100;
+  svg('rect', { x, y: sy(b), width: 48, height: Math.max(2, 180 - sy(b)), rx: 3, fill: b > 35 ? COL.terra : COL.teal }, g);
+  text(g, x + 24, 198, o.name.split(' (')[0].slice(0, 11), { 'text-anchor': 'middle', 'font-size': 9.5 });
+  text(g, x + 24, sy(b) - 5, `${b.toFixed(1)}`, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Order</th><th class="n">% ADV</th><th class="n">Impact (bps)</th><th class="n">$ per $10M</th></tr></thead><tbody>` + data.orders.map(o => {
+  const b = impactBps(o.pctAdv, o.sigma);
+  return `<tr><td>${o.name}</td><td class="n">${(o.pctAdv * 100).toFixed(2)}%</td><td class="n">${b.toFixed(1)}</td><td class="n">$${Math.round((b / 10000) * 1e7).toLocaleString()}</td></tr>`;
+}).join('') + `</tbody>`;
+</script>
+</body></html>

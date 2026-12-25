@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "num": 834,
+    "slug": "saas-monthly-churn-half-life-ltv-ceiling",
+    "title": "SaaS Churn Half-Life: The Silent Revenue Ceiling",
+    "question": "If a subscription app loses 'only' 5% of customers a month, how fast does half its user base vanish — and what's the hard ceiling on its size?",
+    "parent": "FinanceAtlas",
+    "section": "BL",
+    "section_name": "Inventory, Microstructure, SaaS, Options & Operations Math",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "tiers": [
+    {
+      "name": "Enterprise (0.5%/mo)",
+      "mChurn": 0.005
+    },
+    {
+      "name": "Mid-market B2B (1%/mo)",
+      "mChurn": 0.01
+    },
+    {
+      "name": "Sticky pro (2%/mo)",
+      "mChurn": 0.02
+    },
+    {
+      "name": "SMB SaaS (3.5%/mo)",
+      "mChurn": 0.035
+    },
+    {
+      "name": "Consumer app (5%/mo)",
+      "mChurn": 0.05
+    },
+    {
+      "name": "Leaky trial (10%/mo)",
+      "mChurn": 0.1
+    }
+  ]
+}

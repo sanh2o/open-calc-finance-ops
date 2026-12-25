@@ -1,0 +1,56 @@
+{
+  "meta": {
+    "num": 831,
+    "slug": "eoq-square-root-inventory-batch-law",
+    "title": "EOQ Square-Root Law: Why 4× Sales Only Needs 2× Stock",
+    "question": "If your store's demand quadruples, why do you only need to DOUBLE your batch order size instead of quadrupling it?",
+    "parent": "OperationsStudio",
+    "section": "BL",
+    "section_name": "Inventory, Microstructure, SaaS, Options & Operations Math",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "skus": [
+    {
+      "name": "Slow spare part",
+      "D": 200,
+      "S": 120,
+      "H": 15
+    },
+    {
+      "name": "Mid-volume hardware",
+      "D": 2400,
+      "S": 80,
+      "H": 8
+    },
+    {
+      "name": "Grocery staple",
+      "D": 12000,
+      "S": 50,
+      "H": 2
+    },
+    {
+      "name": "E-comm bestseller",
+      "D": 50000,
+      "S": 250,
+      "H": 4
+    },
+    {
+      "name": "Factory fastener",
+      "D": 200000,
+      "S": 60,
+      "H": 0.25
+    },
+    {
+      "name": "Cold-chain pharma",
+      "D": 5000,
+      "S": 300,
+      "H": 40
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "num": 838,
+    "slug": "amortizing-loan-biweekly-extra-payment-cut",
+    "title": "Biweekly Mortgage Trick: How 1 Extra Payment Saves 5 Years",
+    "question": "If you pay half your mortgage every 2 weeks instead of once a month, how many YEARS and tens of thousands of interest vanish?",
+    "parent": "MoneyAtlas",
+    "section": "BL",
+    "section_name": "Inventory, Microstructure, SaaS, Options & Operations Math",
+    "places": [
+      "US",
+      "CA",
+      "IN",
+      "GLOBAL"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "rates": [
+    {
+      "name": "Low (4.0%)",
+      "rate": 0.04
+    },
+    {
+      "name": "Moderate (5.0%)",
+      "rate": 0.05
+    },
+    {
+      "name": "Typical (6.0%)",
+      "rate": 0.06
+    },
+    {
+      "name": "High (6.5%)",
+      "rate": 0.065
+    },
+    {
+      "name": "Elevated (7.5%)",
+      "rate": 0.075
+    },
+    {
+      "name": "India HL (8.5%)",
+      "rate": 0.085
+    }
+  ]
+}

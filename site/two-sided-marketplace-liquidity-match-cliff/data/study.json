@@ -1,0 +1,56 @@
+{
+  "meta": {
+    "num": 840,
+    "slug": "two-sided-marketplace-liquidity-match-cliff",
+    "title": "Two-Sided Marketplaces: The Cold-Start Match Cliff",
+    "question": "Why does losing just half the drivers on a ride-hail app destroy WAY more than half of completed trips?",
+    "parent": "OperationsStudio",
+    "section": "BL",
+    "section_name": "Inventory, Microstructure, SaaS, Options & Operations Math",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "markets": [
+    {
+      "name": "Desert launch (5×5)",
+      "b": 5,
+      "s": 5,
+      "p": 0.04
+    },
+    {
+      "name": "Sparse suburb (10×10)",
+      "b": 10,
+      "s": 10,
+      "p": 0.04
+    },
+    {
+      "name": "Early city (20×20)",
+      "b": 20,
+      "s": 20,
+      "p": 0.04
+    },
+    {
+      "name": "Unbalanced (50×5)",
+      "b": 50,
+      "s": 5,
+      "p": 0.04
+    },
+    {
+      "name": "Healthy core (40×40)",
+      "b": 40,
+      "s": 40,
+      "p": 0.04
+    },
+    {
+      "name": "Dense metro (80×80)",
+      "b": 80,
+      "s": 80,
+      "p": 0.04
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "meta": {
+    "num": 835,
+    "slug": "sharpe-ratio-years-needed-to-prove-skill",
+    "title": "Sharpe Ratio Noise: Years Needed to Prove Skill",
+    "question": "If a hedge fund manager truly earns a 0.50 Sharpe ratio above cash, how many years of returns do you need to be 95% sure it isn't pure luck?",
+    "parent": "FinanceAtlas",
+    "section": "BL",
+    "section_name": "Inventory, Microstructure, SaaS, Options & Operations Math",
+    "places": [
+      "GLOBAL",
+      "US"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "managers": [
+    {
+      "name": "Typical equity (SR=0.25)",
+      "sr": 0.25
+    },
+    {
+      "name": "Solid active (SR=0.40)",
+      "sr": 0.4
+    },
+    {
+      "name": "Good fund (SR=0.50)",
+      "sr": 0.5
+    },
+    {
+      "name": "Strong hedge (SR=0.75)",
+      "sr": 0.75
+    },
+    {
+      "name": "Elite desk (SR=1.00)",
+      "sr": 1.0
+    },
+    {
+      "name": "Rare quant (SR=1.50)",
+      "sr": 1.5
+    }
+  ]
+}

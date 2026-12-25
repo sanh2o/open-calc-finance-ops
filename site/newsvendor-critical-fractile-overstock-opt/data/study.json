@@ -1,0 +1,56 @@
+{
+  "meta": {
+    "num": 832,
+    "slug": "newsvendor-critical-fractile-overstock-opt",
+    "title": "Newsvendor Problem: How Much Perishable Stock to Buy?",
+    "question": "If you stock croissants once a morning with random demand, why should a 70%-margin bakery intentionally over-order — yet a 20% grocer under-order?",
+    "parent": "OperationsStudio",
+    "section": "BL",
+    "section_name": "Inventory, Microstructure, SaaS, Options & Operations Math",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "goods": [
+    {
+      "name": "Daily newspaper",
+      "price": 3,
+      "cost": 1.0,
+      "salvage": 0.0
+    },
+    {
+      "name": "Artisan bakery",
+      "price": 5,
+      "cost": 1.5,
+      "salvage": 0.0
+    },
+    {
+      "name": "Luxury fashion",
+      "price": 200,
+      "cost": 50,
+      "salvage": 20
+    },
+    {
+      "name": "Low-margin grocer",
+      "price": 10,
+      "cost": 8.0,
+      "salvage": 0.0
+    },
+    {
+      "name": "Fresh flowers",
+      "price": 25,
+      "cost": 10,
+      "salvage": 0.0
+    },
+    {
+      "name": "Airline seats (salv=0)",
+      "price": 300,
+      "cost": 60,
+      "salvage": 0.0
+    }
+  ]
+}
