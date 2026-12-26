@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1032,
+    "slug": "wacc-debt-tax-shield-leverage-sweet-spot",
+    "title": "WACC & The Debt Tax Shield: Why Moderate Leverage Lowers Cost of Capital",
+    "question": "If borrowing money adds bankruptcy risk and raises equity beta, why do CFOs still carry 25–40% debt?",
+    "parent": "FinanceAtlas",
+    "section": "CF",
+    "section_name": "Corporate Finance, DeFi, Risk & Operations Math II",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "leverages": [
+    {
+      "label": "0% debt (all eq)",
+      "dPct": 0,
+      "note": "Unlevered safe"
+    },
+    {
+      "label": "15% debt",
+      "dPct": 15,
+      "note": "AAA / AA"
+    },
+    {
+      "label": "30% debt",
+      "dPct": 30,
+      "note": "Tax-shield zone"
+    },
+    {
+      "label": "45% debt",
+      "dPct": 45,
+      "note": "BBB sweet spot"
+    },
+    {
+      "label": "60% debt",
+      "dPct": 60,
+      "note": "Rising spread"
+    },
+    {
+      "label": "80% debt",
+      "dPct": 80,
+      "note": "Distress cliff"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1036,
+    "slug": "purchasing-power-parity-big-mac-balassa-gap",
+    "title": "Purchasing Power Parity: Why Haircuts & Burgers Cost 60% Less in India",
+    "question": "If exchange rates equalized global prices, why do emerging-market currencies routinely look '50% undervalued' on a Big Mac chart?",
+    "parent": "MoneyAtlas",
+    "section": "CF",
+    "section_name": "Corporate Finance, DeFi, Risk & Operations Math II",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "US",
+      "JP"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "baskets": [
+    {
+      "name": "Low-income (w=0.15)",
+      "wageRel": 0.15,
+      "tradableShare": 0.45
+    },
+    {
+      "name": "India-like (w=0.22)",
+      "wageRel": 0.22,
+      "tradableShare": 0.45
+    },
+    {
+      "name": "LatAm / SEA (w=0.40)",
+      "wageRel": 0.4,
+      "tradableShare": 0.45
+    },
+    {
+      "name": "Eastern EU (w=0.60)",
+      "wageRel": 0.6,
+      "tradableShare": 0.45
+    },
+    {
+      "name": "Japan / EU (w=0.80)",
+      "wageRel": 0.8,
+      "tradableShare": 0.45
+    },
+    {
+      "name": "US ref (w=1.00)",
+      "wageRel": 1.0,
+      "tradableShare": 0.45
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+name,muPct,sigPct
+"T-bills (σ=2%)",4,2
+"Bonds (σ=7%)",5,7
+"60/40 (σ=11%)",8,11
+"Broad equity (σ=18%)",10,18
+"Tech growth (σ=30%)",12,30
+"Levered 3× (σ=54%)",15,54

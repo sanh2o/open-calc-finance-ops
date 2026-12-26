@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1031,
+    "slug": "amortizing-mortgage-front-loaded-interest",
+    "title": "Amortizing Mortgages: Why Year 1 Goes ~83% Straight to Interest",
+    "question": "On a 30-year 7% fixed mortgage, why do you barely dent the loan balance in the first 5 years even though payments stay identical?",
+    "parent": "FinanceAtlas",
+    "section": "CF",
+    "section_name": "Corporate Finance, DeFi, Risk & Operations Math II",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "GB"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "rates": [
+    {
+      "label": "3% (30 yr)",
+      "ratePct": 3,
+      "years": 30
+    },
+    {
+      "label": "5% (30 yr)",
+      "ratePct": 5,
+      "years": 30
+    },
+    {
+      "label": "7% (30 yr)",
+      "ratePct": 7,
+      "years": 30
+    },
+    {
+      "label": "9% (30 yr)",
+      "ratePct": 9,
+      "years": 30
+    },
+    {
+      "label": "7% (15 yr)",
+      "ratePct": 7,
+      "years": 15
+    },
+    {
+      "label": "10% (20 yr)",
+      "ratePct": 10,
+      "years": 20
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "num": 1039,
+    "slug": "volatility-drag-geometric-vs-arithmetic-cagr",
+    "title": "Volatility Drag: Why +50% Then −50% Equals −25% (Not Zero!)",
+    "question": "If a risky asset averages +10% per year on paper with 40% volatility, how much of that return actually compounds into your wallet?",
+    "parent": "FinanceAtlas",
+    "section": "CF",
+    "section_name": "Corporate Finance, DeFi, Risk & Operations Math II",
+    "places": [
+      "GLOBAL",
+      "US"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "assets": [
+    {
+      "name": "T-bills (σ=2%)",
+      "muPct": 4,
+      "sigPct": 2
+    },
+    {
+      "name": "Bonds (σ=7%)",
+      "muPct": 5,
+      "sigPct": 7
+    },
+    {
+      "name": "60/40 (σ=11%)",
+      "muPct": 8,
+      "sigPct": 11
+    },
+    {
+      "name": "Broad equity (σ=18%)",
+      "muPct": 10,
+      "sigPct": 18
+    },
+    {
+      "name": "Tech growth (σ=30%)",
+      "muPct": 12,
+      "sigPct": 30
+    },
+    {
+      "name": "Levered 3× (σ=54%)",
+      "muPct": 15,
+      "sigPct": 54
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "num": 1038,
+    "slug": "sharpe-ratio-minimum-track-record-years-sig",
+    "title": "Sharpe Ratio Proof: How Many Years to Beat Pure Coin-Flip Luck?",
+    "question": "If a hedge fund reports a glossy 0.50 Sharpe ratio, how many YEARS of live returns do you need before it clears 95% statistical significance?",
+    "parent": "FinanceAtlas",
+    "section": "CF",
+    "section_name": "Corporate Finance, DeFi, Risk & Operations Math II",
+    "places": [
+      "GLOBAL",
+      "US",
+      "GB"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "sharpes": [
+    {
+      "label": "SR = 0.30 (modest)",
+      "sr": 0.3,
+      "note": "Needs a career"
+    },
+    {
+      "label": "SR = 0.50 (good)",
+      "sr": 0.5,
+      "note": "Equity benchmark"
+    },
+    {
+      "label": "SR = 0.75 (strong)",
+      "sr": 0.75,
+      "note": "Top decile"
+    },
+    {
+      "label": "SR = 1.00 (elite)",
+      "sr": 1.0,
+      "note": "Rare sustained"
+    },
+    {
+      "label": "SR = 1.50 (quant)",
+      "sr": 1.5,
+      "note": "Short horizon"
+    },
+    {
+      "label": "SR = 2.00 (rare)",
+      "sr": 2.0,
+      "note": "Stat-arb tier"
+    }
+  ]
+}

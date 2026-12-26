@@ -1,0 +1,7 @@
+label,sr,note
+"SR = 0.30 (modest)",0.3,"Needs a career"
+"SR = 0.50 (good)",0.5,"Equity benchmark"
+"SR = 0.75 (strong)",0.75,"Top decile"
+"SR = 1.00 (elite)",1,"Rare sustained"
+"SR = 1.50 (quant)",1.5,"Short horizon"
+"SR = 2.00 (rare)",2,"Stat-arb tier"

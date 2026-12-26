@@ -1,0 +1,7 @@
+name,wageRel,tradableShare
+"Low-income (w=0.15)",0.15,0.45
+"India-like (w=0.22)",0.22,0.45
+"LatAm / SEA (w=0.40)",0.4,0.45
+"Eastern EU (w=0.60)",0.6,0.45
+"Japan / EU (w=0.80)",0.8,0.45
+"US ref (w=1.00)",1,0.45

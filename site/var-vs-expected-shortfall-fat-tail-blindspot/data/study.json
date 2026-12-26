@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "num": 1034,
+    "slug": "var-vs-expected-shortfall-fat-tail-blindspot",
+    "title": "VaR vs. Expected Shortfall: What Value-at-Risk Hides Past 99%",
+    "question": "If two banks report the exact same '99% Value-at-Risk', why can one blow up 5× harder in a crisis?",
+    "parent": "FinanceAtlas",
+    "section": "CF",
+    "section_name": "Corporate Finance, DeFi, Risk & Operations Math II",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "confs": [
+    {
+      "label": "90% tail",
+      "alpha": 0.9,
+      "zVar": 1.2816,
+      "zEs": 1.755
+    },
+    {
+      "label": "95% tail",
+      "alpha": 0.95,
+      "zVar": 1.6449,
+      "zEs": 2.0627
+    },
+    {
+      "label": "97.5% (Basel)",
+      "alpha": 0.975,
+      "zVar": 1.96,
+      "zEs": 2.3378
+    },
+    {
+      "label": "99% tail",
+      "alpha": 0.99,
+      "zVar": 2.3263,
+      "zEs": 2.6652
+    },
+    {
+      "label": "99.5% tail",
+      "alpha": 0.995,
+      "zVar": 2.5758,
+      "zEs": 2.8919
+    }
+  ]
+}

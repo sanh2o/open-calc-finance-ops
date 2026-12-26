@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Amortizing Mortgages: Why Year 1 Goes ~83% Straight to Interest</title>
+<meta name="description" content="On a 30-year 7% fixed mortgage, why do you barely dent the loan balance in the first 5 years even though payments stay identical?">
+<meta property="og:title" content="Amortizing Mortgages: Why Year 1 Goes ~83% Straight to Interest">
+<meta property="og:description" content="On a 30-year 7% fixed mortgage, why do you barely dent the loan balance in the first 5 years even though payments stay identical?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #1031 · Corporate Finance, DeFi, Risk &amp; Operations Math II · FinanceAtlas · GLOBAL · US · IN · GB</div>
+  <h1>On a 30-year 7% fixed mortgage, why do you barely dent the loan balance in the first 5 years even though payments stay identical?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Total lifetime interest paid as % of original loan principal ($400k base)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">At 7% over 30 years you repay 2.40× the principal; cutting term to 15 years slices total interest by 56%!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Monthly payment, Month-1 interest share, total interest, and Yr-5 remaining %</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>At 7% over 30 years, after paying faithfully for 15 FULL YEARS you still owe ~72% of the original loan — showing why even 1 extra payment per year shaves years off the tail!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>7% / 30 yr</strong> sends <strong>87.7%</strong> of Month 1 straight to interest.</li><li>Halving term <strong>30 → 15 yr</strong> slashes lifetime interest by <strong>56%</strong>.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { monthlyPayment, totalInterest, month1InterestShare, balanceAfterYears } from './js/model.js';
+renderChrome({"brandMain": "PMT = P·r / (1−(1+r)⁻ⁿ)", "brandSub": "Mortgage Interest", "repo": "https://github.com/sanh2o/open-calc-finance-ops", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const ti7 = totalInterest(400000, 7, 30), ti15 = totalInterest(400000, 7, 15), m1 = month1InterestShare(7, 30);
+document.getElementById('thesis').innerHTML = `On a <strong>$400k, 30-year 7% loan</strong>, Month 1 sends <strong>${fmt.pct(m1,1)}</strong> straight to interest! Over 30 years interest reaches <strong>$${Math.round(ti7).toLocaleString()}</strong> (<strong>${(ti7/400000).toFixed(2)}× principal</strong>). Halving term to 15 years slashes interest to <strong>$${Math.round(ti15).toLocaleString()}</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>${fmt.pct(m1,1)}</b><span>Mo-1 interest @7%</span></div><div class="kpi bad"><b>$${(ti7/1000).toFixed(0)}k</b><span>30-yr interest</span></div><div class="kpi good"><b>$${(ti15/1000).toFixed(0)}k</b><span>15-yr interest</span></div><div class="kpi warn"><b>${fmt.pct(balanceAfterYears(1,7,30,5),1)}</b><span>Left after 5 yrs</span></div>`;
+const W = 680, H = 220, sy = scale(0, 2.2, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.rates.forEach((rt, i) => {
+  const rat = totalInterest(1, rt.ratePct, rt.years), x = 52 + i * 102;
+  svg('rect', { x, y: sy(rat), width: 46, height: Math.max(2, 180 - sy(rat)), rx: 3, fill: rat > 1 ? COL.terra : COL.teal }, g);
+  text(g, x + 23, 198, rt.label.replace(' yr','y'), { 'text-anchor': 'middle', 'font-size': 9.5 });
+  text(g, x + 23, sy(rat) - 5, `${rat.toFixed(2)}×`, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Loan</th><th class="n">PMT ($400k)</th><th class="n">Mo-1 Int%</th><th class="n">Total Int</th><th class="n">Yr-5 Bal %</th></tr></thead><tbody>` + data.rates.map(rt => `<tr><td>${rt.label}</td><td class="n">$${monthlyPayment(400000,rt.ratePct,rt.years).toFixed(0)}</td><td class="n">${fmt.pct(month1InterestShare(rt.ratePct,rt.years),1)}</td><td class="n">$${Math.round(totalInterest(400000,rt.ratePct,rt.years)).toLocaleString()}</td><td class="n">${fmt.pct(balanceAfterYears(1,rt.ratePct,rt.years,5),1)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

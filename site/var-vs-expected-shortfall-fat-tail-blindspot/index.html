@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>VaR vs. Expected Shortfall: What Value-at-Risk Hides Past 99%</title>
+<meta name="description" content="If two banks report the exact same &#x27;99% Value-at-Risk&#x27;, why can one blow up 5× harder in a crisis?">
+<meta property="og:title" content="VaR vs. Expected Shortfall: What Value-at-Risk Hides Past 99%">
+<meta property="og:description" content="If two banks report the exact same &#x27;99% Value-at-Risk&#x27;, why can one blow up 5× harder in a crisis?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #1034 · Corporate Finance, DeFi, Risk &amp; Operations Math II · FinanceAtlas · GLOBAL · US · EU</div>
+  <h1>If two banks report the exact same &#x27;99% Value-at-Risk&#x27;, why can one blow up 5× harder in a crisis?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Normal VaR (slate) vs. Normal ES (teal) vs. Fat-Tail Pareto α=2.5 ES (terracotta) @σ=1</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Basel III shifted banking rules from 99% VaR to 97.5% Expected Shortfall specifically to see past the cliff!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">VaR, Normal ES, ES/VaR ratio, and Fat-Tail (α=2.5) ES multiplier</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>VaR also breaks subadditivity: merging two risky books can make combined VaR look WORSE than the parts — whereas Expected Shortfall is mathematically coherent!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>Normal 99% ES/VaR = 1.15×</strong> — lulled banks into false comfort.</li><li><strong>Pareto α/(α−1)</strong> blows ES up to <strong>3×–6× VaR</strong> in heavy-tail crashes.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { normalPdf, normalEsFromVar, paretoEsOverVar } from './js/model.js';
+renderChrome({"brandMain": "ES > VaR", "brandSub": "Tail Risk", "repo": "https://github.com/sanh2o/open-calc-finance-ops", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const es99 = normalEsFromVar(0.99, 2.3263), pRat = paretoEsOverVar(2.5), pRat15 = paretoEsOverVar(1.5);
+document.getElementById('thesis').innerHTML = `Value-at-Risk only asks where the bad 1% BEGINS — completely blind to how deep the pit goes! On a calm <strong>Normal bell curve</strong>, 99% ES is just <strong>${(es99/2.3263).toFixed(2)}× VaR</strong>. With fat tails (<strong>Pareto α = 2.5</strong>), ES spikes to <strong>${pRat.toFixed(2)}× VaR</strong> — and at <strong>α = 1.5</strong>, to <strong>${pRat15.toFixed(1)}× VaR!</strong>`;
+document.getElementById('kpis').innerHTML = `<div class="kpi"><b>2.33σ</b><span>99% Normal VaR</span></div><div class="kpi good"><b>${es99.toFixed(2)}σ</b><span>99% Normal ES</span></div><div class="kpi warn"><b>${pRat.toFixed(2)}×</b><span>ES/VaR (α=2.5)</span></div><div class="kpi bad"><b>${pRat15.toFixed(1)}×</b><span>ES/VaR (α=1.5)</span></div>`;
+const W = 680, H = 220, sy = scale(0, 5.2, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.confs.forEach((c, i) => {
+  const esN = normalEsFromVar(c.alpha, c.zVar), esP = c.zVar * pRat, x = 58 + i * 120;
+  svg('rect', { x, y: sy(c.zVar), width: 22, height: Math.max(2, 180 - sy(c.zVar)), rx: 2, fill: COL.line2 }, g);
+  svg('rect', { x: x + 24, y: sy(esN), width: 22, height: Math.max(2, 180 - sy(esN)), rx: 2, fill: COL.teal }, g);
+  svg('rect', { x: x + 48, y: sy(Math.min(5.2, esP)), width: 22, height: Math.max(2, 180 - sy(Math.min(5.2, esP))), rx: 2, fill: COL.terra }, g);
+  text(g, x + 35, 198, c.label.split(' ')[0], { 'text-anchor': 'middle', 'font-size': 10 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Confidence</th><th class="n">Normal VaR</th><th class="n">Normal ES</th><th class="n">Norm ES/VaR</th><th class="n">Pareto α=2.5 ES</th></tr></thead><tbody>` + data.confs.map(c => {
+  const esN = normalEsFromVar(c.alpha, c.zVar);
+  return `<tr><td>${c.label}</td><td class="n">${c.zVar.toFixed(2)}σ</td><td class="n">${esN.toFixed(2)}σ</td><td class="n">${(esN/c.zVar).toFixed(2)}×</td><td class="n">${(c.zVar*pRat).toFixed(2)}σ</td></tr>`;
+}).join('') + `</tbody>`;
+</script>
+</body></html>

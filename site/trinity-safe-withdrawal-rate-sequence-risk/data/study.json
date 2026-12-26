@@ -1,0 +1,95 @@
+{
+  "meta": {
+    "num": 1037,
+    "slug": "trinity-safe-withdrawal-rate-sequence-risk",
+    "title": "Sequence-of-Returns Risk: Why Order Matters When You Withdraw",
+    "question": "If two retirees both earn the exact same 7.0% average annual return, why does one die rich while the other goes broke in Year 19?",
+    "parent": "FinanceAtlas",
+    "section": "CF",
+    "section_name": "Corporate Finance, DeFi, Risk & Operations Math II",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "paths": [
+    {
+      "name": "Flat 7%/yr",
+      "returns": [
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07,
+        0.07
+      ]
+    },
+    {
+      "name": "Crash EARLY (-15%)",
+      "returns": [
+        -0.15,
+        -0.15,
+        -0.1,
+        -0.05,
+        0.05,
+        0.1,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12
+      ]
+    },
+    {
+      "name": "Crash LATE (-15%)",
+      "returns": [
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.1,
+        0.05,
+        -0.05,
+        -0.1,
+        -0.15,
+        -0.15
+      ]
+    }
+  ]
+}

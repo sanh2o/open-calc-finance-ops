@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Purchasing Power Parity: Why Haircuts &amp; Burgers Cost 60% Less in India</title>
+<meta name="description" content="If exchange rates equalized global prices, why do emerging-market currencies routinely look &#x27;50% undervalued&#x27; on a Big Mac chart?">
+<meta property="og:title" content="Purchasing Power Parity: Why Haircuts &amp; Burgers Cost 60% Less in India">
+<meta property="og:description" content="If exchange rates equalized global prices, why do emerging-market currencies routinely look &#x27;50% undervalued&#x27; on a Big Mac chart?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #1036 · Corporate Finance, DeFi, Risk &amp; Operations Math II · MoneyAtlas · GLOBAL · IN · US · JP</div>
+  <h1>If exchange rates equalized global prices, why do emerging-market currencies routinely look &#x27;50% undervalued&#x27; on a Big Mac chart?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Predicted overall USD price level (US = 1.00) from Balassa–Samuelson wages</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">45% tradable world-priced inputs + 55% local wage-priced services/rents.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Relative wage, predicted price level, and apparent USD &#x27;undervaluation&#x27;</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>That explains why naive Big Mac comparisons fool tourists: a cheaper burger doesn't mean the rupee or peso is mispriced — it reflects lower wages for the cook, rent, and trucking!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>Tradables equalize</strong>; <strong>local wages</strong> anchor non-tradable services.</li><li>At <strong>w = 0.22</strong>, a 45%-tradable basket looks <strong>43% cheaper</strong> automatically.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { balassaPriceLevel, apparentUndervalPct, impliedPppFx } from './js/model.js';
+renderChrome({"brandMain": "Gap = (P_loc/E) / P_US − 1", "brandSub": "PPP & Balassa", "repo": "https://github.com/sanh2o/open-calc-finance-ops", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const pIN = balassaPriceLevel(0.22, 0.45), pLow = balassaPriceLevel(0.15, 0.45);
+document.getElementById('thesis').innerHTML = `Even with ZERO currency manipulation, a country with <strong>22% of US wages</strong> naturally prices a 55%-service basket at <strong>${fmt.pct(pIN,0)} of US dollars</strong> — looking <strong>${((1-pIN)*100).toFixed(0)}% 'undervalued'</strong> purely from Balassa–Samuelson local service costs!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${fmt.pct(pLow,0)}</b><span>w=0.15 basket</span></div><div class="kpi good"><b>${fmt.pct(pIN,0)}</b><span>w=0.22 basket</span></div><div class="kpi warn"><b>−${((1-pIN)*100).toFixed(0)}%</b><span>Apparent FX gap</span></div><div class="kpi"><b>100%</b><span>US reference</span></div>`;
+const W = 680, H = 220, sy = scale(0, 1.1, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.baskets.forEach((b, i) => {
+  const pl = balassaPriceLevel(b.wageRel, b.tradableShare), x = 52 + i * 102;
+  svg('rect', { x, y: sy(pl), width: 46, height: Math.max(2, 180 - sy(pl)), rx: 3, fill: pl < 0.7 ? COL.teal : COL.indigo }, g);
+  text(g, x + 23, 198, b.name.split(' ')[0], { 'text-anchor': 'middle', 'font-size': 10 });
+  text(g, x + 23, sy(pl) - 5, `${(pl*100).toFixed(0)}%`, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Economy</th><th class="n">Wage vs US</th><th class="n">Tradable %</th><th class="n">Price Level</th><th class="n">Gap vs US</th></tr></thead><tbody>` + data.baskets.map(b => {
+  const pl = balassaPriceLevel(b.wageRel, b.tradableShare);
+  return `<tr><td>${b.name}</td><td class="n">${fmt.pct(b.wageRel,0)}</td><td class="n">${fmt.pct(b.tradableShare,0)}</td><td class="n">${fmt.pct(pl,1)}</td><td class="n">${((pl-1)*100).toFixed(1)}%</td></tr>`;
+}).join('') + `</tbody>`;
+</script>
+</body></html>

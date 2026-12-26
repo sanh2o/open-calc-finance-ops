@@ -1,0 +1,63 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Negative Cash Conversion Cycle: Getting Paid Before You Pay Suppliers</title>
+<meta name="description" content="How do giants like Costco and Amazon fund blistering growth with almost ZERO bank debt for working capital?">
+<meta property="og:title" content="Negative Cash Conversion Cycle: Getting Paid Before You Pay Suppliers">
+<meta property="og:description" content="How do giants like Costco and Amazon fund blistering growth with almost ZERO bank debt for working capital?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #1035 · Corporate Finance, DeFi, Risk &amp; Operations Math II · OperationsStudio · GLOBAL · US · IN</div>
+  <h1>How do giants like Costco and Amazon fund blistering growth with almost ZERO bank debt for working capital?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Cash Conversion Cycle (days) — negative (teal) = supplier-funded float!</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Positive = cash trapped waiting to return; negative = cash sits in your bank BEFORE supplier bills fall due!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">DIO, DSO, DPO, CCC days, and cash trapped per $100M annual sales</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Negative CCC is a superpower while growing — and a dangerous ambush in a recession! When sales stop, DPO bills still fall due and cash drains out in reverse.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>Negative CCC</strong> converts growth into <strong>free working-capital float</strong>.</li><li>Each <strong>10-day cut</strong> frees <strong>$2.74M per $100M</strong> in annual sales.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { cccDays, workingCapitalM } from './js/model.js';
+renderChrome({"brandMain": "CCC = DIO + DSO − DPO", "brandSub": "Cash Cycle", "repo": "https://github.com/sanh2o/open-calc-finance-ops", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const cH = cccDays(95,65,45), cE = cccDays(20,4,65);
+document.getElementById('thesis').innerHTML = `On <strong>$100M annual sales</strong>, heavy machinery ties up <strong>${cH} days</strong> of cash (<strong>$${workingCapitalM(100,95,65,45).toFixed(1)}M locked!</strong>). Fast direct e-commerce flips CCC negative to <strong>${cE} days</strong> — handing the business <strong>$${Math.abs(workingCapitalM(100,20,4,65)).toFixed(1)}M of interest-free float!</strong>`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>+${cH} d</b><span>Machinery CCC</span></div><div class="kpi warn"><b>+${cccDays(70,10,40)} d</b><span>Apparel CCC</span></div><div class="kpi good"><b>${cccDays(25,3,48)} d</b><span>Grocer CCC</span></div><div class="kpi good"><b>${cE} d</b><span>Direct e-comm</span></div>`;
+const W = 680, H = 220, sy = scale(-50, 125, 180, 24), y0 = sy(0);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('line', { x1: 45, y1: y0, x2: W - 20, y2: y0, stroke: COL.line2 }, g);
+data.firms.forEach((f, i) => {
+  const c = cccDays(f.dio, f.dso, f.dpo), x = 52 + i * 102;
+  const top = c >= 0 ? sy(c) : y0, h = Math.max(2, Math.abs(sy(c) - y0));
+  svg('rect', { x, y: top, width: 46, height: h, rx: 3, fill: c <= 0 ? COL.teal : COL.terra }, g);
+  text(g, x + 23, 198, f.name.split(' ')[0], { 'text-anchor': 'middle', 'font-size': 10 });
+  text(g, x + 23, c >= 0 ? top - 5 : top + h + 11, `${c>0?'+':''}${c}d`, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Archetype</th><th class="n">DIO</th><th class="n">DSO</th><th class="n">DPO</th><th class="n">CCC</th><th class="n">Cash @ $100M</th></tr></thead><tbody>` + data.firms.map(f => {
+  const c = cccDays(f.dio,f.dso,f.dpo), wc = workingCapitalM(100,f.dio,f.dso,f.dpo);
+  return `<tr><td>${f.name}</td><td class="n">${f.dio}</td><td class="n">${f.dso}</td><td class="n">${f.dpo}</td><td class="n">${c>0?'+':''}${c} d</td><td class="n">${wc>=0?'$':'−$'}${Math.abs(wc).toFixed(1)}M</td></tr>`;
+}).join('') + `</tbody>`;
+</script>
+</body></html>

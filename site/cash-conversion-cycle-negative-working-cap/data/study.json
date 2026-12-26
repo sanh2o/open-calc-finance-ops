@@ -1,0 +1,56 @@
+{
+  "meta": {
+    "num": 1035,
+    "slug": "cash-conversion-cycle-negative-working-cap",
+    "title": "Negative Cash Conversion Cycle: Getting Paid Before You Pay Suppliers",
+    "question": "How do giants like Costco and Amazon fund blistering growth with almost ZERO bank debt for working capital?",
+    "parent": "OperationsStudio",
+    "section": "CF",
+    "section_name": "Corporate Finance, DeFi, Risk & Operations Math II",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "firms": [
+    {
+      "name": "Heavy machinery",
+      "dio": 95,
+      "dso": 65,
+      "dpo": 45
+    },
+    {
+      "name": "Industrial distrib.",
+      "dio": 55,
+      "dso": 45,
+      "dpo": 35
+    },
+    {
+      "name": "Apparel retail",
+      "dio": 70,
+      "dso": 10,
+      "dpo": 40
+    },
+    {
+      "name": "Consumer brand",
+      "dio": 40,
+      "dso": 30,
+      "dpo": 50
+    },
+    {
+      "name": "Fast grocer",
+      "dio": 25,
+      "dso": 3,
+      "dpo": 48
+    },
+    {
+      "name": "Direct e-commerce",
+      "dio": 20,
+      "dso": 4,
+      "dpo": 65
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Constant-Product AMMs (x·y=k): The Exact Impermanent Loss Curve</title>
+<meta name="description" content="Test any price ratio r from 0.2× crash to 10× rally">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #1033 · Corporate Finance, DeFi, Risk &amp; Operations Math II</div>
+  <h1>Test any price ratio r from 0.2× crash to 10× rally</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Price ratio r (final / entry) <span class="v" id="l-r"></span></label><input id="r-r" type="range" min="0.2" max="10" step="0.1" value="2.0"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Impermanent loss curve (%) across r = 0.2× → 10×</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { impermanentLossPct, poolVsHoldRatio } from './js/model.js';
+renderChrome({"brandMain": "IL = 2√r/(1+r) − 1", "brandSub": "DeFi AMM Math", "repo": "https://github.com/sanh2o/open-calc-finance-ops", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rr=document.getElementById('r-r');
+function render() {
+  const r=+rr.value, il=impermanentLossPct(r), pvh=poolVsHoldRatio(r);
+  document.getElementById('l-r').textContent=`${r.toFixed(1)}×`;
+  document.getElementById('ck').innerHTML = `<div class="kpi ${Math.abs(il)>5?'bad':'good'}"><b>${il.toFixed(2)}%</b><span>Impermanent loss</span></div><div class="kpi"><b>${fmt.pct(pvh,2)}</b><span>Pool vs HODL</span></div><div class="kpi warn"><b>${impermanentLossPct(1/r).toFixed(2)}%</b><span>At ${(1/r).toFixed(2)}× (same!)</span></div><div class="kpi"><b>50/50</b><span>Entry weight</span></div>`;
+  document.getElementById('cc-note').textContent = `Swap fees have to OUT-EARN this exact loss curve for liquidity providers to beat passive holding!`;
+  const host=clear(document.getElementById('cc')), W=560, H=170, sx=scale(0.2,10,48,W-20), sy=scale(-46,2,135,22);
+  const g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},host);
+  let d=''; for(let rx=0.2;rx<=10.01;rx+=0.2) d+=`${rx===0.2?'M':'L'}${sx(rx)},${sy(impermanentLossPct(rx))}`;
+  svg('path',{d,fill:'none',stroke:COL.terra,'stroke-width':2.5},g);
+  svg('circle',{cx:sx(r),cy:sy(il),r:5.5,fill:COL.teal},g);
+  text(g,W/2,155,'Price ratio r (0.2× → 10×)',{'text-anchor':'middle','font-size':10});
+}
+[rr].forEach(x=>{x.addEventListener('input',render);x.addEventListener('change',render);});
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

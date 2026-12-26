@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "open-calc-finance-ops",
   "theme": "Money, finance & ops",
-  "title": "Money, Finance & Ops Studies (66)",
-  "count": 66,
+  "title": "Money, Finance & Ops Studies (76)",
+  "count": 76,
   "studies": [
     {
       "num": 195,
@@ -1710,6 +1710,266 @@
       "tone": "sage",
       "status": "published",
       "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1031,
+      "slug": "amortizing-mortgage-front-loaded-interest",
+      "chunk": 94,
+      "section": "CF",
+      "section_name": "Corporate Finance, DeFi, Risk & Operations Math II",
+      "title": "Amortizing Mortgages: Why Year 1 Goes ~83% Straight to Interest",
+      "question": "On a 30-year 7% fixed mortgage, why do you barely dent the loan balance in the first 5 years even though payments stay identical?",
+      "hook": "Borrow $400k at 7% for 30 years ($2,661/mo): in Month 1, $2,333 (87.7%!) is pure interest and",
+      "key_stat": "Borrow $400k at 7% for 30 years ($2,661/mo): in Month 1, $2,333 (87.7%!) is pure interest and only $328 touches principal! Over 30 years you pay $558,036 in interest — 1.40× the original home loan!",
+      "blurb": "Exact fixed-rate amortizing loan calculator splitting monthly payment into interest vs. principal and locating the 50/50 crossover year.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN",
+        "GB"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-26",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1032,
+      "slug": "wacc-debt-tax-shield-leverage-sweet-spot",
+      "chunk": 94,
+      "section": "CF",
+      "section_name": "Corporate Finance, DeFi, Risk & Operations Math II",
+      "title": "WACC & The Debt Tax Shield: Why Moderate Leverage Lowers Cost of Capital",
+      "question": "If borrowing money adds bankruptcy risk and raises equity beta, why do CFOs still carry 25–40% debt?",
+      "hook": "Because interest is tax-deductible, 6% debt at a 25% corporate tax rate costs just 4.5% after",
+      "key_stat": "Because interest is tax-deductible, 6% debt at a 25% corporate tax rate costs just 4.5% after tax! Pairing Hamada levered beta with an exponential distress spread reveals a classic U-shaped WACC valley near ~30–40% debt!",
+      "blurb": "Corporate-finance WACC trade-off calculator blending Hamada levered equity cost, after-tax debt shield, and credit-distress spread.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-26",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1033,
+      "slug": "amm-constant-product-xyk-impermanent-loss",
+      "chunk": 94,
+      "section": "CF",
+      "section_name": "Corporate Finance, DeFi, Risk & Operations Math II",
+      "title": "Constant-Product AMMs (x·y=k): The Exact Impermanent Loss Curve",
+      "question": "If you deposit two tokens into a Uniswap-style x·y = k pool and one doubles in price, how much value disappears compared to just holding?",
+      "hook": "Exact closed form IL(r) = 2√r / (1 + r) − 1! A 2× price swing triggers −5.72% impermanent loss",
+      "key_stat": "Exact closed form IL(r) = 2√r / (1 + r) − 1! A 2× price swing triggers −5.72% impermanent loss; a 5× swing costs −25.46% — and remarkably, IL is 100% identical for 2× up AND 50% down!",
+      "blurb": "Exact constant-product (x·y = k) automated market-maker impermanent-loss calculator across symmetric price ratios r and 1/r.",
+      "parent": "MoneyAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-26",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1034,
+      "slug": "var-vs-expected-shortfall-fat-tail-blindspot",
+      "chunk": 94,
+      "section": "CF",
+      "section_name": "Corporate Finance, DeFi, Risk & Operations Math II",
+      "title": "VaR vs. Expected Shortfall: What Value-at-Risk Hides Past 99%",
+      "question": "If two banks report the exact same '99% Value-at-Risk', why can one blow up 5× harder in a crisis?",
+      "hook": "Under a gentle Normal bell curve, 99% ES is just 1.15× VaR (2.67σ vs 2.33σ). Switch to a",
+      "key_stat": "Under a gentle Normal bell curve, 99% ES is just 1.15× VaR (2.67σ vs 2.33σ). Switch to a fat-tailed Student-t(df = 3) crash distribution and 99% ES jumps far higher — exposing catastrophic losses VaR refuses to look at!",
+      "blurb": "Risk-metrics calculator contrasting VaR against Expected Shortfall (CVaR) under Normal vs. fat-tailed Pareto/Student-t tails.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-26",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1035,
+      "slug": "cash-conversion-cycle-negative-working-cap",
+      "chunk": 94,
+      "section": "CF",
+      "section_name": "Corporate Finance, DeFi, Risk & Operations Math II",
+      "title": "Negative Cash Conversion Cycle: Getting Paid Before You Pay Suppliers",
+      "question": "How do giants like Costco and Amazon fund blistering growth with almost ZERO bank debt for working capital?",
+      "hook": "CCC = Days Inventory (DIO) + Days Receivables (DSO) − Days Payables (DPO)! A slow manufacturer",
+      "key_stat": "CCC = Days Inventory (DIO) + Days Receivables (DSO) − Days Payables (DPO)! A slow manufacturer sits at +90 days (cash trapped all quarter!). A grocer at DIO 25 + DSO 3 − DPO 55 = −27 days — generating free float from every extra dollar of sales!",
+      "blurb": "Working-capital cash-conversion-cycle calculator converting DIO, DSO, and DPO into trapped cash (or free customer/supplier float).",
+      "parent": "OperationsStudio",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-26",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1036,
+      "slug": "purchasing-power-parity-big-mac-balassa-gap",
+      "chunk": 94,
+      "section": "CF",
+      "section_name": "Corporate Finance, DeFi, Risk & Operations Math II",
+      "title": "Purchasing Power Parity: Why Haircuts & Burgers Cost 60% Less in India",
+      "question": "If exchange rates equalized global prices, why do emerging-market currencies routinely look '50% undervalued' on a Big Mac chart?",
+      "hook": "Balassa–Samuelson math explains it cleanly! Tradable goods (iPhones, wheat) equalize across",
+      "key_stat": "Balassa–Samuelson math explains it cleanly! Tradable goods (iPhones, wheat) equalize across borders — while non-tradable local services (rents, cooks, haircuts) track local wages, pulling developing-country baskets ~50–65% below US dollar prices!",
+      "blurb": "Stylized PPP valuation and Balassa–Samuelson tradable/non-tradable basket calculator comparing market FX vs. implied PPP rates.",
+      "parent": "MoneyAtlas",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "US",
+        "JP"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-26",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1037,
+      "slug": "trinity-safe-withdrawal-rate-sequence-risk",
+      "chunk": 94,
+      "section": "CF",
+      "section_name": "Corporate Finance, DeFi, Risk & Operations Math II",
+      "title": "Sequence-of-Returns Risk: Why Order Matters When You Withdraw",
+      "question": "If two retirees both earn the exact same 7.0% average annual return, why does one die rich while the other goes broke in Year 19?",
+      "hook": "When you make ZERO withdrawals, return order cancels completely (multiplication commutes!).",
+      "key_stat": "When you make ZERO withdrawals, return order cancels completely (multiplication commutes!). Subtract 5%/yr ($50k on $1M) and hitting −20% crashes FIRST destroys the base — leaving $0 even when average returns are identical!",
+      "blurb": "Deterministic sequence-of-returns simulator comparing Early-Crash vs. Late-Crash retirement paths with identical geometric average returns.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-26",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1038,
+      "slug": "sharpe-ratio-minimum-track-record-years-sig",
+      "chunk": 94,
+      "section": "CF",
+      "section_name": "Corporate Finance, DeFi, Risk & Operations Math II",
+      "title": "Sharpe Ratio Proof: How Many Years to Beat Pure Coin-Flip Luck?",
+      "question": "If a hedge fund reports a glossy 0.50 Sharpe ratio, how many YEARS of live returns do you need before it clears 95% statistical significance?",
+      "hook": "Standard error of Sharpe ratio ≈ 1 / √T (years)! To hit 95% one-sided confidence (z = 1.645), a",
+      "key_stat": "Standard error of Sharpe ratio ≈ 1 / √T (years)! To hit 95% one-sided confidence (z = 1.645), a Sharpe = 0.50 manager needs 10.8 YEARS of audited data — Sharpe = 0.30 needs an entire 30-year career!",
+      "blurb": "Minimum Track Record Length (MinTRL) calculator showing exact years needed to distinguish genuine Sharpe skill from luck.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "GB"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-26",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1039,
+      "slug": "volatility-drag-geometric-vs-arithmetic-cagr",
+      "chunk": 94,
+      "section": "CF",
+      "section_name": "Corporate Finance, DeFi, Risk & Operations Math II",
+      "title": "Volatility Drag: Why +50% Then −50% Equals −25% (Not Zero!)",
+      "question": "If a risky asset averages +10% per year on paper with 40% volatility, how much of that return actually compounds into your wallet?",
+      "hook": "Classic geometric-drag approximation: g ≈ μ − σ²/2! At μ = 10% and σ = 45%, variance drag",
+      "key_stat": "Classic geometric-drag approximation: g ≈ μ − σ²/2! At μ = 10% and σ = 45%, variance drag swallows −10.1% per year — leaving you with ZERO compound wealth growth despite a glowing '+10% average return'!",
+      "blurb": "Exact variance-drag calculator comparing arithmetic mean return μ, geometric CAGR ≈ μ − σ²/2, and symmetric +x% / −x% round-trips.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL",
+        "US"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-26",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1040,
+      "slug": "convertible-bond-parity-delta-floor-upside",
+      "chunk": 94,
+      "section": "CF",
+      "section_name": "Corporate Finance, DeFi, Risk & Operations Math II",
+      "title": "Convertible Bonds: Why Hybrid Debt Bends Like a Hockey Stick",
+      "question": "How does a convertible bond behave like a safe bond when a stock crashes — yet sprint upward with equity when the stock triples?",
+      "hook": "Every convertible bond blends a bond floor (say $850 straight debt) plus an embedded equity",
+      "key_stat": "Every convertible bond blends a bond floor (say $850 straight debt) plus an embedded equity call option on k = 10 shares! Crash the stock to $20 → bond floor catches you near $850; triple it to $200 → parity value hits $2,000!",
+      "blurb": "Hybrid convertible-bond valuation calculator splitting bond floor, conversion parity k·S, and Black–Scholes embedded call value.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-26",
       "tab_labels": [
         "Overview",
         "Calculator",

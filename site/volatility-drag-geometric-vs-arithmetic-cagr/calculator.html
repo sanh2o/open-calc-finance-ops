@@ -1,0 +1,78 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Volatility Drag: Why +50% Then −50% Equals −25% (Not Zero!)</title>
+<meta name="description" content="Adjust arithmetic mean return μ and annual volatility σ">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #1039 · Corporate Finance, DeFi, Risk &amp; Operations Math II</div>
+  <h1>Adjust arithmetic mean return μ and annual volatility σ</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Arithmetic mean μ (%) <span class="v" id="l-m"></span></label><input id="r-m" type="range" min="2" max="20" step="1" value="10"></div>
+<div class="ctl"><label>Volatility σ (%) <span class="v" id="l-s"></span></label><input id="r-s" type="range" min="0" max="70" step="2" value="30"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Compound growth g = μ − σ²/2 curving below ZERO as volatility rises</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { varianceDragPct, approxCagrPct, exactTwoStepReturnPct } from './js/model.js';
+renderChrome({"brandMain": "g ≈ μ − σ²/2", "brandSub": "Volatility Drag", "repo": "https://github.com/sanh2o/open-calc-finance-ops", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rm=document.getElementById('r-m'), rs=document.getElementById('r-s');
+function render() {
+  const m=+rm.value, s=+rs.value, dr=varianceDragPct(s), cg=approxCagrPct(m,s);
+  document.getElementById('l-m').textContent=`${m}%`; document.getElementById('l-s').textContent=`${s}%`;
+  document.getElementById('ck').innerHTML = `<div class="kpi ${cg>0?'good':'bad'}"><b>${cg.toFixed(2)}%</b><span>Net CAGR ≈ g</span></div><div class="kpi bad"><b>−${dr.toFixed(2)}%</b><span>Variance drag</span></div><div class="kpi"><b>${(Math.sqrt(2*m/100)*100).toFixed(1)}%</b><span>Zero-growth σ*</span></div><div class="kpi warn"><b>${exactTwoStepReturnPct(s).toFixed(1)}%</b><span>+${s}% / −${s}%</span></div>`;
+  document.getElementById('cc-note').textContent = `Because variance drag grows as σ², doubling leverage quadruples the hidden drag penalty!`;
+  const host=clear(document.getElementById('cc')), W=560, H=170, sx=scale(0,70,48,W-20), sy=scale(-15,22,135,22);
+  const g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},host);
+  svg('line',{x1:48,y1:sy(0),x2:W-20,y2:sy(0),stroke:COL.line2,'stroke-dasharray':'3 3'},g);
+  let d=''; for(let sxv=0;sxv<=70;sxv+=2) d+=`${sxv===0?'M':'L'}${sx(sxv)},${sy(Math.max(-15,approxCagrPct(m,sxv)))}`;
+  svg('path',{d,fill:'none',stroke:COL.terra,'stroke-width':2.5},g);
+  svg('circle',{cx:sx(s),cy:sy(Math.max(-15,cg)),r:5.5,fill:COL.teal},g);
+  text(g,W/2,155,'Annualized volatility σ (0% → 70%)',{'text-anchor':'middle','font-size':10});
+}
+[rm,rs].forEach(x=>{x.addEventListener('input',render);x.addEventListener('change',render);});
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

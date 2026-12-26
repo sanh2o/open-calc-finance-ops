@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "num": 1040,
+    "slug": "convertible-bond-parity-delta-floor-upside",
+    "title": "Convertible Bonds: Why Hybrid Debt Bends Like a Hockey Stick",
+    "question": "How does a convertible bond behave like a safe bond when a stock crashes — yet sprint upward with equity when the stock triples?",
+    "parent": "FinanceAtlas",
+    "section": "CF",
+    "section_name": "Corporate Finance, DeFi, Risk & Operations Math II",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "prices": [
+    {
+      "label": "$20 (distressed)",
+      "stock": 20,
+      "note": "Bond-floor mode"
+    },
+    {
+      "label": "$50 (low)",
+      "stock": 50,
+      "note": "Debt-like"
+    },
+    {
+      "label": "$85 (at-the-money)",
+      "stock": 85,
+      "note": "Balanced hybrid"
+    },
+    {
+      "label": "$120 (in-money)",
+      "stock": 120,
+      "note": "Equity-like"
+    },
+    {
+      "label": "$180 (rally)",
+      "stock": 180,
+      "note": "Tracks stock"
+    },
+    {
+      "label": "$250 (boom)",
+      "stock": 250,
+      "note": "Pure parity"
+    }
+  ]
+}

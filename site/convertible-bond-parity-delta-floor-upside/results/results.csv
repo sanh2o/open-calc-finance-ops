@@ -1,0 +1,7 @@
+label,stock,note
+"$20 (distressed)",20,"Bond-floor mode"
+"$50 (low)",50,"Debt-like"
+"$85 (at-the-money)",85,"Balanced hybrid"
+"$120 (in-money)",120,"Equity-like"
+"$180 (rally)",180,"Tracks stock"
+"$250 (boom)",250,"Pure parity"

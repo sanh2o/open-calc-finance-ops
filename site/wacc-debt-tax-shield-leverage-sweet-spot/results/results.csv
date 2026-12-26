@@ -1,0 +1,7 @@
+label,dPct,note
+"0% debt (all eq)",0,"Unlevered safe"
+"15% debt",15,"AAA / AA"
+"30% debt",30,"Tax-shield zone"
+"45% debt",45,"BBB sweet spot"
+"60% debt",60,"Rising spread"
+"80% debt",80,"Distress cliff"

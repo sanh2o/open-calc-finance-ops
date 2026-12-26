@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "num": 1033,
+    "slug": "amm-constant-product-xyk-impermanent-loss",
+    "title": "Constant-Product AMMs (x·y=k): The Exact Impermanent Loss Curve",
+    "question": "If you deposit two tokens into a Uniswap-style x·y = k pool and one doubles in price, how much value disappears compared to just holding?",
+    "parent": "MoneyAtlas",
+    "section": "CF",
+    "section_name": "Corporate Finance, DeFi, Risk & Operations Math II",
+    "places": [
+      "GLOBAL"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "moves": [
+    {
+      "label": "1.25× (+25%)",
+      "ratio": 1.25,
+      "note": "Mild drift"
+    },
+    {
+      "label": "1.50× (+50%)",
+      "ratio": 1.5,
+      "note": "Normal swing"
+    },
+    {
+      "label": "2.00× (2× / ½)",
+      "ratio": 2.0,
+      "note": "Classic double"
+    },
+    {
+      "label": "3.00× (3× / ⅓)",
+      "ratio": 3.0,
+      "note": "Bull move"
+    },
+    {
+      "label": "5.00× (5× / ⅕)",
+      "ratio": 5.0,
+      "note": "Deep divergence"
+    },
+    {
+      "label": "10.0× (10× / 0.1)",
+      "ratio": 10.0,
+      "note": "Extreme rally"
+    }
+  ]
+}
