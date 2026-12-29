@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · The VC Option-Pool Shuffle: How a Pre-Money 15% Pool Secretly Cuts Your Valuation by 19%</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1335</div>
+  <h1>How The VC Option-Pool Shuffle: How a Pre-Money 15% Pool Secretly Cuts Your Valuation by 19% is computed</h1>
+  <p class="thesis">Computes exact pre-money vs. post-money option-pool ownership arithmetic following standard Series A NVCA term-sheet capitalization mechanics.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">V_eff = V_pre − p·(V_pre + I)  |  Haircut = p·(1 + I/V_pre)  |  ΔFounder = p · I/(V_pre + I)</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Nivi &amp; Ravikant (2009), Venture Hacks / Feld, B. (2019), Venture Deals:</strong> The Option Pool Shuffle: how pre-money option pools shift valuation.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Assumes zero pre-existing unallocated option pool; any existing unused pool shares reduce the top-up required.</li><li>Excludes participating preferred liquidation preferences and anti-dilution ratchets.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "Pre vs Post", "brandSub": "Pool Shuffle", "repo": "https://github.com/sanh2o/open-calc-finance-ops", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

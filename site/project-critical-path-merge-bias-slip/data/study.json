@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1338,
+    "slug": "project-critical-path-merge-bias-slip",
+    "title": "Project Merge-Bias Slip: Why Six 80%-Confident Parallel Tracks Ship On Time Only 26% of the Time",
+    "question": "Every single team lead swears they have an 80% chance of hitting the 60-day launch deadline — so why does the combined product launch miss its date three quarters of the time?",
+    "parent": "OperationsStudio",
+    "section": "DJ",
+    "section_name": "Finance, Markets, Reliability & Operations V",
+    "places": [
+      "GLOBAL",
+      "US",
+      "DE",
+      "IN"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Single Track (k=1, 80%)",
+      "parallelTracks": 1,
+      "singleOnTimePct": 80,
+      "baseDays": 60
+    },
+    {
+      "name": "3 Tracks (k=3, 80%)",
+      "parallelTracks": 3,
+      "singleOnTimePct": 80,
+      "baseDays": 60
+    },
+    {
+      "name": "6 Tracks (k=6, 80%)",
+      "parallelTracks": 6,
+      "singleOnTimePct": 80,
+      "baseDays": 60
+    },
+    {
+      "name": "10 Tracks (k=10, 80%)",
+      "parallelTracks": 10,
+      "singleOnTimePct": 80,
+      "baseDays": 60
+    },
+    {
+      "name": "6 Tracks Aggressive (50%)",
+      "parallelTracks": 6,
+      "singleOnTimePct": 50,
+      "baseDays": 60
+    },
+    {
+      "name": "6 Tracks Buffered (95%)",
+      "parallelTracks": 6,
+      "singleOnTimePct": 95,
+      "baseDays": 60
+    }
+  ]
+}

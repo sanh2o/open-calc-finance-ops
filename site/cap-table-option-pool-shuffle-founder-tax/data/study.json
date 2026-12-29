@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1335,
+    "slug": "cap-table-option-pool-shuffle-founder-tax",
+    "title": "The VC Option-Pool Shuffle: How a Pre-Money 15% Pool Secretly Cuts Your Valuation by 19%",
+    "question": "A VC offers a '$12M pre-money valuation' for $3M — with one tiny clause requiring a 15% unallocated employee option pool created pre-money. What valuation did they REALLY offer you?",
+    "parent": "FinanceAtlas",
+    "section": "DJ",
+    "section_name": "Finance, Markets, Reliability & Operations V",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "GB"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Standard 15% Pool ($12M/$3M)",
+      "headlinePreM": 12,
+      "raiseM": 3,
+      "poolPct": 15
+    },
+    {
+      "name": "Lean 10% Pool ($12M/$3M)",
+      "headlinePreM": 12,
+      "raiseM": 3,
+      "poolPct": 10
+    },
+    {
+      "name": "Bloated 20% Pool ($12M/$3M)",
+      "headlinePreM": 12,
+      "raiseM": 3,
+      "poolPct": 20
+    },
+    {
+      "name": "Heavy Dilution ($8M/$4M, 20%)",
+      "headlinePreM": 8,
+      "raiseM": 4,
+      "poolPct": 20
+    },
+    {
+      "name": "Late Growth ($80M/$20M, 10%)",
+      "headlinePreM": 80,
+      "raiseM": 20,
+      "poolPct": 10
+    },
+    {
+      "name": "Zero New Pool ($12M/$3M, 0%)",
+      "headlinePreM": 12,
+      "raiseM": 3,
+      "poolPct": 0
+    }
+  ]
+}

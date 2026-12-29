@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "open-calc-finance-ops",
   "theme": "Money, finance & ops",
-  "title": "Money, Finance & Ops Studies (96)",
-  "count": 96,
+  "title": "Money, Finance & Ops Studies (106)",
+  "count": 106,
   "studies": [
     {
       "num": 195,
@@ -2508,6 +2508,276 @@
         "IN"
       ],
       "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1331,
+      "slug": "safe-convertible-note-cap-vs-discount-dilution",
+      "chunk": 124,
+      "section": "DJ",
+      "section_name": "Finance, Markets, Reliability & Operations V",
+      "title": "Post-Money SAFE Cap vs. Discount: Where the Valuation Cap Quietly Doubles Dilution",
+      "question": "When a startup raises $2M on a post-money SAFE with a $10M cap and 20% discount, at what Series A price does the cap override the discount — and how much founder equity disappears?",
+      "hook": "A $10M valuation cap overrides a 20% discount the instant Series A exceeds $12.5M: at a",
+      "key_stat": "A $10M valuation cap overrides a 20% discount the instant Series A exceeds $12.5M: at a $25M Series A, a $2M SAFE still converts at $10M, taking 20.0% pre-Series-A ownership (2.5× paper return) instead of the 10.0% a discount-only note would take!",
+      "blurb": "Exact YC post-money SAFE conversion calculator comparing valuation cap vs. discount crossover, pre-Series-A founder dilution, and early investor paper multiple.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN",
+        "GB"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1332,
+      "slug": "leveraged-etf-3x-volatility-decay-whipsaw",
+      "chunk": 124,
+      "section": "DJ",
+      "section_name": "Finance, Markets, Reliability & Operations V",
+      "title": "3× Daily Leveraged ETF Volatility Decay: How a Flat Market With 40% Vol Erases 39% of Capital",
+      "question": "If you hold a 3× daily leveraged ETF for one year and the underlying index finishes completely flat (0% return), why do you lose nearly 40% of your money in a choppy market?",
+      "hook": "Because daily rebalancing compounds variance as −½·L(L−1)·σ², a 3× ETF suffers 6× the",
+      "key_stat": "Because daily rebalancing compounds variance as −½·L(L−1)·σ², a 3× ETF suffers 6× the volatility drag of the index: in a flat 0% market with 40% volatility (plus 2% swap/expense cost), $10,000 shrinks to $6,065 (−39.3%) — and even a +15% bull year loses −7.8%!",
+      "blurb": "Exact continuous-time Itô path-identity calculator quantifying daily-rebalanced leveraged ETF volatility decay across leverage multiple, realized volatility, and underlying return.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "GB"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1333,
+      "slug": "margin-call-leverage-liquidation-drop-cliff",
+      "chunk": 124,
+      "section": "DJ",
+      "section_name": "Finance, Markets, Reliability & Operations V",
+      "title": "Margin Call Liquidation Math: Why 5× Leverage Dies on an 11% Dip and 10× Dies on a 5% Wick",
+      "question": "Exactly how far does a stock, futures contract, or crypto position have to drop before your broker forcibly liquidates you — and why does maintenance margin make the cliff tighter than 1/L?",
+      "hook": "Under standard US Reg-T 2× margin (25% maintenance), a 33.3% drop triggers a forced margin",
+      "key_stat": "Under standard US Reg-T 2× margin (25% maintenance), a 33.3% drop triggers a forced margin call — while 5× leverage (10% maintenance) liquidates on an 11.1% pullback and 20× futures/crypto leverage (2.5% maintenance) blows up on a routine 2.6% intraday wick!",
+      "blurb": "Exact margin-account liquidation calculator computing forced-call price drop, total-wipeout threshold, remaining equity at liquidation, and drawdown multiplier across leverage tiers.",
+      "parent": "MoneyAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN",
+        "SG"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1334,
+      "slug": "callable-bond-negative-convexity-yield-worst",
+      "chunk": 124,
+      "section": "DJ",
+      "section_name": "Finance, Markets, Reliability & Operations V",
+      "title": "Callable Bonds & Negative Convexity: Why Falling Interest Rates Cap Your Upside at Par",
+      "question": "If you buy a 20-year 6.5% corporate bond or agency mortgage bond and interest rates plunge to 3.5%, why does a non-callable bond jump +43% while a 2-year callable bond barely budges?",
+      "hook": "When rates drop from 6.5% to 3.5%, a non-callable 20-year bond surges to $1,429 (+42.9%)",
+      "key_stat": "When rates drop from 6.5% to 3.5%, a non-callable 20-year bond surges to $1,429 (+42.9%), while an identical bond callable in 2 years caps out at $1,057 (+5.7%) — erasing $372 of upside per $1,000 bond, while still suffering the FULL −19.2% crash if rates rise to 8.5%!",
+      "blurb": "Semi-annual discounted-cash-flow bond pricer contrasting non-callable vs. callable bond prices, call-capped upside loss, and negative convexity across rate regimes.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "GB"
+      ],
+      "tone": "slate",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1335,
+      "slug": "cap-table-option-pool-shuffle-founder-tax",
+      "chunk": 124,
+      "section": "DJ",
+      "section_name": "Finance, Markets, Reliability & Operations V",
+      "title": "The VC Option-Pool Shuffle: How a Pre-Money 15% Pool Secretly Cuts Your Valuation by 19%",
+      "question": "A VC offers a '$12M pre-money valuation' for $3M — with one tiny clause requiring a 15% unallocated employee option pool created pre-money. What valuation did they REALLY offer you?",
+      "hook": "Carving a 15% post-money option pool out of a $12M pre-money valuation ($15M post) secretly",
+      "key_stat": "Carving a 15% post-money option pool out of a $12M pre-money valuation ($15M post) secretly slashes your effective founder valuation to $9.75M (−18.8%) — transferring 3.0 percentage points of ownership ($30M at a $1B exit) from founders straight to the VC!",
+      "blurb": "Startup term-sheet cap-table calculator exposing the hidden valuation haircut and founder dilution of pre-money vs. post-money employee option pools.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN",
+        "GB"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1336,
+      "slug": "preventive-maintenance-weibull-age-replace",
+      "chunk": 124,
+      "section": "DJ",
+      "section_name": "Finance, Markets, Reliability & Operations V",
+      "title": "Optimal Preventive Maintenance: When Scheduled Swaps Cut Cost 47% (and When They Waste Cash)",
+      "question": "If an unplanned factory breakdown costs 5× more than a planned part swap, when should you replace components early — and why does scheduled replacement NEVER pay off for electronics?",
+      "hook": "Under Barlow–Hunter renewal theory, bearings with wear-out slope β = 3.0 and a 5:1",
+      "key_stat": "Under Barlow–Hunter renewal theory, bearings with wear-out slope β = 3.0 and a 5:1 crash-cost penalty hit minimum cost when replaced early at 52% of characteristic life — slashing hourly cost by 47.0%; for memoryless electronics (β = 1.0), early replacement saves exactly 0.0%!",
+      "blurb": "Exact Weibull Barlow–Hunter age-replacement optimizer integrating reliability survival curves to find the cost-minimizing preventive maintenance interval.",
+      "parent": "OperationsStudio",
+      "places": [
+        "GLOBAL",
+        "US",
+        "DE",
+        "JP"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1337,
+      "slug": "warehouse-abc-cycle-count-pareto-audit",
+      "chunk": 124,
+      "section": "DJ",
+      "section_name": "Finance, Markets, Reliability & Operations V",
+      "title": "Warehouse ABC Cycle Counting: How Auditing 10% of SKUs Monthly Covers 73% of Inventory Value",
+      "question": "Why did modern warehouses abandon annual wall-to-wall shutdown audits in favor of ABC cycle counting — and how many worker hours does Pareto stratification actually save?",
+      "hook": "In a classic 80/20 Pareto warehouse (10,000 SKUs), auditing just the top 10% Class-A items",
+      "key_stat": "In a classic 80/20 Pareto warehouse (10,000 SKUs), auditing just the top 10% Class-A items monthly, 30% B-items quarterly, and 60% C-items annually keeps 72.7% of total dollar value under monthly watch — while cutting count labor by 75.0% vs. monthly wall-to-wall audits!",
+      "blurb": "Power-law Lorenz warehouse ABC cycle-counting model calculating dollar value coverage, annual SKU count volume, worker hours saved, and value-per-count leverage.",
+      "parent": "WarehouseSim",
+      "places": [
+        "GLOBAL",
+        "US",
+        "CN",
+        "IN"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1338,
+      "slug": "project-critical-path-merge-bias-slip",
+      "chunk": 124,
+      "section": "DJ",
+      "section_name": "Finance, Markets, Reliability & Operations V",
+      "title": "Project Merge-Bias Slip: Why Six 80%-Confident Parallel Tracks Ship On Time Only 26% of the Time",
+      "question": "Every single team lead swears they have an 80% chance of hitting the 60-day launch deadline — so why does the combined product launch miss its date three quarters of the time?",
+      "hook": "When k independent parallel tracks merge into one launch gate, finishing on time requires",
+      "key_stat": "When k independent parallel tracks merge into one launch gate, finishing on time requires ALL k to succeed: six 80%-confident teams ship on schedule only 0.8⁶ = 26.2% of the time, adding +10.2 days of pure mathematical merge-bias slip even with zero hidden scope creep!",
+      "blurb": "Exact order-statistic critical-path merge-bias calculator computing joint on-time probability, expected max-track schedule slip, and required per-track reliability.",
+      "parent": "OperationsStudio",
+      "places": [
+        "GLOBAL",
+        "US",
+        "DE",
+        "IN"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1339,
+      "slug": "air-freight-vs-ocean-pipeline-working-cap",
+      "chunk": 124,
+      "section": "DJ",
+      "section_name": "Finance, Markets, Reliability & Operations V",
+      "title": "Air Freight vs. Ocean Container Carry: The $/kg Value Threshold Where Flying Beats Sailing",
+      "question": "Air cargo costs 15× more per kilogram than an ocean container ($5.50 vs. $0.35/kg) — so why do Apple, Nvidia, and pharma firms fly millions of tonnes every year instead of sailing?",
+      "hook": "When capital cost plus tech obsolescence runs 35%/yr and ocean transit takes 35 days vs. 3",
+      "key_stat": "When capital cost plus tech obsolescence runs 35%/yr and ocean transit takes 35 days vs. 3 days by air, the exact breakeven cargo density is $168/kg: sneakers ($25/kg, 20% carry) save $4.71/kg by sea, whereas smartphones ($600/kg) save $13.26/kg by flying!",
+      "blurb": "Total landed logistics cost model balancing air vs. ocean freight rates against pipeline working-capital interest, insurance, and rapid product obsolescence.",
+      "parent": "BullwhipLedger",
+      "places": [
+        "GLOBAL",
+        "US",
+        "CN",
+        "EU"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1340,
+      "slug": "invoice-factoring-mca-effective-apr-trap",
+      "chunk": 124,
+      "section": "DJ",
+      "section_name": "Finance, Markets, Reliability & Operations V",
+      "title": "Invoice Factoring & Merchant Cash Advance Trap: How a 'Simple 3% Fee' Compounds to 53%–175% APR",
+      "question": "A lender offers small businesses 'just a 3% fee' to cash out a 30-day invoice (85% advance) or a '1.30 factor rate' 4-month Merchant Cash Advance. What true annualized interest rate are you actually paying?",
+      "hook": "Paying a 3% factoring fee on an 85%-advanced 30-day invoice costs 42.9% simple APR — and",
+      "key_stat": "Paying a 3% factoring fee on an 85%-advanced 30-day invoice costs 42.9% simple APR — and compounds to 52.5% effective annual rate (EAR); a '1.30 factor-rate' 120-day Merchant Cash Advance explodes to 91.3% simple APR and 122.2% EAR!",
+      "blurb": "Short-term working-capital financing auditor converting invoice-factoring fees, advance rates, and merchant cash advance factor rates into true APR and compounded EAR.",
+      "parent": "KarKaaran",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN",
+        "GB"
+      ],
+      "tone": "plum",
       "status": "published",
       "built_at": "2026-12-29",
       "tab_labels": [

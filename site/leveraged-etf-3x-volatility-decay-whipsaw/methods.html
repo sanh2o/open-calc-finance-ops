@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · 3× Daily Leveraged ETF Volatility Decay: How a Flat Market With 40% Vol Erases 39% of Capital</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1332</div>
+  <h1>How 3× Daily Leveraged ETF Volatility Decay: How a Flat Market With 40% Vol Erases 39% of Capital is computed</h1>
+  <p class="thesis">Applies the exact continuous-time geometric Brownian motion identity for daily-rebalanced leveraged funds plus a 1%/yr financing and expense spread per unit of borrowed leverage.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">E_T / E_0 = (S_T / S_0)^L · exp(−½·L(L−1)·σ²·T − 0.01·(L−1)·T)</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Cheng, M. &amp; Madhavan, A. (2009), Journal of Investment Management:</strong> The dynamics of leveraged and inverse exchange-traded funds.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Uses continuous-time Itô approximation; discrete daily jumps during extreme 15%+ single-day crashes can trigger even steeper decay or fund termination.</li><li>Assumes constant 1% financing+expense spread per borrowed turn; high short-term interest rates (5%+) add ~10%/yr drag on a 3× fund.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "\u2212\u00bdL(L\u22121)\u03c3\u00b2", "brandSub": "3\u00d7 ETF Decay", "repo": "https://github.com/sanh2o/open-calc-finance-ops", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

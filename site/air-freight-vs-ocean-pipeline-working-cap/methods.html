@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Air Freight vs. Ocean Container Carry: The $/kg Value Threshold Where Flying Beats Sailing</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1339</div>
+  <h1>How Air Freight vs. Ocean Container Carry: The $/kg Value Threshold Where Flying Beats Sailing is computed</h1>
+  <p class="thesis">Compares total landed logistics cost per kg (freight rate + pipeline inventory carrying and obsolescence cost) between 3-day air cargo ($5.50/kg) and multi-week ocean container shipping ($0.35/kg).</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">Cost_mode = Rate_mode + V · r · (Days_mode / 365)  |  V* = (5.50 − 0.35) / [r · (D_sea − 3)/365]</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Hummels, D. L. &amp; Schaur, G. (2013), American Economic Review 103(7):</strong> Time as a trade barrier — valuation of air vs. ocean transit days.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Excludes the ~45× higher CO₂ emissions per ton-km of air cargo vs. container ships (which carbon border taxes will increasingly price).</li><li>Uses fixed benchmark $5.50/kg air and $0.35/kg ocean rates; peak holiday air rates can double.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "$/kg \u00b7 Days", "brandSub": "Air vs Sea", "repo": "https://github.com/sanh2o/open-calc-finance-ops", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

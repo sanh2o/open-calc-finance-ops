@@ -1,0 +1,92 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Invoice Factoring &amp; Merchant Cash Advance Trap: How a &#x27;Simple 3% Fee&#x27; Compounds to 53%–175% APR</title>
+<meta name="description" content="A lender offers small businesses &#x27;just a 3% fee&#x27; to cash out a 30-day invoice (85% advance) or a &#x27;1.30 factor rate&#x27; 4-month Merchant Cash Advance. What true annualized interest rate are you actually paying?">
+<meta property="og:title" content="Invoice Factoring &amp; Merchant Cash Advance Trap: How a &#x27;Simple 3% Fee&#x27; Compounds to 53%–175% APR">
+<meta property="og:description" content="A lender offers small businesses &#x27;just a 3% fee&#x27; to cash out a 30-day invoice (85% advance) or a &#x27;1.30 factor rate&#x27; 4-month Merchant Cash Advance. What true annualized interest rate are you actually paying?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #1340 · Finance, Markets, Reliability &amp; Operations V · KarKaaran · GLOBAL · US · IN · GB</div>
+  <h1>A lender offers small businesses &#x27;just a 3% fee&#x27; to cash out a 30-day invoice (85% advance) or a &#x27;1.30 factor rate&#x27; 4-month Merchant Cash Advance. What true annualized interest rate are you actually paying?</h1>
+  <p class="thesis" id="thesis">Paying a 3% factoring fee on an 85%-advanced 30-day invoice costs 42.9% simple APR — and compounds to 52.5% effective annual rate (EAR); a &#x27;1.30 factor-rate&#x27; 120-day Merchant Cash Advance explodes to 91.3% simple APR and 122.2% EAR!</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>True annualized simple APR (%) hidden inside &#x27;small&#x27; factoring &amp; MCA fees</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Because MCAs collect daily repayments (cutting average balance in half), real MCA APRs are even higher than lump-sum math!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Periodic rate, simple APR, compounded EAR, and annual cost per $100k line across 6 offers</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Factor rates (&#x27;1.30×&#x27;) were invented specifically because state usury laws cap interest rates on loans — rebranding a loan as a &#x27;purchase of future receivables&#x27; hides triple-digit APRs behind harmless-sounding decimals.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style="margin:0;padding-left:18px"><li><strong>Never compare a factor rate to a bank APR:</strong> divide Fee% by Advance% and multiply by (365 ÷ Days) before signing any receivables contract.</li><li><strong>Compare to your gross margin:</strong> if your business earns 12% net margin, paying 3% every 30 days surrenders a full quarter of all profits to the factor.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { compute } from './js/model.js';
+renderChrome({"brandMain": "3% / 30d", "brandSub": "Factoring APR", "repo": "https://github.com/sanh2o/open-calc-finance-ops", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.scenarios.map((sc) => ({ ...sc, ...compute(sc) }));
+function fmtVal(v, kind) {
+  if (typeof v === 'string') return v;
+  if (v == null || !isFinite(v)) return '—';
+  if (kind === 'pct0') return (v * 100).toFixed(0) + '%';
+  if (kind === 'pct1') return (v * 100).toFixed(1) + '%';
+  if (kind === 'pct2') return (v * 100).toFixed(2) + '%';
+  if (kind === 'pct3') return (v * 100).toFixed(3) + '%';
+  if (kind === 'n0') return fmt.n(v, 0);
+  if (kind === 'n1') return fmt.n(v, 1);
+  if (kind === 'n2') return fmt.n(v, 2);
+  if (kind === 'n3') return fmt.n(v, 3);
+  if (kind === 'n4') return fmt.n(v, 4);
+  if (kind === 'usd') return fmt.usd(v, 0);
+  return String(v);
+}
+const kpiCfg = [{"idx": 1, "key": "simpleApr", "label": "3%/30d factor APR", "fmt": "pct1", "suffix": "", "cls": "warn"}, {"idx": 1, "key": "effectiveEar", "label": "3%/30d factor EAR", "fmt": "pct1", "suffix": "", "cls": "bad"}, {"idx": 4, "key": "effectiveEar", "label": "1.30 MCA 120d EAR", "fmt": "pct0", "suffix": "", "cls": "bad"}, {"idx": 0, "key": "simpleApr", "label": "1.5%/30d prime APR", "fmt": "pct1", "suffix": "", "cls": "good"}];
+document.getElementById('kpis').innerHTML = kpiCfg.map((k) => {
+  const r = rows[k.idx];
+  const val = fmtVal(r[k.key], k.fmt) + (k.suffix || '');
+  return `<div class="kpi ${k.cls || ''}"><b>${val}</b><span>${k.label}</span></div>`;
+}).join('');
+const chartKey = "simpleApr";
+const chartFmt = "pct0";
+const chartSuffix = "";
+const vals = rows.map((r) => Number(r[chartKey]) || 0);
+const loV = Math.min(0, ...vals);
+const hiV = Math.max(1e-6, ...vals) * 1.15;
+const W = 680, H = 230, sy = scale(loV, hiV, 184, 26), y0 = sy(0);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('line', { x1: 42, y1: y0, x2: W - 18, y2: y0, stroke: COL.line2 }, g);
+const stepX = (W - 76) / rows.length;
+const barW = Math.min(54, stepX * 0.56);
+rows.forEach((r, i) => {
+  const v = Number(r[chartKey]) || 0;
+  const x = 48 + i * stepX + (stepX - barW) / 2;
+  const top = v >= 0 ? sy(v) : y0;
+  const h = Math.max(3, Math.abs(sy(v) - y0));
+  const fill = v < 0 ? COL.terra : (i === rows.length - 1 ? COL.ochre : COL.teal);
+  svg('rect', { x, y: top, width: barW, height: h, rx: 3, fill }, g);
+  const shortLbl = r.name.length > 14 ? r.name.slice(0, 13) + '…' : r.name;
+  text(g, x + barW / 2, 206, shortLbl, { 'text-anchor': 'middle', 'font-size': 9.5 });
+  text(g, x + barW / 2, v >= 0 ? top - 5 : top + h + 12, fmtVal(v, chartFmt) + chartSuffix, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+const cols = [["Financing Offer", "name", "str", false, ""], ["Fee", "feePct", "n1", true, "%"], ["Term", "termDays", "n0", true, " d"], ["Period r", "periodRate", "pct1", true, ""], ["Simple APR", "simpleApr", "pct1", true, ""], ["Comp. EAR", "effectiveEar", "pct1", true, ""]];
+document.getElementById('tbl').innerHTML = '<thead><tr>' + cols.map(([h, , , isN]) => `<th${isN ? ' class="n"' : ''}>${h}</th>`).join('') + '</tr></thead><tbody>' + rows.map((r) => '<tr>' + cols.map(([, key, kind, isN, suf]) => `<td${isN ? ' class="n"' : ''}>${fmtVal(r[key], kind)}${suf || ''}</td>`).join('') + '</tr>').join('') + '</tbody>';
+</script>
+</body></html>

@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1333,
+    "slug": "margin-call-leverage-liquidation-drop-cliff",
+    "title": "Margin Call Liquidation Math: Why 5× Leverage Dies on an 11% Dip and 10× Dies on a 5% Wick",
+    "question": "Exactly how far does a stock, futures contract, or crypto position have to drop before your broker forcibly liquidates you — and why does maintenance margin make the cliff tighter than 1/L?",
+    "parent": "MoneyAtlas",
+    "section": "DJ",
+    "section_name": "Finance, Markets, Reliability & Operations V",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "SG"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "US Reg-T Stock (2×, 25%)",
+      "leverage": 2,
+      "maintMarginPct": 25,
+      "equityUsd": 10000
+    },
+    {
+      "name": "Portfolio Margin (4×, 15%)",
+      "leverage": 4,
+      "maintMarginPct": 15,
+      "equityUsd": 10000
+    },
+    {
+      "name": "Equity Futures (5×, 10%)",
+      "leverage": 5,
+      "maintMarginPct": 10,
+      "equityUsd": 10000
+    },
+    {
+      "name": "High Futures (10×, 5%)",
+      "leverage": 10,
+      "maintMarginPct": 5,
+      "equityUsd": 10000
+    },
+    {
+      "name": "Crypto Perp (20×, 2.5%)",
+      "leverage": 20,
+      "maintMarginPct": 2.5,
+      "equityUsd": 10000
+    },
+    {
+      "name": "Conservative (1.5×, 25%)",
+      "leverage": 1.5,
+      "maintMarginPct": 25,
+      "equityUsd": 10000
+    }
+  ]
+}

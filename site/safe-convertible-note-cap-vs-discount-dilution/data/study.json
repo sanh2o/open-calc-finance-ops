@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "num": 1331,
+    "slug": "safe-convertible-note-cap-vs-discount-dilution",
+    "title": "Post-Money SAFE Cap vs. Discount: Where the Valuation Cap Quietly Doubles Dilution",
+    "question": "When a startup raises $2M on a post-money SAFE with a $10M cap and 20% discount, at what Series A price does the cap override the discount — and how much founder equity disappears?",
+    "parent": "FinanceAtlas",
+    "section": "DJ",
+    "section_name": "Finance, Markets, Reliability & Operations V",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "GB"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Flat A ($10M, disc wins)",
+      "safeRaisedM": 2.0,
+      "valCapM": 10.0,
+      "discountPct": 20,
+      "seriesAPreM": 10.0
+    },
+    {
+      "name": "Crossover ($12.5M A)",
+      "safeRaisedM": 2.0,
+      "valCapM": 10.0,
+      "discountPct": 20,
+      "seriesAPreM": 12.5
+    },
+    {
+      "name": "Strong A ($25M, cap wins)",
+      "safeRaisedM": 2.0,
+      "valCapM": 10.0,
+      "discountPct": 20,
+      "seriesAPreM": 25.0
+    },
+    {
+      "name": "Hot A ($40M, cap wins)",
+      "safeRaisedM": 2.0,
+      "valCapM": 10.0,
+      "discountPct": 20,
+      "seriesAPreM": 40.0
+    },
+    {
+      "name": "Stacked SAFEs ($3.5M)",
+      "safeRaisedM": 3.5,
+      "valCapM": 10.0,
+      "discountPct": 20,
+      "seriesAPreM": 25.0
+    },
+    {
+      "name": "Uncapped 20% disc ($25M)",
+      "safeRaisedM": 2.0,
+      "valCapM": 50.0,
+      "discountPct": 20,
+      "seriesAPreM": 25.0
+    }
+  ]
+}

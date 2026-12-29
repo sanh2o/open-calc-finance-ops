@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1340,
+    "slug": "invoice-factoring-mca-effective-apr-trap",
+    "title": "Invoice Factoring & Merchant Cash Advance Trap: How a 'Simple 3% Fee' Compounds to 53%–175% APR",
+    "question": "A lender offers small businesses 'just a 3% fee' to cash out a 30-day invoice (85% advance) or a '1.30 factor rate' 4-month Merchant Cash Advance. What true annualized interest rate are you actually paying?",
+    "parent": "KarKaaran",
+    "section": "DJ",
+    "section_name": "Finance, Markets, Reliability & Operations V",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "GB"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Low Factor (1.5%, 30d, 90%)",
+      "feePct": 1.5,
+      "termDays": 30,
+      "advancePct": 90
+    },
+    {
+      "name": "Typical Factor (3%, 30d, 85%)",
+      "feePct": 3.0,
+      "termDays": 30,
+      "advancePct": 85
+    },
+    {
+      "name": "Net-60 Factor (4%, 60d, 80%)",
+      "feePct": 4.0,
+      "termDays": 60,
+      "advancePct": 80
+    },
+    {
+      "name": "Fast 15-Day Factor (2.5%)",
+      "feePct": 2.5,
+      "termDays": 15,
+      "advancePct": 85
+    },
+    {
+      "name": "MCA 1.30 Factor (120d)",
+      "feePct": 30.0,
+      "termDays": 120,
+      "advancePct": 100
+    },
+    {
+      "name": "Predatory MCA 1.40 (90d)",
+      "feePct": 40.0,
+      "termDays": 90,
+      "advancePct": 100
+    }
+  ]
+}

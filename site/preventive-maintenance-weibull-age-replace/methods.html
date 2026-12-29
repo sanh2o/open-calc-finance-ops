@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Optimal Preventive Maintenance: When Scheduled Swaps Cut Cost 47% (and When They Waste Cash)</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1336</div>
+  <h1>How Optimal Preventive Maintenance: When Scheduled Swaps Cut Cost 47% (and When They Waste Cash) is computed</h1>
+  <p class="thesis">Solves the Barlow–Hunter age-replacement renewal cost rate C(T) = [R(T) + c_f·(1−R(T))] / ∫₀ᵀ R(t)dt for a Weibull lifetime distribution.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">C(T) = [c_p·R(T) + c_f·(1 − R(T))] / ∫₀ᵀ exp(−(t/η)^β) dt  |  Savings = 1 − min_T C(T) / (c_f / MTTF)</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Barlow, R. E. &amp; Hunter, L. (1960), Operations Research 8(1):</strong> Optimum preventive maintenance policies.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Assumes instantaneous, perfect &#x27;good-as-new&#x27; maintenance without technician-induced installation defects.</li><li>Excludes multi-component opportunistic bundling (swapping adjacent seals while the machine is already open).</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "C(T) / \u222bR", "brandSub": "PM Optimum", "repo": "https://github.com/sanh2o/open-calc-finance-ops", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

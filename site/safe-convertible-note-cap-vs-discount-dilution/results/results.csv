@@ -1,0 +1,7 @@
+name,safeRaisedM,valCapM,discountPct,seriesAPreM,effectiveValM,crossoverValM,safeShare,founderRetainedPreA,safePaperMultiple
+"Flat A ($10M, disc wins)",2,10,20,10,8,12.5,0.25,0.75,1.25
+"Crossover ($12.5M A)",2,10,20,12.5,10,12.5,0.2,0.8,1.25
+"Strong A ($25M, cap wins)",2,10,20,25,10,12.5,0.2,0.8,2.5
+"Hot A ($40M, cap wins)",2,10,20,40,10,12.5,0.2,0.8,4
+"Stacked SAFEs ($3.5M)",3.5,10,20,25,10,12.5,0.35,0.65,2.5
+"Uncapped 20% disc ($25M)",2,50,20,25,20,62.5,0.1,0.9,1.25

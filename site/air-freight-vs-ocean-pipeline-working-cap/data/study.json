@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1339,
+    "slug": "air-freight-vs-ocean-pipeline-working-cap",
+    "title": "Air Freight vs. Ocean Container Carry: The $/kg Value Threshold Where Flying Beats Sailing",
+    "question": "Air cargo costs 15× more per kilogram than an ocean container ($5.50 vs. $0.35/kg) — so why do Apple, Nvidia, and pharma firms fly millions of tonnes every year instead of sailing?",
+    "parent": "BullwhipLedger",
+    "section": "DJ",
+    "section_name": "Finance, Markets, Reliability & Operations V",
+    "places": [
+      "GLOBAL",
+      "US",
+      "CN",
+      "EU"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Sneakers ($25/kg, 20% carry)",
+      "cargoValuePerKg": 25,
+      "oceanDays": 35,
+      "annualCarryPct": 20
+    },
+    {
+      "name": "Auto Parts ($80/kg, 25%)",
+      "cargoValuePerKg": 80,
+      "oceanDays": 35,
+      "annualCarryPct": 25
+    },
+    {
+      "name": "Fast Fashion ($140/kg, 45%)",
+      "cargoValuePerKg": 140,
+      "oceanDays": 35,
+      "annualCarryPct": 45
+    },
+    {
+      "name": "Smartphones ($600/kg, 35%)",
+      "cargoValuePerKg": 600,
+      "oceanDays": 35,
+      "annualCarryPct": 35
+    },
+    {
+      "name": "AI GPUs ($1200/kg, 40%)",
+      "cargoValuePerKg": 1200,
+      "oceanDays": 35,
+      "annualCarryPct": 40
+    },
+    {
+      "name": "Red Sea Detour ($250/kg, 50d)",
+      "cargoValuePerKg": 250,
+      "oceanDays": 50,
+      "annualCarryPct": 35
+    }
+  ]
+}

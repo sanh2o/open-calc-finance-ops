@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1337,
+    "slug": "warehouse-abc-cycle-count-pareto-audit",
+    "title": "Warehouse ABC Cycle Counting: How Auditing 10% of SKUs Monthly Covers 73% of Inventory Value",
+    "question": "Why did modern warehouses abandon annual wall-to-wall shutdown audits in favor of ABC cycle counting — and how many worker hours does Pareto stratification actually save?",
+    "parent": "WarehouseSim",
+    "section": "DJ",
+    "section_name": "Finance, Markets, Reliability & Operations V",
+    "places": [
+      "GLOBAL",
+      "US",
+      "CN",
+      "IN"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Classic 80/20 (10% A-SKUs)",
+      "totalSkus": 10000,
+      "paretoTop20Pct": 80,
+      "classAPct": 10
+    },
+    {
+      "name": "Extreme 88/20 (5% A-SKUs)",
+      "totalSkus": 10000,
+      "paretoTop20Pct": 88,
+      "classAPct": 5
+    },
+    {
+      "name": "Tight 80/20 (20% A-SKUs)",
+      "totalSkus": 10000,
+      "paretoTop20Pct": 80,
+      "classAPct": 20
+    },
+    {
+      "name": "Flat Catalog 55/20 (10% A)",
+      "totalSkus": 10000,
+      "paretoTop20Pct": 55,
+      "classAPct": 10
+    },
+    {
+      "name": "Mega DC (40k SKUs, 82/20)",
+      "totalSkus": 40000,
+      "paretoTop20Pct": 82,
+      "classAPct": 10
+    },
+    {
+      "name": "Uniform 20/20 (No Pareto)",
+      "totalSkus": 10000,
+      "paretoTop20Pct": 20,
+      "classAPct": 10
+    }
+  ]
+}

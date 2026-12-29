@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1336,
+    "slug": "preventive-maintenance-weibull-age-replace",
+    "title": "Optimal Preventive Maintenance: When Scheduled Swaps Cut Cost 47% (and When They Waste Cash)",
+    "question": "If an unplanned factory breakdown costs 5× more than a planned part swap, when should you replace components early — and why does scheduled replacement NEVER pay off for electronics?",
+    "parent": "OperationsStudio",
+    "section": "DJ",
+    "section_name": "Finance, Markets, Reliability & Operations V",
+    "places": [
+      "GLOBAL",
+      "US",
+      "DE",
+      "JP"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Memoryless IC (β=1.0, 5×)",
+      "beta": 1.0,
+      "etaHrs": 1000,
+      "failCostRatio": 5
+    },
+    {
+      "name": "Mild Wear (β=1.8, 5×)",
+      "beta": 1.8,
+      "etaHrs": 1000,
+      "failCostRatio": 5
+    },
+    {
+      "name": "Bearing Fatigue (β=3.0, 5×)",
+      "beta": 3.0,
+      "etaHrs": 1000,
+      "failCostRatio": 5
+    },
+    {
+      "name": "Sharp Wear-Out (β=4.5, 5×)",
+      "beta": 4.5,
+      "etaHrs": 1000,
+      "failCostRatio": 5
+    },
+    {
+      "name": "Severe Crash (β=3.0, 10×)",
+      "beta": 3.0,
+      "etaHrs": 1000,
+      "failCostRatio": 10
+    },
+    {
+      "name": "Cheap Fix (β=3.0, 1.5×)",
+      "beta": 3.0,
+      "etaHrs": 1000,
+      "failCostRatio": 1.5
+    }
+  ]
+}

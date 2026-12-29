@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1334,
+    "slug": "callable-bond-negative-convexity-yield-worst",
+    "title": "Callable Bonds & Negative Convexity: Why Falling Interest Rates Cap Your Upside at Par",
+    "question": "If you buy a 20-year 6.5% corporate bond or agency mortgage bond and interest rates plunge to 3.5%, why does a non-callable bond jump +43% while a 2-year callable bond barely budges?",
+    "parent": "FinanceAtlas",
+    "section": "DJ",
+    "section_name": "Finance, Markets, Reliability & Operations V",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "GB"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Rates Plunge (3.5%, 2y call)",
+      "couponPct": 6.5,
+      "marketYieldPct": 3.5,
+      "yearsToCall": 2
+    },
+    {
+      "name": "Rates Fall (4.5%, 2y call)",
+      "couponPct": 6.5,
+      "marketYieldPct": 4.5,
+      "yearsToCall": 2
+    },
+    {
+      "name": "At Par (6.5%, 2y call)",
+      "couponPct": 6.5,
+      "marketYieldPct": 6.5,
+      "yearsToCall": 2
+    },
+    {
+      "name": "Rates Jump (8.5%, 2y call)",
+      "couponPct": 6.5,
+      "marketYieldPct": 8.5,
+      "yearsToCall": 2
+    },
+    {
+      "name": "5-yr Call Shield (3.5%)",
+      "couponPct": 6.5,
+      "marketYieldPct": 3.5,
+      "yearsToCall": 5
+    },
+    {
+      "name": "10-yr Call Shield (3.5%)",
+      "couponPct": 6.5,
+      "marketYieldPct": 3.5,
+      "yearsToCall": 10
+    }
+  ]
+}
