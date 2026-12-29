@@ -1,0 +1,7 @@
+name,exitM,invM,invPct,prefMult,participating,prefCap,invPayout,founderPayout,founderRealShare
+"$30M exit · 1× non-part",30,20,40,1,0,20,20,10,0.3333333333333333
+"$40M exit · 2× non-part",40,25,40,2,0,50,40,0,0
+"$80M exit · 1× non-part",80,20,40,1,0,20,32,48,0.6
+"$80M exit · 1× particip.",80,20,40,1,1,20,44,36,0.45
+"$80M exit · 2× particip.",80,25,40,2,1,50,62,18,0.225
+"$200M exit · 2× particip.",200,25,40,2,1,50,110,90,0.45

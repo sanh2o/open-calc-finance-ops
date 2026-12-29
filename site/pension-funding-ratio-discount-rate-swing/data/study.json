@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "num": 1132,
+    "slug": "pension-funding-ratio-discount-rate-swing",
+    "title": "Defined-Benefit Pension Sensitivity: How a 1% Discount Shift Swings Billions",
+    "question": "How can a fully funded 100% pension plan suddenly look 25% underfunded overnight without losing a single dollar of investments?",
+    "parent": "FinanceAtlas",
+    "section": "CP",
+    "section_name": "Corporate Finance, DeFi, Risk & Operations Math III",
+    "places": [
+      "GLOBAL",
+      "US",
+      "GB",
+      "CA"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Public 7.5% assumption",
+      "assetsM": 1000,
+      "annualPayM": 100,
+      "years": 25,
+      "discPct": 7.5
+    },
+    {
+      "name": "Public 7.0% baseline",
+      "assetsM": 1000,
+      "annualPayM": 100,
+      "years": 25,
+      "discPct": 7.0
+    },
+    {
+      "name": "Corporate 5.5% bond",
+      "assetsM": 1000,
+      "annualPayM": 100,
+      "years": 25,
+      "discPct": 5.5
+    },
+    {
+      "name": "Risk-free 4.0% Treasury",
+      "assetsM": 1000,
+      "annualPayM": 100,
+      "years": 25,
+      "discPct": 4.0
+    },
+    {
+      "name": "Low-rate 2.5% shock",
+      "assetsM": 1000,
+      "annualPayM": 100,
+      "years": 25,
+      "discPct": 2.5
+    },
+    {
+      "name": "Mature 15-yr plan (5%)",
+      "assetsM": 1000,
+      "annualPayM": 100,
+      "years": 15,
+      "discPct": 5.0
+    }
+  ]
+}

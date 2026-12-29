@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "num": 1139,
+    "slug": "treynor-jensen-alpha-information-ratio-skill",
+    "title": "Grinold's Fundamental Law: Why 10,000 Tiny Trades Beat 4 Brilliant Macro Calls",
+    "question": "How can a quant fund with a barely-above-coinflip 51% edge (IC = 0.02) crush a star macro picker who is right 60% of the time?",
+    "parent": "FinanceAtlas",
+    "section": "CP",
+    "section_name": "Corporate Finance, DeFi, Risk & Operations Math III",
+    "places": [
+      "GLOBAL",
+      "US",
+      "GB",
+      "SG"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Star macro (4 bets, IC=.20)",
+      "ic": 0.2,
+      "breadth": 4,
+      "tc": 0.9,
+      "tePct": 8
+    },
+    {
+      "name": "Concentrated stock (16)",
+      "ic": 0.12,
+      "breadth": 16,
+      "tc": 0.75,
+      "tePct": 6
+    },
+    {
+      "name": "Active equity (100 bets)",
+      "ic": 0.06,
+      "breadth": 100,
+      "tc": 0.7,
+      "tePct": 4
+    },
+    {
+      "name": "Factor quant (1,000)",
+      "ic": 0.035,
+      "breadth": 1000,
+      "tc": 0.8,
+      "tePct": 4
+    },
+    {
+      "name": "Stat-arb (10,000 bets)",
+      "ic": 0.02,
+      "breadth": 10000,
+      "tc": 0.9,
+      "tePct": 6
+    },
+    {
+      "name": "HFT market maker (100k)",
+      "ic": 0.01,
+      "breadth": 100000,
+      "tc": 0.95,
+      "tePct": 5
+    }
+  ]
+}

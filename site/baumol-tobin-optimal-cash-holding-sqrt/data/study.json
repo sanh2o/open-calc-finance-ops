@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1137,
+    "slug": "baumol-tobin-optimal-cash-holding-sqrt",
+    "title": "Baumol–Tobin Cash Management: Why Optimal Checking Balances Scale as √Spending",
+    "question": "If you earn 5% in a savings/T-bill account and spend $60,000 a year, how much cash should you transfer at once to minimize total brokerage fees + forgone interest?",
+    "parent": "MoneyAtlas",
+    "section": "CP",
+    "section_name": "Corporate Finance, DeFi, Risk & Operations Math III",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "EU"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Zero-fee digital (F=$1)",
+      "spendYr": 60000,
+      "feePerTx": 1,
+      "ratePct": 5.0
+    },
+    {
+      "name": "Standard ATM/wire ($15)",
+      "spendYr": 60000,
+      "feePerTx": 15,
+      "ratePct": 5.0
+    },
+    {
+      "name": "High-rate 10% bond",
+      "spendYr": 60000,
+      "feePerTx": 15,
+      "ratePct": 10.0
+    },
+    {
+      "name": "Near-zero 0.5% rate",
+      "spendYr": 60000,
+      "feePerTx": 15,
+      "ratePct": 0.5
+    },
+    {
+      "name": "SME treasury ($600k/yr)",
+      "spendYr": 600000,
+      "feePerTx": 35,
+      "ratePct": 6.0
+    },
+    {
+      "name": "Quadruple spend ($240k)",
+      "spendYr": 240000,
+      "feePerTx": 15,
+      "ratePct": 5.0
+    }
+  ]
+}

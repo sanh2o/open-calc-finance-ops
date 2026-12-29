@@ -1,0 +1,7 @@
+name,invM,inflPct,taxPct,phantomProfitM,extraCashTaxM,replacementCostM,taxDrainPctInv
+"2% mild inflation",10,2,25,0.2,0.05,10.2,0.005
+"8% supply-chain spike",10,8,25,0.8,0.2,10.8,0.02
+"15% commodity surge",10,15,25,1.5,0.375,11.5,0.0375
+"25% oil/steel shock",10,25,25,2.5,0.625,12.5,0.0625
+"40% high-inflation EM",10,40,30,4,1.2,14,0.12
+"−10% deflation drop",10,-10,25,-1,-0.25,9,-0.025

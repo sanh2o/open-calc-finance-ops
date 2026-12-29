@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1136,
+    "slug": "fifo-vs-lifo-inflation-phantom-profit-tax",
+    "title": "FIFO vs. LIFO Accounting: How Inflation Creates Taxable Phantom Profit",
+    "question": "When wholesale prices jump 25% in a year, why does FIFO inventory accounting inflate reported profits — and force you to pay real cash taxes on paper gains?",
+    "parent": "FinanceAtlas",
+    "section": "CP",
+    "section_name": "Corporate Finance, DeFi, Risk & Operations Math III",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "EU"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "2% mild inflation",
+      "invM": 10,
+      "inflPct": 2,
+      "taxPct": 25
+    },
+    {
+      "name": "8% supply-chain spike",
+      "invM": 10,
+      "inflPct": 8,
+      "taxPct": 25
+    },
+    {
+      "name": "15% commodity surge",
+      "invM": 10,
+      "inflPct": 15,
+      "taxPct": 25
+    },
+    {
+      "name": "25% oil/steel shock",
+      "invM": 10,
+      "inflPct": 25,
+      "taxPct": 25
+    },
+    {
+      "name": "40% high-inflation EM",
+      "invM": 10,
+      "inflPct": 40,
+      "taxPct": 30
+    },
+    {
+      "name": "−10% deflation drop",
+      "invM": 10,
+      "inflPct": -10,
+      "taxPct": 25
+    }
+  ]
+}

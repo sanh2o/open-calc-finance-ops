@@ -1,0 +1,69 @@
+{
+  "meta": {
+    "num": 1138,
+    "slug": "modigliani-miller-leveraged-equity-beta",
+    "title": "The Hamada Equation: How Debt Turns a Calm Utility Stock Into a Rollercoaster",
+    "question": "If an unlevered business has a calm stock beta of 0.80, how volatile does its equity become when private equity loads it with 3:1 debt-to-equity?",
+    "parent": "FinanceAtlas",
+    "section": "CP",
+    "section_name": "Corporate Finance, DeFi, Risk & Operations Math III",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Debt-free tech (D/E=0)",
+      "betaU": 1.1,
+      "deRatio": 0.0,
+      "taxPct": 25,
+      "rfPct": 4.0,
+      "erpPct": 5.5
+    },
+    {
+      "name": "Modest utility (D/E=0.8)",
+      "betaU": 0.6,
+      "deRatio": 0.8,
+      "taxPct": 25,
+      "rfPct": 4.0,
+      "erpPct": 5.5
+    },
+    {
+      "name": "Typical S&P firm (D/E=0.5)",
+      "betaU": 0.9,
+      "deRatio": 0.5,
+      "taxPct": 25,
+      "rfPct": 4.0,
+      "erpPct": 5.5
+    },
+    {
+      "name": "Leveraged airline (D/E=2.0)",
+      "betaU": 0.95,
+      "deRatio": 2.0,
+      "taxPct": 25,
+      "rfPct": 4.0,
+      "erpPct": 5.5
+    },
+    {
+      "name": "LBO buyout (D/E=3.0)",
+      "betaU": 0.8,
+      "deRatio": 3.0,
+      "taxPct": 25,
+      "rfPct": 4.0,
+      "erpPct": 5.5
+    },
+    {
+      "name": "Zero-tax LBO (D/E=3.0)",
+      "betaU": 0.8,
+      "deRatio": 3.0,
+      "taxPct": 0,
+      "rfPct": 4.0,
+      "erpPct": 5.5
+    }
+  ]
+}

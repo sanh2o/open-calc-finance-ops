@@ -1,0 +1,75 @@
+{
+  "meta": {
+    "num": 1140,
+    "slug": "economic-order-quantity-quantity-discount-cliff",
+    "title": "Bulk Price-Break Math: When a 3% Supplier Discount Beats Double Warehouse Stock",
+    "question": "If your optimal EOQ order is 400 units, should you jump to 1,000 units just to unlock a 3% bulk supplier discount?",
+    "parent": "OperationsStudio",
+    "section": "CP",
+    "section_name": "Corporate Finance, DeFi, Risk & Operations Math III",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "CN"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "3% break at 1,000 units",
+      "demandYr": 10000,
+      "unitPrice": 50,
+      "orderFee": 100,
+      "holdPct": 20,
+      "breakQty": 1000,
+      "discPct": 3.0
+    },
+    {
+      "name": "1% tiny break at 2,000",
+      "demandYr": 10000,
+      "unitPrice": 50,
+      "orderFee": 100,
+      "holdPct": 20,
+      "breakQty": 2000,
+      "discPct": 1.0
+    },
+    {
+      "name": "5% break · perishable 45%",
+      "demandYr": 10000,
+      "unitPrice": 50,
+      "orderFee": 100,
+      "holdPct": 45,
+      "breakQty": 3000,
+      "discPct": 5.0
+    },
+    {
+      "name": "1% break · perishable 45%",
+      "demandYr": 10000,
+      "unitPrice": 50,
+      "orderFee": 100,
+      "holdPct": 45,
+      "breakQty": 3000,
+      "discPct": 1.0
+    },
+    {
+      "name": "8% container load (2,500)",
+      "demandYr": 12000,
+      "unitPrice": 40,
+      "orderFee": 200,
+      "holdPct": 18,
+      "breakQty": 2500,
+      "discPct": 8.0
+    },
+    {
+      "name": "Low-spend item ($10)",
+      "demandYr": 1000,
+      "unitPrice": 10,
+      "orderFee": 80,
+      "holdPct": 25,
+      "breakQty": 1000,
+      "discPct": 4.0
+    }
+  ]
+}

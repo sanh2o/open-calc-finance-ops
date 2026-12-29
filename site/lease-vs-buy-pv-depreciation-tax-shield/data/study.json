@@ -1,0 +1,75 @@
+{
+  "meta": {
+    "num": 1133,
+    "slug": "lease-vs-buy-pv-depreciation-tax-shield",
+    "title": "Equipment Lease vs. Buy: When the Depreciation Tax Shield Flips the Winner",
+    "question": "Why does a profitable 30%-tax corporation often prefer buying a $100k machine while a zero-tax startup wins by leasing the exact same hardware?",
+    "parent": "FinanceAtlas",
+    "section": "CP",
+    "section_name": "Corporate Finance, DeFi, Risk & Operations Math III",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "GB"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Profitable corp (30% tax)",
+      "priceK": 100,
+      "leaseYrK": 24,
+      "salvageK": 20,
+      "years": 5,
+      "taxPct": 30,
+      "debtPct": 8
+    },
+    {
+      "name": "Zero-tax startup (0% tax)",
+      "priceK": 100,
+      "leaseYrK": 24,
+      "salvageK": 20,
+      "years": 5,
+      "taxPct": 0,
+      "debtPct": 8
+    },
+    {
+      "name": "Cheap lease ($20k/yr)",
+      "priceK": 100,
+      "leaseYrK": 20,
+      "salvageK": 20,
+      "years": 5,
+      "taxPct": 25,
+      "debtPct": 8
+    },
+    {
+      "name": "High salvage ($45k)",
+      "priceK": 100,
+      "leaseYrK": 24,
+      "salvageK": 45,
+      "years": 5,
+      "taxPct": 25,
+      "debtPct": 8
+    },
+    {
+      "name": "Expensive lease ($30k/yr)",
+      "priceK": 100,
+      "leaseYrK": 30,
+      "salvageK": 15,
+      "years": 5,
+      "taxPct": 25,
+      "debtPct": 8
+    },
+    {
+      "name": "High debt cost (14%)",
+      "priceK": 100,
+      "leaseYrK": 24,
+      "salvageK": 15,
+      "years": 5,
+      "taxPct": 25,
+      "debtPct": 14
+    }
+  ]
+}

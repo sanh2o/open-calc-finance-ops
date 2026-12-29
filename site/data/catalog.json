@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "open-calc-finance-ops",
   "theme": "Money, finance & ops",
-  "title": "Money, Finance & Ops Studies (76)",
-  "count": 76,
+  "title": "Money, Finance & Ops Studies (86)",
+  "count": 86,
   "studies": [
     {
       "num": 195,
@@ -1970,6 +1970,276 @@
       "tone": "indigo",
       "status": "published",
       "built_at": "2026-12-26",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1131,
+      "slug": "convertible-preferred-liquidation-waterfall",
+      "chunk": 104,
+      "section": "CP",
+      "section_name": "Corporate Finance, DeFi, Risk & Operations Math III",
+      "title": "VC Liquidation Preferences: How a $40M Exit Can Leave Founders With $0",
+      "question": "If founders own 60% of a startup that sells for $40M, how can a 2× participating preferred stock term hand almost every penny to investors?",
+      "hook": "When investors put in $25M for 40% equity with a 2× liquidation preference, the first $50M",
+      "key_stat": "When investors put in $25M for 40% equity with a 2× liquidation preference, the first $50M of exit proceeds go straight to preferred holders — leaving 60%-owner founders with $0 at a $40M sale, and under participating preferred they still lose $20M more at a $100M exit!",
+      "blurb": "Startup exit waterfall calculator comparing 1× non-participating vs. 2× participating preferred stock payouts for founders and investors.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN",
+        "EU"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1132,
+      "slug": "pension-funding-ratio-discount-rate-swing",
+      "chunk": 104,
+      "section": "CP",
+      "section_name": "Corporate Finance, DeFi, Risk & Operations Math III",
+      "title": "Defined-Benefit Pension Sensitivity: How a 1% Discount Shift Swings Billions",
+      "question": "How can a fully funded 100% pension plan suddenly look 25% underfunded overnight without losing a single dollar of investments?",
+      "hook": "When pension payouts stretch 16 years out on average, discounting $100M/yr at 7.0% gives a",
+      "key_stat": "When pension payouts stretch 16 years out on average, discounting $100M/yr at 7.0% gives a $945M liability — cut that discount assumption by 200 bps to 5.0% and the exact same promised checks balloon to $1.165B (+23.3%), crashing the funded ratio from 100% to 81%!",
+      "blurb": "Actuarial present-value pension calculator showing how discount-rate assumptions reshape reported liabilities and funded ratios.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "GB",
+        "CA"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1133,
+      "slug": "lease-vs-buy-pv-depreciation-tax-shield",
+      "chunk": 104,
+      "section": "CP",
+      "section_name": "Corporate Finance, DeFi, Risk & Operations Math III",
+      "title": "Equipment Lease vs. Buy: When the Depreciation Tax Shield Flips the Winner",
+      "question": "Why does a profitable 30%-tax corporation often prefer buying a $100k machine while a zero-tax startup wins by leasing the exact same hardware?",
+      "hook": "Buying unlocks annual depreciation tax shields worth τ·(Cost/N) plus end-of-life salvage",
+      "key_stat": "Buying unlocks annual depreciation tax shields worth τ·(Cost/N) plus end-of-life salvage value, while leasing deducts full lease rent. A profitable firm (τ = 30%) captures $24k+ in PV tax shields — turning a $25k/yr lease from a bargain for a 0%-tax startup into a losing deal!",
+      "blurb": "Corporate Net Advantage to Leasing (NAL) calculator comparing after-tax PV of buying (with depreciation shield & salvage) vs. leasing.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN",
+        "GB"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1134,
+      "slug": "bond-immunization-reinvestment-price-hedge",
+      "chunk": 104,
+      "section": "CP",
+      "section_name": "Corporate Finance, DeFi, Risk & Operations Math III",
+      "title": "Bond Duration Immunization: How Price Loss and Coupon Reinvestment Cancel Out",
+      "question": "If interest rates suddenly jump +200 bps tomorrow, how can a bond portfolio finish at your target horizon with the EXACT same dollar wealth?",
+      "hook": "When you match a bond's Macaulay Duration to your investment horizon H (say 7.4 years for a",
+      "key_stat": "When you match a bond's Macaulay Duration to your investment horizon H (say 7.4 years for a 10-year 6% bond), a +200 bps rate jump hurts exit price by −$130 but boosts reinvested coupon interest by +$133 — cancelling out to +0.3% net convexity gain!",
+      "blurb": "Exact Redington bond immunization simulator verifying how horizon-matched Macaulay duration cancels parallel interest-rate shocks.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "GB",
+        "EU"
+      ],
+      "tone": "slate",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1135,
+      "slug": "altman-z-score-manufacturing-distress-band",
+      "chunk": 104,
+      "section": "CP",
+      "section_name": "Corporate Finance, DeFi, Risk & Operations Math III",
+      "title": "Altman Z-Score Algebra: Five Balance-Sheet Ratios That Flag Bankruptcy Early",
+      "question": "How did Edward Altman's 1968 five-ratio linear discriminant predict 94% of manufacturing bankruptcies one year before default?",
+      "hook": "Altman's Z = 1.2·X₁ + 1.4·X₂ + 3.3·X₃ + 0.6·X₄ + 1.0·X₅ puts heavy 3.3× weight on operating",
+      "key_stat": "Altman's Z = 1.2·X₁ + 1.4·X₂ + 3.3·X₃ + 0.6·X₄ + 1.0·X₅ puts heavy 3.3× weight on operating profitability (EBIT/Assets) and divides firms cleanly into Safe (>2.99), Grey (1.81–2.99), and Distress (<1.81) zones!",
+      "blurb": "Interactive Altman 1968 public manufacturing Z-Score calculator decomposing liquidity, retained earnings, EBIT, market leverage, and asset turnover.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1136,
+      "slug": "fifo-vs-lifo-inflation-phantom-profit-tax",
+      "chunk": 104,
+      "section": "CP",
+      "section_name": "Corporate Finance, DeFi, Risk & Operations Math III",
+      "title": "FIFO vs. LIFO Accounting: How Inflation Creates Taxable Phantom Profit",
+      "question": "When wholesale prices jump 25% in a year, why does FIFO inventory accounting inflate reported profits — and force you to pay real cash taxes on paper gains?",
+      "hook": "If a distributor holds $10M of inventory as unit costs jump 25% under FIFO, cheap old stock",
+      "key_stat": "If a distributor holds $10M of inventory as unit costs jump 25% under FIFO, cheap old stock gets matched against today's higher sales prices — creating $2.5M of 'phantom inventory profit' and draining $625k of real cash taxes at 25% even when physical warehouse shelves haven't grown by a single box!",
+      "blurb": "FIFO vs. LIFO inventory inflation calculator quantifying phantom gross profit, cash tax drain, and real replacement-cost cash flow.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN",
+        "EU"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1137,
+      "slug": "baumol-tobin-optimal-cash-holding-sqrt",
+      "chunk": 104,
+      "section": "CP",
+      "section_name": "Corporate Finance, DeFi, Risk & Operations Math III",
+      "title": "Baumol–Tobin Cash Management: Why Optimal Checking Balances Scale as √Spending",
+      "question": "If you earn 5% in a savings/T-bill account and spend $60,000 a year, how much cash should you transfer at once to minimize total brokerage fees + forgone interest?",
+      "hook": "William Baumol (1952) and James Tobin (1956) proved optimal cash withdrawal C* = √(2·Y·F /",
+      "key_stat": "William Baumol (1952) and James Tobin (1956) proved optimal cash withdrawal C* = √(2·Y·F / i) — identical to Wilson's EOQ! At $60k/yr spending, $15 transfer friction, and 5% interest, you should transfer $6,000 ten times a year (holding $3,000 average) — and quadrupling spending only DOUBLES optimal cash!",
+      "blurb": "Exact Baumol–Tobin transaction money-demand calculator balancing transfer/ATM friction against forgone interest yield.",
+      "parent": "MoneyAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN",
+        "EU"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1138,
+      "slug": "modigliani-miller-leveraged-equity-beta",
+      "chunk": 104,
+      "section": "CP",
+      "section_name": "Corporate Finance, DeFi, Risk & Operations Math III",
+      "title": "The Hamada Equation: How Debt Turns a Calm Utility Stock Into a Rollercoaster",
+      "question": "If an unlevered business has a calm stock beta of 0.80, how volatile does its equity become when private equity loads it with 3:1 debt-to-equity?",
+      "hook": "Hamada's formula β_L = β_U · [1 + (1 − τ)·(D/E)] proves leverage multiplies systematic",
+      "key_stat": "Hamada's formula β_L = β_U · [1 + (1 − τ)·(D/E)] proves leverage multiplies systematic stock risk linearly: piling 3.0× debt-to-equity onto a calm 0.80-beta business at 25% tax catapults its equity beta to 2.60 — 3.25× more volatile!",
+      "blurb": "Exact Hamada / Modigliani–Miller levered-beta and CAPM cost-of-equity calculator separating business risk from financial-leverage risk.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1139,
+      "slug": "treynor-jensen-alpha-information-ratio-skill",
+      "chunk": 104,
+      "section": "CP",
+      "section_name": "Corporate Finance, DeFi, Risk & Operations Math III",
+      "title": "Grinold's Fundamental Law: Why 10,000 Tiny Trades Beat 4 Brilliant Macro Calls",
+      "question": "How can a quant fund with a barely-above-coinflip 51% edge (IC = 0.02) crush a star macro picker who is right 60% of the time?",
+      "hook": "Grinold's Fundamental Law of Active Management IR = IC · √BR multiplies skill (IC) by the",
+      "key_stat": "Grinold's Fundamental Law of Active Management IR = IC · √BR multiplies skill (IC) by the square root of independent bets per year (√BR): 4 macro bets at IC = 0.20 yields IR = 0.40, whereas 10,000 independent quant bets at IC = 0.02 hits IR = 2.00 — 5× stronger!",
+      "blurb": "Grinold–Kahn Fundamental Law calculator combining Information Coefficient (IC), annual independent breadth (BR), transfer coefficient, and expected alpha.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "GB",
+        "SG"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1140,
+      "slug": "economic-order-quantity-quantity-discount-cliff",
+      "chunk": 104,
+      "section": "CP",
+      "section_name": "Corporate Finance, DeFi, Risk & Operations Math III",
+      "title": "Bulk Price-Break Math: When a 3% Supplier Discount Beats Double Warehouse Stock",
+      "question": "If your optimal EOQ order is 400 units, should you jump to 1,000 units just to unlock a 3% bulk supplier discount?",
+      "hook": "On 10,000 units/yr at $50/unit ($500k spend), a 3% bulk discount saves $15,000/yr directly",
+      "key_stat": "On 10,000 units/yr at $50/unit ($500k spend), a 3% bulk discount saves $15,000/yr directly — whereas jumping order size from 400 to 1,000 units adds only ~$2,400 in extra warehouse holding cost, netting +$12,600/yr pure profit!",
+      "blurb": "Total annual inventory cost calculator evaluating EOQ vs. supplier quantity-discount break thresholds across purchase, ordering, and holding costs.",
+      "parent": "OperationsStudio",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN",
+        "CN"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-29",
       "tab_labels": [
         "Overview",
         "Calculator",

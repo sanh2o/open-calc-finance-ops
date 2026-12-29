@@ -1,0 +1,69 @@
+{
+  "meta": {
+    "num": 1134,
+    "slug": "bond-immunization-reinvestment-price-hedge",
+    "title": "Bond Duration Immunization: How Price Loss and Coupon Reinvestment Cancel Out",
+    "question": "If interest rates suddenly jump +200 bps tomorrow, how can a bond portfolio finish at your target horizon with the EXACT same dollar wealth?",
+    "parent": "FinanceAtlas",
+    "section": "CP",
+    "section_name": "Corporate Finance, DeFi, Risk & Operations Math III",
+    "places": [
+      "GLOBAL",
+      "US",
+      "GB",
+      "EU"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Immunized (H=7.4y, +2%)",
+      "couponPct": 6,
+      "yieldPct": 6,
+      "matYr": 10,
+      "horizonYr": 7.4,
+      "shockBps": 200
+    },
+    {
+      "name": "Immunized (H=7.4y, −2%)",
+      "couponPct": 6,
+      "yieldPct": 6,
+      "matYr": 10,
+      "horizonYr": 7.4,
+      "shockBps": -200
+    },
+    {
+      "name": "Too short (H=3y, +2%)",
+      "couponPct": 6,
+      "yieldPct": 6,
+      "matYr": 10,
+      "horizonYr": 3.0,
+      "shockBps": 200
+    },
+    {
+      "name": "Too long (H=10y, −2%)",
+      "couponPct": 6,
+      "yieldPct": 6,
+      "matYr": 10,
+      "horizonYr": 10.0,
+      "shockBps": -200
+    },
+    {
+      "name": "Base case (0 bps shock)",
+      "couponPct": 6,
+      "yieldPct": 6,
+      "matYr": 10,
+      "horizonYr": 7.4,
+      "shockBps": 0
+    },
+    {
+      "name": "Extreme +400 bps shock",
+      "couponPct": 6,
+      "yieldPct": 6,
+      "matYr": 10,
+      "horizonYr": 7.4,
+      "shockBps": 400
+    }
+  ]
+}

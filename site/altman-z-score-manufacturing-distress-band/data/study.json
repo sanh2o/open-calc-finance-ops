@@ -1,0 +1,69 @@
+{
+  "meta": {
+    "num": 1135,
+    "slug": "altman-z-score-manufacturing-distress-band",
+    "title": "Altman Z-Score Algebra: Five Balance-Sheet Ratios That Flag Bankruptcy Early",
+    "question": "How did Edward Altman's 1968 five-ratio linear discriminant predict 94% of manufacturing bankruptcies one year before default?",
+    "parent": "FinanceAtlas",
+    "section": "CP",
+    "section_name": "Corporate Finance, DeFi, Risk & Operations Math III",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Fortress manufacturer",
+      "wcTa": 0.3,
+      "reTa": 0.45,
+      "ebitTa": 0.16,
+      "mveTl": 2.5,
+      "salesTa": 1.2
+    },
+    {
+      "name": "Healthy industrial",
+      "wcTa": 0.18,
+      "reTa": 0.25,
+      "ebitTa": 0.1,
+      "mveTl": 1.4,
+      "salesTa": 1.0
+    },
+    {
+      "name": "Borderline grey zone",
+      "wcTa": 0.1,
+      "reTa": 0.12,
+      "ebitTa": 0.06,
+      "mveTl": 0.9,
+      "salesTa": 0.95
+    },
+    {
+      "name": "Leveraged LBO target",
+      "wcTa": 0.04,
+      "reTa": 0.05,
+      "ebitTa": 0.05,
+      "mveTl": 0.45,
+      "salesTa": 0.85
+    },
+    {
+      "name": "Distressed cyclical",
+      "wcTa": -0.05,
+      "reTa": -0.1,
+      "ebitTa": 0.01,
+      "mveTl": 0.3,
+      "salesTa": 0.7
+    },
+    {
+      "name": "Pre-bankruptcy cliff",
+      "wcTa": -0.15,
+      "reTa": -0.35,
+      "ebitTa": -0.08,
+      "mveTl": 0.15,
+      "salesTa": 0.55
+    }
+  ]
+}
