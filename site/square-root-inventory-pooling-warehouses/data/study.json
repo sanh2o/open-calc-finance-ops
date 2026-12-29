@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1232,
+    "slug": "square-root-inventory-pooling-warehouses",
+    "title": "Maister's Square-Root Law of Warehouses: How Centralization Cuts Safety Stock 75%",
+    "question": "If a retailer merges 16 regional warehouses into 1 central fulfillment hub, how much safety stock vanishes — and what happens when regional demand spikes together?",
+    "parent": "WarehouseSim",
+    "section": "CZ",
+    "section_name": "Finance, Risk, Reliability & Operations IV",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "EU"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "4 depots, uncorr (ρ=0)",
+      "numWarehouses": 4,
+      "corrRho": 0.0,
+      "unitStockEach": 500
+    },
+    {
+      "name": "9 depots, uncorr (ρ=0)",
+      "numWarehouses": 9,
+      "corrRho": 0.0,
+      "unitStockEach": 500
+    },
+    {
+      "name": "16 depots, uncorr (ρ=0)",
+      "numWarehouses": 16,
+      "corrRho": 0.0,
+      "unitStockEach": 500
+    },
+    {
+      "name": "16 depots, corr ρ=0.30",
+      "numWarehouses": 16,
+      "corrRho": 0.3,
+      "unitStockEach": 500
+    },
+    {
+      "name": "16 depots, corr ρ=0.70",
+      "numWarehouses": 16,
+      "corrRho": 0.7,
+      "unitStockEach": 500
+    },
+    {
+      "name": "25 depots, uncorr (ρ=0)",
+      "numWarehouses": 25,
+      "corrRho": 0.0,
+      "unitStockEach": 500
+    }
+  ]
+}

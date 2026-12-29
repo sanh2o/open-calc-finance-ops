@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1237,
+    "slug": "rule-of-78-prepayment-interest-penalty",
+    "title": "The Rule of 78s Prepayment Trap: Why Paying Off Halfway Still Costs 73% of Interest",
+    "question": "Why did US federal law ban 'Rule of 78s' auto and consumer loans over 61 months — and how much hidden penalty does sum-of-digits amortization charge early payers?",
+    "parent": "MoneyAtlas",
+    "section": "CZ",
+    "section_name": "Finance, Risk, Reliability & Operations IV",
+    "places": [
+      "GLOBAL",
+      "US",
+      "GB",
+      "IN"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "12m @ 18%, payoff m=6",
+      "termMonths": 12,
+      "payoffMonth": 6,
+      "aprPct": 18
+    },
+    {
+      "name": "36m @ 18%, payoff m=12",
+      "termMonths": 36,
+      "payoffMonth": 12,
+      "aprPct": 18
+    },
+    {
+      "name": "48m @ 18%, payoff m=18",
+      "termMonths": 48,
+      "payoffMonth": 18,
+      "aprPct": 18
+    },
+    {
+      "name": "60m @ 18%, payoff m=24",
+      "termMonths": 60,
+      "payoffMonth": 24,
+      "aprPct": 18
+    },
+    {
+      "name": "60m @ 24%, payoff m=24",
+      "termMonths": 60,
+      "payoffMonth": 24,
+      "aprPct": 24
+    },
+    {
+      "name": "60m @ 18%, full term m=60",
+      "termMonths": 60,
+      "payoffMonth": 60,
+      "aprPct": 18
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1233,
+    "slug": "trade-credit-2-10-net-30-apr-cliff",
+    "title": "The 2/10 Net 30 Trade-Credit Trap: Why Skipping a 2% Discount Costs 44.6% APR",
+    "question": "If a supplier offers '2% off if paid in 10 days, otherwise full price in 30 days', what interest rate are you secretly paying when you wait until Day 30?",
+    "parent": "FinanceAtlas",
+    "section": "CZ",
+    "section_name": "Finance, Risk, Reliability & Operations IV",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "GB"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Classic 2/10 Net 30",
+      "discountPct": 2.0,
+      "discountDays": 10,
+      "netDays": 30
+    },
+    {
+      "name": "Tight 2/10 Net 20",
+      "discountPct": 2.0,
+      "discountDays": 10,
+      "netDays": 20
+    },
+    {
+      "name": "Generous 3/10 Net 30",
+      "discountPct": 3.0,
+      "discountDays": 10,
+      "netDays": 30
+    },
+    {
+      "name": "Mild 1/10 Net 30",
+      "discountPct": 1.0,
+      "discountDays": 10,
+      "netDays": 30
+    },
+    {
+      "name": "Long 2/10 Net 60",
+      "discountPct": 2.0,
+      "discountDays": 10,
+      "netDays": 60
+    },
+    {
+      "name": "Stretched 2/10 Net 90",
+      "discountPct": 2.0,
+      "discountDays": 10,
+      "netDays": 90
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1236,
+    "slug": "zero-coupon-bond-convexity-barbell-bullet",
+    "title": "Bond Convexity & The Barbell Edge: Why Two Identical-Duration Portfolios Diverge",
+    "question": "If a 10-year 'bullet' bond and a 50/50 mix of 2-year + 18-year 'barbell' bonds have the EXACT same duration, why does the barbell beat the bullet whether interest rates crash OR spike?",
+    "parent": "FinanceAtlas",
+    "section": "CZ",
+    "section_name": "Finance, Risk, Reliability & Operations IV",
+    "places": [
+      "GLOBAL",
+      "US",
+      "GB",
+      "EU"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Rate spike +200 bps (2y/18y)",
+      "baseYieldPct": 5.0,
+      "shockBps": 200,
+      "spreadYr": 8
+    },
+    {
+      "name": "Rate rally -200 bps (2y/18y)",
+      "baseYieldPct": 5.0,
+      "shockBps": -200,
+      "spreadYr": 8
+    },
+    {
+      "name": "Extreme +300 bps (2y/18y)",
+      "baseYieldPct": 5.0,
+      "shockBps": 300,
+      "spreadYr": 8
+    },
+    {
+      "name": "Extreme -300 bps (2y/18y)",
+      "baseYieldPct": 5.0,
+      "shockBps": -300,
+      "spreadYr": 8
+    },
+    {
+      "name": "Tight barbell (6y/14y, +200)",
+      "baseYieldPct": 5.0,
+      "shockBps": 200,
+      "spreadYr": 4
+    },
+    {
+      "name": "Zero shock (0 bps)",
+      "baseYieldPct": 5.0,
+      "shockBps": 0,
+      "spreadYr": 8
+    }
+  ]
+}

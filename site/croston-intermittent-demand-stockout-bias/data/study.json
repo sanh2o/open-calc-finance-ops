@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1240,
+    "slug": "croston-intermittent-demand-stockout-bias",
+    "title": "Intermittent Demand Forecasting Bias: Why Exponential Smoothing Over-Orders +124%",
+    "question": "Why does standard Simple Exponential Smoothing (SES) chronically bloat slow-moving spare-part warehouses — and how did J. D. Croston fix it with a 2-line split?",
+    "parent": "BullwhipLedger",
+    "section": "CZ",
+    "section_name": "Finance, Risk, Reliability & Operations IV",
+    "places": [
+      "GLOBAL",
+      "US",
+      "DE",
+      "IN"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Smooth daily (p=1, α=0.2)",
+      "intervalP": 1,
+      "alpha": 0.2,
+      "orderSizeZ": 100
+    },
+    {
+      "name": "Slow 5-wk gap (α=0.2)",
+      "intervalP": 5,
+      "alpha": 0.2,
+      "orderSizeZ": 100
+    },
+    {
+      "name": "Lumpy 10-wk gap (α=0.2)",
+      "intervalP": 10,
+      "alpha": 0.2,
+      "orderSizeZ": 100
+    },
+    {
+      "name": "Rare 15-wk gap (α=0.2)",
+      "intervalP": 15,
+      "alpha": 0.2,
+      "orderSizeZ": 100
+    },
+    {
+      "name": "Fast-react SES (p=10, α=0.4)",
+      "intervalP": 10,
+      "alpha": 0.4,
+      "orderSizeZ": 100
+    },
+    {
+      "name": "Low-α damp (p=10, α=0.05)",
+      "intervalP": 10,
+      "alpha": 0.05,
+      "orderSizeZ": 100
+    }
+  ]
+}

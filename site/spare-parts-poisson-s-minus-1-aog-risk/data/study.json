@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1231,
+    "slug": "spare-parts-poisson-s-minus-1-aog-risk",
+    "title": "Spare-Parts (S−1, S) Poisson Math: Why 99.5% Aircraft Uptime Costs 3× the Spares",
+    "question": "If an airline fleet averages just 1.0 jet engine in the repair shop at any time, how many $15M spare engines must sit idle to stop Aircraft-on-Ground (AOG) delays?",
+    "parent": "OperationsStudio",
+    "section": "CZ",
+    "section_name": "Finance, Risk, Reliability & Operations IV",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "SG"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "1 spare (μ = 1.0)",
+      "sparesS": 1,
+      "annualFails": 12,
+      "repairDays": 30
+    },
+    {
+      "name": "2 spares (μ = 1.0)",
+      "sparesS": 2,
+      "annualFails": 12,
+      "repairDays": 30
+    },
+    {
+      "name": "3 spares (μ = 1.0)",
+      "sparesS": 3,
+      "annualFails": 12,
+      "repairDays": 30
+    },
+    {
+      "name": "5 spares (99.6% SLA)",
+      "sparesS": 5,
+      "annualFails": 12,
+      "repairDays": 30
+    },
+    {
+      "name": "Slow 90d shop (S=5)",
+      "sparesS": 5,
+      "annualFails": 12,
+      "repairDays": 90
+    },
+    {
+      "name": "Fast 15d shop (S=3)",
+      "sparesS": 3,
+      "annualFails": 12,
+      "repairDays": 15
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1239,
+    "slug": "insurance-reinsurance-stop-loss-layer-pricing",
+    "title": "Catastrophe Reinsurance Layer Math: Why Fat Tails Multiply Stop-Loss Rates 10×",
+    "question": "How do Lloyd's actuaries price a '$50M excess of $50M' hurricane or cyber catastrophe layer — and why does changing Pareto tail exponent α from 2.5 to 1.3 multiply expected loss 10×?",
+    "parent": "FinanceAtlas",
+    "section": "CZ",
+    "section_name": "Finance, Risk, Reliability & Operations IV",
+    "places": [
+      "GLOBAL",
+      "US",
+      "GB",
+      "EU"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Primary 20M xs 10M (α=1.5)",
+      "attachM": 10,
+      "limitM": 20,
+      "paretoAlpha": 1.5
+    },
+    {
+      "name": "Mid 50M xs 50M (fat α=1.3)",
+      "attachM": 50,
+      "limitM": 50,
+      "paretoAlpha": 1.3
+    },
+    {
+      "name": "Mid 50M xs 50M (mod α=1.8)",
+      "attachM": 50,
+      "limitM": 50,
+      "paretoAlpha": 1.8
+    },
+    {
+      "name": "Mid 50M xs 50M (thin α=2.5)",
+      "attachM": 50,
+      "limitM": 50,
+      "paretoAlpha": 2.5
+    },
+    {
+      "name": "High 100M xs 100M (α=1.3)",
+      "attachM": 100,
+      "limitM": 100,
+      "paretoAlpha": 1.3
+    },
+    {
+      "name": "High 100M xs 100M (α=2.5)",
+      "attachM": 100,
+      "limitM": 100,
+      "paretoAlpha": 2.5
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1235,
+    "slug": "smed-changeover-batch-size-oee-loss",
+    "title": "SMED Factory Changeover Trap: Why a 60-Minute Die Swap Forces 1,000-Unit Batches",
+    "question": "Why did Toyota's Shigeo Shingo obsess over cutting stamping-press die swaps from 60 minutes to 6 minutes — even when the press already ran at 90% uptime?",
+    "parent": "OperationsStudio",
+    "section": "CZ",
+    "section_name": "Finance, Risk, Reliability & Operations IV",
+    "places": [
+      "GLOBAL",
+      "JP",
+      "DE",
+      "IN"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Slow 60m swap, small B=100",
+      "setupMin": 60,
+      "cycleSec": 30,
+      "batchSize": 100
+    },
+    {
+      "name": "Slow 60m swap, huge B=1080",
+      "setupMin": 60,
+      "cycleSec": 30,
+      "batchSize": 1080
+    },
+    {
+      "name": "Mid 20m swap, B=200",
+      "setupMin": 20,
+      "cycleSec": 30,
+      "batchSize": 200
+    },
+    {
+      "name": "SMED 6m swap, small B=108",
+      "setupMin": 6,
+      "cycleSec": 30,
+      "batchSize": 108
+    },
+    {
+      "name": "Ultra-SMED 3m, B=60",
+      "setupMin": 3,
+      "cycleSec": 30,
+      "batchSize": 60
+    },
+    {
+      "name": "Fast 10s press, 30m swap",
+      "setupMin": 30,
+      "cycleSec": 10,
+      "batchSize": 500
+    }
+  ]
+}

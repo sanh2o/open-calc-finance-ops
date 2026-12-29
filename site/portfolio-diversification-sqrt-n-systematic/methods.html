@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Portfolio Diversification Wall: Why 25 Stocks Remove 96% of Diversifiable Variance</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1238</div>
+  <h1>How Portfolio Diversification Wall: Why 25 Stocks Remove 96% of Diversifiable Variance is computed</h1>
+  <p class="thesis">Applies Harry Markowitz&#x27;s exact equal-weighted portfolio variance decomposition for N securities with common volatility σ and pairwise correlation ρ.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">σ_p = σ · √(1/N + (1 − 1/N)·ρ)  |  lim_{N→∞} σ_p = σ·√ρ</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Markowitz, H. (1952), Journal of Finance; Statman, M. (1987), Journal of Financial and Quantitative Analysis:</strong> Portfolio selection and how many stocks make a diversified portfolio.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Measures variance/volatility only; excludes return skewness where missing top-performing outliers creates terminal wealth dispersion.</li><li>Assumes equal weights and uniform volatility; cap-weighted indexes concentrate heavily in mega-cap stocks.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "\u03c3\u221a(1/N + \u03c1)", "brandSub": "Systematic Floor", "repo": "https://github.com/sanh2o/open-calc-finance-ops", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

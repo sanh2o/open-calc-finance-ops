@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1238,
+    "slug": "portfolio-diversification-sqrt-n-systematic",
+    "title": "Portfolio Diversification Wall: Why 25 Stocks Remove 96% of Diversifiable Variance",
+    "question": "If owning 10 stocks cuts your risk dramatically, why does jumping from 30 stocks to 500 stocks barely budge your portfolio volatility?",
+    "parent": "FinanceAtlas",
+    "section": "CZ",
+    "section_name": "Finance, Risk, Reliability & Operations IV",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Single stock (N=1)",
+      "numStocks": 1,
+      "avgCorr": 0.25,
+      "stockVolPct": 35
+    },
+    {
+      "name": "Concentrated (N=5)",
+      "numStocks": 5,
+      "avgCorr": 0.25,
+      "stockVolPct": 35
+    },
+    {
+      "name": "Classic basket (N=25)",
+      "numStocks": 25,
+      "avgCorr": 0.25,
+      "stockVolPct": 35
+    },
+    {
+      "name": "Broad index (N=200)",
+      "numStocks": 200,
+      "avgCorr": 0.25,
+      "stockVolPct": 35
+    },
+    {
+      "name": "Crash panic (N=200, ρ=0.7)",
+      "numStocks": 200,
+      "avgCorr": 0.7,
+      "stockVolPct": 35
+    },
+    {
+      "name": "Uncorr. assets (N=25, ρ=0)",
+      "numStocks": 25,
+      "avgCorr": 0.0,
+      "stockVolPct": 35
+    }
+  ]
+}

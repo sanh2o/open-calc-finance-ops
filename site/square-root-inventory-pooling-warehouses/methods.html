@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Maister&#x27;s Square-Root Law of Warehouses: How Centralization Cuts Safety Stock 75%</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1232</div>
+  <h1>How Maister&#x27;s Square-Root Law of Warehouses: How Centralization Cuts Safety Stock 75% is computed</h1>
+  <p class="thesis">Applies Maister&#x27;s (1976) Square-Root Law generalized by Eppen (1979) for identical normally distributed regional demands with uniform pairwise correlation ρ.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">SS_pool / SS_dec = √((1 + (n − 1)·ρ) / n)  |  Savings = 1 − SS_pool / SS_dec</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Maister, D. H. (1976), International Journal of Physical Distribution; Eppen, G. D. (1979), Management Science:</strong> Centralization of inventories and the square root law.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Applies to safety stock only, not cycle stock or pipeline transit inventory.</li><li>Centralization raises outbound parcel shipping distance and transit lead time, which can offset part of the inventory reduction.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "1 / \u221an", "brandSub": "Maister Pooling", "repo": "https://github.com/sanh2o/open-calc-finance-ops", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

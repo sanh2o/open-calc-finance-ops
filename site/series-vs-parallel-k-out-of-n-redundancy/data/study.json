@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1234,
+    "slug": "series-vs-parallel-k-out-of-n-redundancy",
+    "title": "Series vs. k-out-of-n Redundancy: Why 20 Good Parts Fail, While 1 Twin Saves You",
+    "question": "If every component is 95% reliable, why does a 10-part series chain survive only 60% of the time — while a 2-out-of-3 Triple Modular Redundant voter survives 99.3%?",
+    "parent": "OperationsStudio",
+    "section": "CZ",
+    "section_name": "Finance, Risk, Reliability & Operations IV",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "JP"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "10-in-series (p=95%)",
+      "compRelPct": 95,
+      "totalN": 10,
+      "requiredK": 10
+    },
+    {
+      "name": "Single unit (1-of-1, 90%)",
+      "compRelPct": 90,
+      "totalN": 1,
+      "requiredK": 1
+    },
+    {
+      "name": "Dual parallel (1-of-2, 90%)",
+      "compRelPct": 90,
+      "totalN": 2,
+      "requiredK": 1
+    },
+    {
+      "name": "TMR voter (2-of-3, 90%)",
+      "compRelPct": 90,
+      "totalN": 3,
+      "requiredK": 2
+    },
+    {
+      "name": "Quadjet (2-of-4, 95%)",
+      "compRelPct": 95,
+      "totalN": 4,
+      "requiredK": 2
+    },
+    {
+      "name": "Raft 5-node (3-of-5, 90%)",
+      "compRelPct": 90,
+      "totalN": 5,
+      "requiredK": 3
+    }
+  ]
+}

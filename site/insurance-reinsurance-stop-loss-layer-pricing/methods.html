@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Catastrophe Reinsurance Layer Math: Why Fat Tails Multiply Stop-Loss Rates 10×</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1239</div>
+  <h1>How Catastrophe Reinsurance Layer Math: Why Fat Tails Multiply Stop-Loss Rates 10× is computed</h1>
+  <p class="thesis">Integrates the exact Type I Pareto survival function P(X &gt; x) = (10/x)^α from attachment A to exhaustion A + L assuming λ = 1 event/year exceeding $10M.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">E[Loss] = ∫_A^{A+L} (x_m/x)^α dx = [x_m^α / (α−1)] · (A^{1−α} − (A+L)^{1−α})</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Rytgaard, M. (1990), ASTIN Bulletin; Embrechts, P., Klüppelberg, C. &amp; Mikosch, T. (1997):</strong> Modelling Extremal Events for Insurance and Finance, Springer.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Pure burning cost only; omits reinsurer capital cost, brokerage, and annual aggregate reinstatement clauses.</li><li>Assumes single-parameter Type I Pareto tail; real perils often follow spliced lognormal-GPD distributions.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "L xs A \u00b7 Pareto", "brandSub": "Reinsurance Layer", "repo": "https://github.com/sanh2o/open-calc-finance-ops", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

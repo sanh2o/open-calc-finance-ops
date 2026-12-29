@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "open-calc-finance-ops",
   "theme": "Money, finance & ops",
-  "title": "Money, Finance & Ops Studies (86)",
-  "count": 86,
+  "title": "Money, Finance & Ops Studies (96)",
+  "count": 96,
   "studies": [
     {
       "num": 195,
@@ -2236,6 +2236,276 @@
         "US",
         "IN",
         "CN"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1231,
+      "slug": "spare-parts-poisson-s-minus-1-aog-risk",
+      "chunk": 114,
+      "section": "CZ",
+      "section_name": "Finance, Risk, Reliability & Operations IV",
+      "title": "Spare-Parts (S−1, S) Poisson Math: Why 99.5% Aircraft Uptime Costs 3× the Spares",
+      "question": "If an airline fleet averages just 1.0 jet engine in the repair shop at any time, how many $15M spare engines must sit idle to stop Aircraft-on-Ground (AOG) delays?",
+      "hook": "By Palm's Theorem, units in repair follow an exact Poisson(μ) distribution: at μ = 1.0",
+      "key_stat": "By Palm's Theorem, units in repair follow an exact Poisson(μ) distribution: at μ = 1.0 expected engine in repair, holding 1 spare covers only 36.8% of breakdowns (63.2% AOG risk!), holding 2 covers 73.6%, and reaching 99.6% protection requires FIVE idle spares!",
+      "blurb": "Exact Sherbrooke METRIC / Palm's Theorem calculator for (S−1, S) repairable spare-parts inventory, fill rate, AOG stockout risk, and expected backorders.",
+      "parent": "OperationsStudio",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "SG"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1232,
+      "slug": "square-root-inventory-pooling-warehouses",
+      "chunk": 114,
+      "section": "CZ",
+      "section_name": "Finance, Risk, Reliability & Operations IV",
+      "title": "Maister's Square-Root Law of Warehouses: How Centralization Cuts Safety Stock 75%",
+      "question": "If a retailer merges 16 regional warehouses into 1 central fulfillment hub, how much safety stock vanishes — and what happens when regional demand spikes together?",
+      "hook": "Under uncorrelated regional demand (ρ = 0), pooling n warehouses shrinks total safety stock",
+      "key_stat": "Under uncorrelated regional demand (ρ = 0), pooling n warehouses shrinks total safety stock to exact 1/√n — merging 16 depots cuts safety stock by 75%! Yet if a holiday promo pushes demand correlation to ρ = 0.30, those savings shrink nearly in half to 41.4%!",
+      "blurb": "Generalized Maister–Eppen Square-Root Law calculator computing centralized safety-stock savings across warehouse count and pairwise demand correlation.",
+      "parent": "WarehouseSim",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN",
+        "EU"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1233,
+      "slug": "trade-credit-2-10-net-30-apr-cliff",
+      "chunk": 114,
+      "section": "CZ",
+      "section_name": "Finance, Risk, Reliability & Operations IV",
+      "title": "The 2/10 Net 30 Trade-Credit Trap: Why Skipping a 2% Discount Costs 44.6% APR",
+      "question": "If a supplier offers '2% off if paid in 10 days, otherwise full price in 30 days', what interest rate are you secretly paying when you wait until Day 30?",
+      "hook": "Waiting 20 extra days to forfeit a 2% discount means paying 2.04% interest every 20 days",
+      "key_stat": "Waiting 20 extra days to forfeit a 2% discount means paying 2.04% interest every 20 days — 18.25 cycles per year! That equals 37.2% simple APR and a staggering 44.6% compounded effective annual rate (EAR) — triple a bank credit line!",
+      "blurb": "Exact B2B trade-credit financing calculator converting invoice early-payment terms (d/T₁ Net T₂) into simple APR, compounded EAR, and annual cash bleed.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN",
+        "GB"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1234,
+      "slug": "series-vs-parallel-k-out-of-n-redundancy",
+      "chunk": 114,
+      "section": "CZ",
+      "section_name": "Finance, Risk, Reliability & Operations IV",
+      "title": "Series vs. k-out-of-n Redundancy: Why 20 Good Parts Fail, While 1 Twin Saves You",
+      "question": "If every component is 95% reliable, why does a 10-part series chain survive only 60% of the time — while a 2-out-of-3 Triple Modular Redundant voter survives 99.3%?",
+      "hook": "Reliability multiplies down in series (0.95¹⁰ = 59.9%) yet failure probabilities multiply",
+      "key_stat": "Reliability multiplies down in series (0.95¹⁰ = 59.9%) yet failure probabilities multiply down in parallel (1 − 0.05² = 99.75%): adding just ONE backup twin cuts outage risk 20×, and 2-of-3 majority voting jumps a 90% sensor to 97.2%!",
+      "blurb": "Exact binomial reliability calculator for series, parallel, and k-out-of-n fault-tolerant architectures across component count and failure rate.",
+      "parent": "OperationsStudio",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "JP"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1235,
+      "slug": "smed-changeover-batch-size-oee-loss",
+      "chunk": 114,
+      "section": "CZ",
+      "section_name": "Finance, Risk, Reliability & Operations IV",
+      "title": "SMED Factory Changeover Trap: Why a 60-Minute Die Swap Forces 1,000-Unit Batches",
+      "question": "Why did Toyota's Shigeo Shingo obsess over cutting stamping-press die swaps from 60 minutes to 6 minutes — even when the press already ran at 90% uptime?",
+      "hook": "Productive machine uptime is (B·c) / (S + B·c): with a 60-minute setup and 30-second cycle",
+      "key_stat": "Productive machine uptime is (B·c) / (S + B·c): with a 60-minute setup and 30-second cycle time, keeping 90% uptime forces a 1,080-unit batch (9 hours of inventory!). Slashing setup 10× to 6 minutes lets you shrink batches 10× to 108 units with ZERO lost uptime!",
+      "blurb": "Shingo SMED changeover calculator linking die-swap setup minutes, unit cycle time, batch size, machine uptime, and minimum 90%-OEE batch size.",
+      "parent": "OperationsStudio",
+      "places": [
+        "GLOBAL",
+        "JP",
+        "DE",
+        "IN"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1236,
+      "slug": "zero-coupon-bond-convexity-barbell-bullet",
+      "chunk": 114,
+      "section": "CZ",
+      "section_name": "Finance, Risk, Reliability & Operations IV",
+      "title": "Bond Convexity & The Barbell Edge: Why Two Identical-Duration Portfolios Diverge",
+      "question": "If a 10-year 'bullet' bond and a 50/50 mix of 2-year + 18-year 'barbell' bonds have the EXACT same duration, why does the barbell beat the bullet whether interest rates crash OR spike?",
+      "hook": "Bond prices curve upward as a convex function of yield: by Jensen's inequality, a 2y/18y",
+      "key_stat": "Bond prices curve upward as a convex function of yield: by Jensen's inequality, a 2y/18y barbell beats a duration-matched 10y bullet by +95 bps in a +200 bps rate spike AND by +145 bps in a −200 bps rally — winning in BOTH directions!",
+      "blurb": "Exact zero-coupon bond pricing model comparing duration-matched bullet vs. barbell portfolios across parallel interest-rate shocks and maturity dispersion.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "GB",
+        "EU"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1237,
+      "slug": "rule-of-78-prepayment-interest-penalty",
+      "chunk": 114,
+      "section": "CZ",
+      "section_name": "Finance, Risk, Reliability & Operations IV",
+      "title": "The Rule of 78s Prepayment Trap: Why Paying Off Halfway Still Costs 73% of Interest",
+      "question": "Why did US federal law ban 'Rule of 78s' auto and consumer loans over 61 months — and how much hidden penalty does sum-of-digits amortization charge early payers?",
+      "hook": "Because 1+2+…+12 = 78, the Rule of 78s front-loads 12/78 of total interest into Month 1 and",
+      "key_stat": "Because 1+2+…+12 = 78, the Rule of 78s front-loads 12/78 of total interest into Month 1 and 1/78 into Month 12: paying off a 60-month $10,000 loan at Month 24 forces you to pay $212 extra interest at 18% APR — and $381 extra at 24% APR — over true actuarial amortization!",
+      "blurb": "Exact Rule-of-78s vs. actuarial amortization calculator quantifying hidden early-payoff interest penalties across loan term, APR, and payoff month.",
+      "parent": "MoneyAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "GB",
+        "IN"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1238,
+      "slug": "portfolio-diversification-sqrt-n-systematic",
+      "chunk": 114,
+      "section": "CZ",
+      "section_name": "Finance, Risk, Reliability & Operations IV",
+      "title": "Portfolio Diversification Wall: Why 25 Stocks Remove 96% of Diversifiable Variance",
+      "question": "If owning 10 stocks cuts your risk dramatically, why does jumping from 30 stocks to 500 stocks barely budge your portfolio volatility?",
+      "hook": "Markowitz's equal-weight variance law splits risk into diversifiable (1/N) plus",
+      "key_stat": "Markowitz's equal-weight variance law splits risk into diversifiable (1/N) plus undiversifiable market covariance ((1−1/N)·ρ): at typical 35% stock volatility and ρ = 0.25 correlation, 1 stock swings 35.0%, 25 stocks hit 18.5%, and even ∞ stocks hit a hard 17.5% wall!",
+      "blurb": "Exact Markowitz N-asset portfolio variance calculator separating 1/N idiosyncratic diversification from the asymptotic √ρ systematic market floor.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1239,
+      "slug": "insurance-reinsurance-stop-loss-layer-pricing",
+      "chunk": 114,
+      "section": "CZ",
+      "section_name": "Finance, Risk, Reliability & Operations IV",
+      "title": "Catastrophe Reinsurance Layer Math: Why Fat Tails Multiply Stop-Loss Rates 10×",
+      "question": "How do Lloyd's actuaries price a '$50M excess of $50M' hurricane or cyber catastrophe layer — and why does changing Pareto tail exponent α from 2.5 to 1.3 multiply expected loss 10×?",
+      "hook": "Integrating Pareto survival P(X>x) = (x_m/x)^α across a $50M xs $50M layer gives exact",
+      "key_stat": "Integrating Pareto survival P(X>x) = (x_m/x)^α across a $50M xs $50M layer gives exact expected loss $3.86M (7.72% pure Rate-on-Line) for fat-tailed catastrophe risk (α = 1.3) — TEN TIMES higher than the $0.39M (0.77% RoL) of a thinner α = 2.5 tail!",
+      "blurb": "Exact Pareto Type I excess-of-loss reinsurance pricing calculator computing layer expected loss, pure Rate-on-Line, attachment, and exhaustion odds.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "GB",
+        "EU"
+      ],
+      "tone": "slate",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1240,
+      "slug": "croston-intermittent-demand-stockout-bias",
+      "chunk": 114,
+      "section": "CZ",
+      "section_name": "Finance, Risk, Reliability & Operations IV",
+      "title": "Intermittent Demand Forecasting Bias: Why Exponential Smoothing Over-Orders +124%",
+      "question": "Why does standard Simple Exponential Smoothing (SES) chronically bloat slow-moving spare-part warehouses — and how did J. D. Croston fix it with a 2-line split?",
+      "hook": "When an item sells once every p = 10 weeks, SES decays during the 9 zero weeks then spikes",
+      "key_stat": "When an item sells once every p = 10 weeks, SES decays during the 9 zero weeks then spikes right when an order lands — producing an exact +124% over-forecast at α = 0.20 right at the moment your ERP triggers a replenishment purchase!",
+      "blurb": "Exact Croston (1972) intermittent-demand analyzer comparing post-order Simple Exponential Smoothing bias against split size-and-interval forecasting.",
+      "parent": "BullwhipLedger",
+      "places": [
+        "GLOBAL",
+        "US",
+        "DE",
+        "IN"
       ],
       "tone": "ochre",
       "status": "published",

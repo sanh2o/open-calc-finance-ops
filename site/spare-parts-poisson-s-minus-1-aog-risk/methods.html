@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Spare-Parts (S−1, S) Poisson Math: Why 99.5% Aircraft Uptime Costs 3× the Spares</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1231</div>
+  <h1>How Spare-Parts (S−1, S) Poisson Math: Why 99.5% Aircraft Uptime Costs 3× the Spares is computed</h1>
+  <p class="thesis">Applies Palm&#x27;s Theorem (M/G/∞ repair queue) and Sherbrooke&#x27;s METRIC (S−1, S) one-for-one replenishment model for high-value repairable items.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">μ = λ·(T/365)  |  Fill(S) = Σ_{k=0}^{S−1} e^{−μ}·μ^k / k!  |  EBO = μ(1−F(S−1)) − S(1−F(S))</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Sherbrooke, C. C. (2004):</strong> Optimal Inventory Modeling of Systems: Multi-Echelon Techniques, 2nd ed., Kluwer.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Assumes Poisson failure arrivals and ample repair-shop capacity (M/G/∞); shop bottlenecks lengthen queue time under surge failures.</li><li>Excludes cannibalization of grounded aircraft and lateral transshipment between hubs.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "(S\u22121, S) METRIC", "brandSub": "Spare Parts", "repo": "https://github.com/sanh2o/open-calc-finance-ops", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>
