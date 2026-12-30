@@ -3306,7 +3306,7 @@
       "section": "ED",
       "section_name": "Finance, Markets, Risk & Operations Math VII",
       "title": "Bachelier (1900) Option Pricing: Why Negative Oil Forced CME Back to a 120-Year-Old Formula",
-      "question": "When WTI crude oil crashed to −$37/bbl in April 2020, why did Black–Scholes return NaN — and how did Louis Bachelier's 1900 normal model handle it effortlessly?",
+      "question": "When WTI crude oil crashed to −$37/bbl in April 2020, why did Black–Scholes break down — and how did Louis Bachelier's 1900 normal model handle it effortlessly?",
       "hook": "ln(−37 / 20) doesn't exist — arithmetic Brownian motion works everywhere —",
       "key_stat": "For an at-the-money call (F = K = $20, σ_N = $15/yr, T = 0.25 yr), Bachelier's exact formula C = σ_N·√T / √(2π) prices the call at $2.99 — and keeps pricing cleanly even when futures crash to −$37!",
       "blurb": "Exact Louis Bachelier (1900) normal option-pricing formula demonstrating smooth pricing across zero and negative futures prices.",

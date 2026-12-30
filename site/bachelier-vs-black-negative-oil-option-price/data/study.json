@@ -3,7 +3,7 @@
     "num": 1540,
     "slug": "bachelier-vs-black-negative-oil-option-price",
     "title": "Bachelier (1900) Option Pricing: Why Negative Oil Forced CME Back to a 120-Year-Old Formula",
-    "question": "When WTI crude oil crashed to −$37/bbl in April 2020, why did Black–Scholes return NaN — and how did Louis Bachelier's 1900 normal model handle it effortlessly?",
+    "question": "When WTI crude oil crashed to −$37/bbl in April 2020, why did Black–Scholes break down — and how did Louis Bachelier's 1900 normal model handle it effortlessly?",
     "parent": "FinanceAtlas",
     "section": "ED",
     "section_name": "Finance, Markets, Risk & Operations Math VII",
