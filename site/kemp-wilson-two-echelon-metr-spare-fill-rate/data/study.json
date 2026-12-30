@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1637,
+    "slug": "kemp-wilson-two-echelon-metr-spare-fill-rate",
+    "title": "Spare-Parts Safety Stock (Poisson): Exact Spares Needed for 99% Aircraft Readiness",
+    "question": "If a jet engine module fails on average λ = 2.0 times during a 30-day repair loop, how many spare modules prevent stockouts 99% of the time?",
+    "parent": "OperationsStudio",
+    "section": "EN",
+    "section_name": "Finance, Markets, Risk & Operations Math VIII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "DE",
+      "IN"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "1 Spare (λ=2)",
+      "lambda": 2.0,
+      "spares": 1
+    },
+    {
+      "name": "2 Spares (λ=2)",
+      "lambda": 2.0,
+      "spares": 2
+    },
+    {
+      "name": "4 Spares (λ=2)",
+      "lambda": 2.0,
+      "spares": 4
+    },
+    {
+      "name": "6 Spares (λ=2)",
+      "lambda": 2.0,
+      "spares": 6
+    },
+    {
+      "name": "Busy Hub (λ=6, S=8)",
+      "lambda": 6.0,
+      "spares": 8
+    },
+    {
+      "name": "Rare Part (λ=0.5, S=2)",
+      "lambda": 0.5,
+      "spares": 2
+    }
+  ]
+}

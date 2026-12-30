@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1634,
+    "slug": "ohlsons-o-score-logit-bankruptcy-probability",
+    "title": "Ohlson O-Score Bankruptcy Logit: Turning Accounting Ratios Into Crash Odds",
+    "question": "Instead of Altman's rigid Z-score cutoff zones, how does logistic regression map a company's balance sheet into exact 1-year default probability?",
+    "parent": "FinanceAtlas",
+    "section": "EN",
+    "section_name": "Finance, Markets, Risk & Operations Math VIII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Fortress (O=−4.5)",
+      "debtRatio": 0.25,
+      "roaPct": 12,
+      "wcRatio": 0.35
+    },
+    {
+      "name": "Healthy (O≈−3.0)",
+      "debtRatio": 0.45,
+      "roaPct": 7,
+      "wcRatio": 0.2
+    },
+    {
+      "name": "Levered (O≈−1.0)",
+      "debtRatio": 0.7,
+      "roaPct": 2,
+      "wcRatio": 0.05
+    },
+    {
+      "name": "50/50 Cliff (O≈0)",
+      "debtRatio": 0.85,
+      "roaPct": 0,
+      "wcRatio": -0.05
+    },
+    {
+      "name": "Distressed (O≈+2)",
+      "debtRatio": 1.05,
+      "roaPct": -8,
+      "wcRatio": -0.15
+    },
+    {
+      "name": "Insolvent (O≈+4)",
+      "debtRatio": 1.25,
+      "roaPct": -15,
+      "wcRatio": -0.25
+    }
+  ]
+}

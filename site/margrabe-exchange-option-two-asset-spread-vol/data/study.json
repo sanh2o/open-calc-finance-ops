@@ -1,0 +1,75 @@
+{
+  "meta": {
+    "num": 1631,
+    "slug": "margrabe-exchange-option-two-asset-spread-vol",
+    "title": "Margrabe Exchange Option: Pricing the Right to Swap Asset B for Asset A",
+    "question": "If you can swap one stock (or fuel) for another at zero strike price, why does correlation collapse the option's value?",
+    "parent": "FinanceAtlas",
+    "section": "EN",
+    "section_name": "Finance, Markets, Risk & Operations Math VIII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Neg Corr (ρ=−0.5)",
+      "s1": 100,
+      "s2": 100,
+      "sig1Pct": 30,
+      "sig2Pct": 30,
+      "corr": -0.5,
+      "years": 1
+    },
+    {
+      "name": "Indep (ρ=0.0)",
+      "s1": 100,
+      "s2": 100,
+      "sig1Pct": 30,
+      "sig2Pct": 30,
+      "corr": 0.0,
+      "years": 1
+    },
+    {
+      "name": "Peers (ρ=0.5)",
+      "s1": 100,
+      "s2": 100,
+      "sig1Pct": 30,
+      "sig2Pct": 30,
+      "corr": 0.5,
+      "years": 1
+    },
+    {
+      "name": "Twins (ρ=0.9)",
+      "s1": 100,
+      "s2": 100,
+      "sig1Pct": 30,
+      "sig2Pct": 30,
+      "corr": 0.9,
+      "years": 1
+    },
+    {
+      "name": "Lockstep (ρ=1.0)",
+      "s1": 100,
+      "s2": 100,
+      "sig1Pct": 30,
+      "sig2Pct": 30,
+      "corr": 1.0,
+      "years": 1
+    },
+    {
+      "name": "Long 4-Yr (ρ=0.5)",
+      "s1": 100,
+      "s2": 100,
+      "sig1Pct": 30,
+      "sig2Pct": 30,
+      "corr": 0.5,
+      "years": 4
+    }
+  ]
+}

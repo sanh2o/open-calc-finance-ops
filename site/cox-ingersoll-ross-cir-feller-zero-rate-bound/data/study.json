@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1636,
+    "slug": "cox-ingersoll-ross-cir-feller-zero-rate-bound",
+    "title": "CIR Feller Condition (2κθ ≥ σ²): Exact Threshold Keeping Interest Rates Above Zero",
+    "question": "In the classic Cox–Ingersoll–Ross interest-rate model, what exact balance stops random shocks from ever crashing rates below zero?",
+    "parent": "FinanceAtlas",
+    "section": "EN",
+    "section_name": "Finance, Markets, Risk & Operations Math VIII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "GB"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Very Safe (σ=10%)",
+      "kappa": 0.5,
+      "thetaPct": 4.0,
+      "sigPct": 10
+    },
+    {
+      "name": "Safe (σ=15%)",
+      "kappa": 0.5,
+      "thetaPct": 4.0,
+      "sigPct": 15
+    },
+    {
+      "name": "Boundary (σ=20%)",
+      "kappa": 0.5,
+      "thetaPct": 4.0,
+      "sigPct": 20
+    },
+    {
+      "name": "Breach (σ=25%)",
+      "kappa": 0.5,
+      "thetaPct": 4.0,
+      "sigPct": 25
+    },
+    {
+      "name": "Slow Revert (κ=0.1)",
+      "kappa": 0.1,
+      "thetaPct": 4.0,
+      "sigPct": 15
+    },
+    {
+      "name": "High Mean (θ=8%)",
+      "kappa": 0.5,
+      "thetaPct": 8.0,
+      "sigPct": 25
+    }
+  ]
+}

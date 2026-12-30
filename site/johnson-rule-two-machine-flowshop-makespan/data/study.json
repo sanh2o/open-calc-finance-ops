@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1638,
+    "slug": "johnson-rule-two-machine-flowshop-makespan",
+    "title": "Johnson's Two-Machine Flowshop Rule: Exact Zero-Search Optimal Job Order",
+    "question": "If 5 factory jobs must pass through Machine A then Machine B, how much idle dead time does Johnson's classic 1954 rule erase vs. worst-case order?",
+    "parent": "OperationsStudio",
+    "section": "EN",
+    "section_name": "Finance, Markets, Risk & Operations Math VIII",
+    "places": [
+      "GLOBAL",
+      "DE",
+      "JP",
+      "IN"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Balanced (scale 1.0)",
+      "scaleA": 1.0,
+      "scaleB": 1.0
+    },
+    {
+      "name": "Slow Cutter (A=1.5×)",
+      "scaleA": 1.5,
+      "scaleB": 1.0
+    },
+    {
+      "name": "Slow Painter (B=1.5×)",
+      "scaleA": 1.0,
+      "scaleB": 1.5
+    },
+    {
+      "name": "Fast Cutter (A=0.6×)",
+      "scaleA": 0.6,
+      "scaleB": 1.0
+    },
+    {
+      "name": "Heavy Line (2× both)",
+      "scaleA": 2.0,
+      "scaleB": 2.0
+    },
+    {
+      "name": "Bottleneck B (2.2×)",
+      "scaleA": 0.8,
+      "scaleB": 2.2
+    }
+  ]
+}

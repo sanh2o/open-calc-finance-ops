@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1639,
+    "slug": "gittins-index-multi-armed-bandit-discount-opt",
+    "title": "Explore vs. Exploit Bonus: How Future Horizon Sets Optimal Curiosity Value",
+    "question": "A brand-new drug trial or restaurant has 50% mean rating with huge uncertainty — how much bonus value should curiosity add over a proven 55% safe bet?",
+    "parent": "OperationsStudio",
+    "section": "EN",
+    "section_name": "Finance, Markets, Risk & Operations Math VIII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "GB",
+      "IN"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "New Arm (n=1, H=100)",
+      "meanPct": 50,
+      "trials": 1,
+      "horizon": 100
+    },
+    {
+      "name": "Early (n=4, H=100)",
+      "meanPct": 50,
+      "trials": 4,
+      "horizon": 100
+    },
+    {
+      "name": "Tested (n=20, H=100)",
+      "meanPct": 50,
+      "trials": 20,
+      "horizon": 100
+    },
+    {
+      "name": "Known (n=100, H=100)",
+      "meanPct": 50,
+      "trials": 100,
+      "horizon": 100
+    },
+    {
+      "name": "Short Stay (n=4, H=10)",
+      "meanPct": 50,
+      "trials": 4,
+      "horizon": 10
+    },
+    {
+      "name": "Lifetime (n=4, H=1000)",
+      "meanPct": 50,
+      "trials": 4,
+      "horizon": 1000
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1635,
+    "slug": "ho-lee-binomial-short-rate-bond-drift-tree",
+    "title": "Ho–Lee Short-Rate Convexity: Why Uncertain Interest Rates Lift Long Bond Prices",
+    "question": "If future interest rates fluctuate randomly around a 5% average, does a 10-year zero-coupon bond trade higher or lower than at a fixed 5%?",
+    "parent": "FinanceAtlas",
+    "section": "EN",
+    "section_name": "Finance, Markets, Risk & Operations Math VIII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "GB"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "2-Yr Bond (1.5% vol)",
+      "years": 2,
+      "volPct": 1.5,
+      "baseRatePct": 5
+    },
+    {
+      "name": "5-Yr Bond (1.5% vol)",
+      "years": 5,
+      "volPct": 1.5,
+      "baseRatePct": 5
+    },
+    {
+      "name": "10-Yr Bond (1.5% vol)",
+      "years": 10,
+      "volPct": 1.5,
+      "baseRatePct": 5
+    },
+    {
+      "name": "30-Yr Bond (1.5% vol)",
+      "years": 30,
+      "volPct": 1.5,
+      "baseRatePct": 5
+    },
+    {
+      "name": "Calm 30-Yr (0.5% vol)",
+      "years": 30,
+      "volPct": 0.5,
+      "baseRatePct": 5
+    },
+    {
+      "name": "Wild 30-Yr (2.0% vol)",
+      "years": 30,
+      "volPct": 2.0,
+      "baseRatePct": 5
+    }
+  ]
+}

@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "open-calc-finance-ops",
   "theme": "Money, finance & ops",
-  "title": "Money, Finance & Ops Studies (126)",
-  "count": 126,
+  "title": "Money, Finance & Ops Studies (136)",
+  "count": 136,
   "studies": [
     {
       "num": 195,
@@ -3318,6 +3318,276 @@
         "EU"
       ],
       "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1631,
+      "slug": "margrabe-exchange-option-two-asset-spread-vol",
+      "chunk": 154,
+      "section": "EN",
+      "section_name": "Finance, Markets, Risk & Operations Math VIII",
+      "title": "Margrabe Exchange Option: Pricing the Right to Swap Asset B for Asset A",
+      "question": "If you can swap one stock (or fuel) for another at zero strike price, why does correlation collapse the option's value?",
+      "hook": "Effective volatility σ = √(σ₁² + σ₂² − 2ρσ₁σ₂) —",
+      "key_stat": "For two $100 stocks with 30% volatility each over 1 year, independent moves (ρ = 0) give effective spread vol 42.4% ($16.8 option value) — rising correlation to ρ = 0.90 crushes vol to 13.4% ($5.35, −68%)!",
+      "blurb": "Exact Margrabe (1978) two-asset exchange-option calculator with correlation-driven spread volatility.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1632,
+      "slug": "lintner-dividend-smoothing-target-payout-lag",
+      "chunk": 154,
+      "section": "EN",
+      "section_name": "Finance, Markets, Risk & Operations Math VIII",
+      "title": "Lintner Dividend Smoothing: Why Companies Take 5 Years to Catch Up to New Profits",
+      "question": "If earnings suddenly double from $2 to $4 per share, why do corporate boards only inch dividends up 15% this year?",
+      "hook": "Partial adjustment D_t = D_{t−1} + c·(p·E_t − D_{t−1}) —",
+      "key_stat": "Under Lintner's (1956) classic empirical speed c = 0.30 and target payout p = 50%, jumping EPS from $2 to $4 raises the dividend only $1.00 → $1.30 in Year 1 — still sitting 16% short of target $2.00 after 5 full years!",
+      "blurb": "Interactive Lintner (1956) partial-adjustment dividend-smoothing calculator computing exact payout gap and catch-up half-life.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "GB",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1633,
+      "slug": "leland-toft-endogenous-corporate-default-wall",
+      "chunk": 154,
+      "section": "EN",
+      "section_name": "Finance, Markets, Risk & Operations Math VIII",
+      "title": "Leland Endogenous Default Boundary: Why Shareholders Walk Away Above Debt Face Value",
+      "question": "A firm owes $100 in debt — why can shareholders rationally abandon it cleanly when asset value drops below $76 instead of waiting for zero?",
+      "hook": "Coupon payments drain cash while equity option decays —",
+      "key_stat": "Under Leland's (1994) exact perpetual-debt equation (r = 5%, σ = 25%, τ = 25%, coupon C = $6/yr), equity holders optimally default at asset threshold V_B = $55.4 — leaving bondholders short 53.8% vs. risk-free debt value $120 even before legal fees!",
+      "blurb": "Exact Leland (1994) closed-form endogenous corporate default boundary V_B calculator showing how volatility lowers the walk-away threshold.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "GB"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1634,
+      "slug": "ohlsons-o-score-logit-bankruptcy-probability",
+      "chunk": 154,
+      "section": "EN",
+      "section_name": "Finance, Markets, Risk & Operations Math VIII",
+      "title": "Ohlson O-Score Bankruptcy Logit: Turning Accounting Ratios Into Crash Odds",
+      "question": "Instead of Altman's rigid Z-score cutoff zones, how does logistic regression map a company's balance sheet into exact 1-year default probability?",
+      "hook": "Sigmoid 1 / (1 + e^(−O)) squeezes ratios into (0, 1) —",
+      "key_stat": "Under Ohlson's (1980) logit probability P = 1 / (1 + exp(−O)), pushing leverage from O = −3.0 (4.7% default odds) to O = +0.0 leaps straight to 50.0% — and O = +2.0 hits 88.1%!",
+      "blurb": "Interactive logistic bankruptcy probability calculator mapping Ohlson O-score inputs (leverage, profitability, liquidity) to default odds.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1635,
+      "slug": "ho-lee-binomial-short-rate-bond-drift-tree",
+      "chunk": 154,
+      "section": "EN",
+      "section_name": "Finance, Markets, Risk & Operations Math VIII",
+      "title": "Ho–Lee Short-Rate Convexity: Why Uncertain Interest Rates Lift Long Bond Prices",
+      "question": "If future interest rates fluctuate randomly around a 5% average, does a 10-year zero-coupon bond trade higher or lower than at a fixed 5%?",
+      "hook": "Jensen's inequality E[e^(−rT)] > e^(−E[r]T) adds a convexity bonus —",
+      "key_stat": "Under exact Ho–Lee (1986) convexity adjustment σ²·T³/6, a 10-year zero bond with 1.5%/yr rate volatility gets a +3.82% convexity price boost — exploding straight to +175% (338 bps yield dip) over 30 years!",
+      "blurb": "Exact Ho–Lee (1986) continuous-time zero-coupon bond convexity adjustment calculator showing why volatility lifts bond prices.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "GB"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1636,
+      "slug": "cox-ingersoll-ross-cir-feller-zero-rate-bound",
+      "chunk": 154,
+      "section": "EN",
+      "section_name": "Finance, Markets, Risk & Operations Math VIII",
+      "title": "CIR Feller Condition (2κθ ≥ σ²): Exact Threshold Keeping Interest Rates Above Zero",
+      "question": "In the classic Cox–Ingersoll–Ross interest-rate model, what exact balance stops random shocks from ever crashing rates below zero?",
+      "hook": "Drift 2κθ must overpower variance σ² —",
+      "key_stat": "Under exact Feller condition 2κθ / σ² ≥ 1.0, mean reversion κ = 0.50 to θ = 4.0% easily prevents zero-rate hits at σ = 10% (ratio 4.0!) — yet at σ = 25%, ratio plunges to 0.64 and rates slam straight into zero!",
+      "blurb": "Exact Cox–Ingersoll–Ross (1985) Feller-condition ratio calculator testing whether stochastic interest rates stay strictly positive.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "GB"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1637,
+      "slug": "kemp-wilson-two-echelon-metr-spare-fill-rate",
+      "chunk": 154,
+      "section": "EN",
+      "section_name": "Finance, Markets, Risk & Operations Math VIII",
+      "title": "Spare-Parts Safety Stock (Poisson): Exact Spares Needed for 99% Aircraft Readiness",
+      "question": "If a jet engine module fails on average λ = 2.0 times during a 30-day repair loop, how many spare modules prevent stockouts 99% of the time?",
+      "hook": "Poisson tail probability jumps discontinuously per spare —",
+      "key_stat": "When lead-time demand is Poisson(λ = 2.0), keeping 2 spares covers just 67.7% of cycles! Adding 2 more spares (S = 4) vaults readiness to 94.7% — and S = 6 clears 99.5%!",
+      "blurb": "Exact Palm–Poisson base-stock fill-rate and expected-backorder calculator for aerospace, telecom, and hospital spare parts.",
+      "parent": "OperationsStudio",
+      "places": [
+        "GLOBAL",
+        "US",
+        "DE",
+        "IN"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1638,
+      "slug": "johnson-rule-two-machine-flowshop-makespan",
+      "chunk": 154,
+      "section": "EN",
+      "section_name": "Finance, Markets, Risk & Operations Math VIII",
+      "title": "Johnson's Two-Machine Flowshop Rule: Exact Zero-Search Optimal Job Order",
+      "question": "If 5 factory jobs must pass through Machine A then Machine B, how much idle dead time does Johnson's classic 1954 rule erase vs. worst-case order?",
+      "hook": "Short A jobs first, short B jobs last —",
+      "key_stat": "Across a 5-job flowshop, optimal Johnson ordering packs Machine B tight to finish in 26 hrs — cutting 11 hrs (29.7% waste!) of pure idle waiting vs. the reversed worst-case order (37 hrs)!",
+      "blurb": "Exact Johnson's Rule (1954) two-machine flowshop scheduler comparing optimal makespan against FIFO and reversed worst-case ordering.",
+      "parent": "OperationsStudio",
+      "places": [
+        "GLOBAL",
+        "DE",
+        "JP",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1639,
+      "slug": "gittins-index-multi-armed-bandit-discount-opt",
+      "chunk": 154,
+      "section": "EN",
+      "section_name": "Finance, Markets, Risk & Operations Math VIII",
+      "title": "Explore vs. Exploit Bonus: How Future Horizon Sets Optimal Curiosity Value",
+      "question": "A brand-new drug trial or restaurant has 50% mean rating with huge uncertainty — how much bonus value should curiosity add over a proven 55% safe bet?",
+      "hook": "Information value shrinks as 1 / √n and grows with horizon —",
+      "key_stat": "Using a UCB / Gittins-style exploration bonus 18·√(ln(H)/n), a fresh arm (n = 1 trial, H = 100 horizon) earns +38.6 pp curiosity bonus (index 88.6) — and even at n = 4 earns +19.3 pp, beating a proven 60% safe bet from a 50% mean!",
+      "blurb": "Interactive explore-vs-exploit decision calculator quantifying the exact Gittins/UCB curiosity bonus across trial count n and discount horizon.",
+      "parent": "OperationsStudio",
+      "places": [
+        "GLOBAL",
+        "US",
+        "GB",
+        "IN"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1640,
+      "slug": "kaldor-hicks-compensation-surplus-efficiency",
+      "chunk": 154,
+      "section": "EN",
+      "section_name": "Finance, Markets, Risk & Operations Math VIII",
+      "title": "Kaldor–Hicks Efficiency Test: Can Winners Pay Off Losers and Still Come Out Ahead?",
+      "question": "A trade policy enriches 100 winners by $8M each while hurting 40 losers by $12M each — is total welfare positive and what exact lump-sum transfer makes everyone win?",
+      "hook": "Potential Pareto gain checks Σ gains > Σ losses —",
+      "key_stat": "When winners gain $800M and losers lose $480M, Kaldor–Hicks passes with +$320M net surplus — meaning ANY compensation transfer between $480M and $800M converts the reform into a unanimous Pareto win!",
+      "blurb": "Interactive Kaldor–Hicks welfare-test calculator measuring net surplus, winner-to-loser ratio, and the exact compensation transfer band.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "sage",
       "status": "published",
       "built_at": "2026-12-30",
       "tab_labels": [

@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1640,
+    "slug": "kaldor-hicks-compensation-surplus-efficiency",
+    "title": "Kaldor–Hicks Efficiency Test: Can Winners Pay Off Losers and Still Come Out Ahead?",
+    "question": "A trade policy enriches 100 winners by $8M each while hurting 40 losers by $12M each — is total welfare positive and what exact lump-sum transfer makes everyone win?",
+    "parent": "FinanceAtlas",
+    "section": "EN",
+    "section_name": "Finance, Markets, Risk & Operations Math VIII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Strong Reform",
+      "winnersM": 800,
+      "losersM": 480,
+      "transferPct": 0
+    },
+    {
+      "name": "Fully Paid",
+      "winnersM": 800,
+      "losersM": 480,
+      "transferPct": 100
+    },
+    {
+      "name": "120% Split",
+      "winnersM": 800,
+      "losersM": 480,
+      "transferPct": 120
+    },
+    {
+      "name": "Narrow Win",
+      "winnersM": 520,
+      "losersM": 480,
+      "transferPct": 0
+    },
+    {
+      "name": "Net Negative",
+      "winnersM": 400,
+      "losersM": 480,
+      "transferPct": 0
+    },
+    {
+      "name": "Tax Leak (20%)",
+      "winnersM": 800,
+      "losersM": 480,
+      "transferPct": 100
+    }
+  ]
+}

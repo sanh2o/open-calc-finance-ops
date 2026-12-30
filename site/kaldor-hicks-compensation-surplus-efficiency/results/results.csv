@@ -1,0 +1,7 @@
+name,winnersM,losersM,transferPct,netSurplusM,winnersNetM,losersNetM,passesKH,paretoNow
+"Strong Reform",800,480,0,320,800,-480,1,0
+"Fully Paid",800,480,100,320,320,0,1,1
+"120% Split",800,480,120,320,224,96,1,1
+"Narrow Win",520,480,0,40,520,-480,1,0
+"Net Negative",400,480,0,-80,400,-480,0,0
+"Tax Leak (20%)",800,480,100,320,320,0,1,1

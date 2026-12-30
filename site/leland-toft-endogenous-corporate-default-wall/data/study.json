@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "num": 1633,
+    "slug": "leland-toft-endogenous-corporate-default-wall",
+    "title": "Leland Endogenous Default Boundary: Why Shareholders Walk Away Above Debt Face Value",
+    "question": "A firm owes $100 in debt — why can shareholders rationally abandon it cleanly when asset value drops below $76 instead of waiting for zero?",
+    "parent": "FinanceAtlas",
+    "section": "EN",
+    "section_name": "Finance, Markets, Risk & Operations Math VIII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "GB"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Low Vol (σ=15%)",
+      "coupon": 6,
+      "rPct": 5,
+      "sigPct": 15,
+      "taxPct": 25
+    },
+    {
+      "name": "Base (σ=25%)",
+      "coupon": 6,
+      "rPct": 5,
+      "sigPct": 25,
+      "taxPct": 25
+    },
+    {
+      "name": "High Vol (σ=40%)",
+      "coupon": 6,
+      "rPct": 5,
+      "sigPct": 40,
+      "taxPct": 25
+    },
+    {
+      "name": "Zero Tax (τ=0%)",
+      "coupon": 6,
+      "rPct": 5,
+      "sigPct": 25,
+      "taxPct": 0
+    },
+    {
+      "name": "High Coupon ($9)",
+      "coupon": 9,
+      "rPct": 5,
+      "sigPct": 25,
+      "taxPct": 25
+    },
+    {
+      "name": "High Rate (8%)",
+      "coupon": 6,
+      "rPct": 8,
+      "sigPct": 25,
+      "taxPct": 25
+    }
+  ]
+}
