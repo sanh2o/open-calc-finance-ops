@@ -1,0 +1,7 @@
+name,demandPerDay,leadDays,safetyPct,cards,maxWipUnits,daysCover,rawUnits
+"JIT Cell (0.5 d)",200,0.5,10,5,125,0.625,110.00000000000001
+"Standard (1.5 d)",200,1.5,15,14,350,1.75,345
+"Off-Site (4 d)",200,4,20,39,975,4.875,960
+"Import (12 d)",200,12,25,120,3000,15,3000
+"High Buffer (40%)",200,1.5,40,17,425,2.125,420
+"Zero Safety (0%)",200,1.5,0,12,300,1.5,300

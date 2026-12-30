@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1440,
+    "slug": "renewal-reward-fleet-replacement-age-opt",
+    "title": "Optimal Machine Replacement Age: Balancing Purchase Cost Against Rising Repairs",
+    "question": "If a $100k truck costs $2k to repair in year 1 and repairs grow faster every year, at what exact age does replacing it minimize average annual total cost?",
+    "parent": "OperationsStudio",
+    "section": "DT",
+    "section_name": "Finance, Markets, Risk & Operations Math VI",
+    "places": [
+      "GLOBAL",
+      "US",
+      "DE",
+      "IN"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "3 Yr (Too Early)",
+      "capexK": 100,
+      "repairQuadK": 2.0,
+      "replaceAgeYr": 3
+    },
+    {
+      "name": "5 Yr (Early)",
+      "capexK": 100,
+      "repairQuadK": 2.0,
+      "replaceAgeYr": 5
+    },
+    {
+      "name": "7 Yr (Near Opt)",
+      "capexK": 100,
+      "repairQuadK": 2.0,
+      "replaceAgeYr": 7
+    },
+    {
+      "name": "10 Yr (Aging)",
+      "capexK": 100,
+      "repairQuadK": 2.0,
+      "replaceAgeYr": 10
+    },
+    {
+      "name": "14 Yr (Overdue)",
+      "capexK": 100,
+      "repairQuadK": 2.0,
+      "replaceAgeYr": 14
+    },
+    {
+      "name": "Harsh Duty (k=4)",
+      "capexK": 100,
+      "repairQuadK": 4.0,
+      "replaceAgeYr": 5
+    }
+  ]
+}

@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "open-calc-finance-ops",
   "theme": "Money, finance & ops",
-  "title": "Money, Finance & Ops Studies (106)",
-  "count": 106,
+  "title": "Money, Finance & Ops Studies (116)",
+  "count": 116,
   "studies": [
     {
       "num": 195,
@@ -2780,6 +2780,276 @@
       "tone": "plum",
       "status": "published",
       "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1431,
+      "slug": "merton-structural-default-distance-sigma",
+      "chunk": 134,
+      "section": "DT",
+      "section_name": "Finance, Markets, Risk & Operations Math VI",
+      "title": "Merton Distance-to-Default: Why Doubling Asset Volatility Jumps Default Odds 15×",
+      "question": "If a company's assets cover its debt by 1.5×, why does raising annual asset volatility from 20% to 40% turn an investment-grade firm into a junk-bond crisis?",
+      "hook": "Distance-to-default DD = [ln(V/D) + (μ−σ²/2)T]/(σ√T) puts risk in",
+      "key_stat": "For a 1-year bond with V/D = 1.50× and μ = 6%, a steady utility (σ = 20%) sits 2.23σ away from bankruptcy (1.30% default probability!). Double volatility to σ = 40% and DD collapses to 0.96σ — exploding 1-year default risk 12.9× to 16.8%!",
+      "blurb": "Exact Merton (1974) structural credit-risk calculator computing Distance-to-Default (σ) and implied default probability N(−DD) across leverage and volatility.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1432,
+      "slug": "cramer-lundberg-insurer-ruin-safety-loading",
+      "chunk": 134,
+      "section": "DT",
+      "section_name": "Finance, Markets, Risk & Operations Math VI",
+      "title": "Cramér–Lundberg Insurer Ruin: How Cutting Premium Margin 10% Explodes Insolvency Risk",
+      "question": "If an insurer collects premiums equal to expected claims plus a safety loading θ, how fast does its lifetime probability of bankruptcy decay as reserve capital grows?",
+      "hook": "Exact exponential-claim ruin is ψ(u) = (1/(1+θ))·exp(−θ·u/[(1+θ)·μ])",
+      "key_stat": "For exponential claims averaging $10k with initial surplus $100k, charging a 5% loading (θ = 0.05) leaves a terrifying 59.2% lifetime ruin chance! Raising safety loading to 20% (θ = 0.20) slashes ruin 3.7× to 15.7% — and doubling surplus to $200k drops it further to 3.0%!",
+      "blurb": "Exact Cramér–Lundberg infinite-horizon insurance ruin probability calculator across initial capital surplus u, mean claim size μ, and safety loading θ.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "GB",
+        "EU"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1433,
+      "slug": "kyle-lambda-order-flow-illiquidity-impact",
+      "chunk": 134,
+      "section": "DT",
+      "section_name": "Finance, Markets, Risk & Operations Math VI",
+      "title": "Kyle's Lambda Market Impact: Why Informed Whales Move Thin Stocks 4× Harder",
+      "question": "When a large buyer submits a $1M order into a stock, how much does the market maker permanently shift the price just fearing the trader knows something?",
+      "hook": "Kyle (1985) sets λ = σ_v / (2·σ_u) — trading price impact directly",
+      "key_stat": "Under Kyle's (1985) exact microstructure equilibrium λ = σ_v / (2·σ_u), permanent price impact equals half the ratio of fundamental uncertainty (σ_v) to noise-trader volume (σ_u)! Halving retail noise volume doubles price impact — taxing institutional execution immediately!",
+      "blurb": "Exact Kyle (1985) continuous-auction market-microstructure calculator computing price-impact coefficient λ, adverse-selection slippage, and informed-trader profit.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "GB",
+        "SG"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1434,
+      "slug": "vasicek-mean-reverting-rate-half-life-drift",
+      "chunk": 134,
+      "section": "DT",
+      "section_name": "Finance, Markets, Risk & Operations Math VI",
+      "title": "Vasicek Interest-Rate Half-Life: How Long Until a 7% Rate Shock Returns to Normal?",
+      "question": "If central banks hike rates to 7% while the long-run neutral rate sits at 3.5%, how many years does mean reversion take to close half the gap?",
+      "hook": "Ornstein–Uhlenbeck half-life t_½ = ln(2)/κ shrinks hyperbolically",
+      "key_stat": "Under the exact Vasicek (1977) Ornstein–Uhlenbeck model, mean-reversion speed κ sets the half-life t_½ = ln(2)/κ: at slow κ = 0.15/yr, a 7% rate shock still sits at 5.25% after 4.6 years — whereas rapid κ = 0.60/yr pulls it halfway home in just 1.16 years!",
+      "blurb": "Exact Vasicek (1977) mean-reverting interest-rate calculator computing expected rate path, half-life ln(2)/κ, and stationary standard deviation.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "GB"
+      ],
+      "tone": "slate",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1435,
+      "slug": "macaulay-modified-duration-yield-shock-loss",
+      "chunk": 134,
+      "section": "DT",
+      "section_name": "Finance, Markets, Risk & Operations Math VI",
+      "title": "Bond Duration vs. Real Loss: Why a +200 bps Hike Hits a 30-Yr Bond Less Than Linear Math",
+      "question": "If a 30-year bond has a Modified Duration of 16, why does a +200 bps yield jump drop its price by 26% instead of the textbook −32% linear forecast?",
+      "hook": "Linear duration ignores convexity — overstating real losses on rate",
+      "key_stat": "For a 30-year 4% annual-coupon bond (Modified Duration 16.62), a +200 bps yield jump predicts a brutal −33.2% crash under linear duration — yet exact full revaluation shows only −26.8% loss! Positive convexity cushions the crash by +6.5 percentage points!",
+      "blurb": "Exact coupon-bond Macaulay/Modified Duration calculator comparing linear duration estimate against full-revaluation price change and convexity cushion.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1436,
+      "slug": "kanban-conwip-toyota-card-formula-buffer",
+      "chunk": 134,
+      "section": "DT",
+      "section_name": "Finance, Markets, Risk & Operations Math VI",
+      "title": "Toyota Kanban Card Math: Why Doubling Lead Time Doubles Hidden Factory Inventory",
+      "question": "How many physical Kanban bins must circulate on a lean factory floor to prevent starvation — and how much WIP cash gets locked up by slow suppliers?",
+      "hook": "Toyota's exact rule K = ⌈D · L · (1 + α) / C⌉ scales linearly in",
+      "key_stat": "Under Toyota's Kanban formula K = ⌈D · L · (1 + α) / C⌉, supplying 200 units/day with a 1.5-day replenishment cycle, 15% safety buffer, and 25-unit bins demands 14 circulating cards (350 units WIP). Slashing lead time to 0.5 days drops inventory straight to 5 bins (125 units, −64% cash locked)!",
+      "blurb": "Exact Toyota Kanban card-count and shop-floor WIP inventory calculator across daily demand D, lead time L, safety factor α, and container size C.",
+      "parent": "OperationsStudio",
+      "places": [
+        "GLOBAL",
+        "JP",
+        "US",
+        "IN"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1437,
+      "slug": "merton-optimal-consumption-risky-allocation",
+      "chunk": 134,
+      "section": "DT",
+      "section_name": "Finance, Markets, Risk & Operations Math VI",
+      "title": "Merton Portfolio Share: Why Doubling Volatility Cuts Optimal Stock Weight by 4×",
+      "question": "If stocks offer a 5% return premium above cash at 18% annual volatility, what exact fraction of wealth should a rational CRRA investor put into equities?",
+      "hook": "Merton's formula w* = (μ − r) / (γ · σ²) drops as 1/σ², slashing",
+      "key_stat": "Under Merton's (1969) exact continuous-time portfolio rule w* = (μ − r) / (γ · σ²), a 5% equity premium at 18% vol and moderate risk aversion (γ = 3) justifies just 51.4% in stocks — while a crash regime at 36% vol slashes optimal stock exposure 4× straight down to 12.9%!",
+      "blurb": "Exact Merton (1969) continuous-time CRRA portfolio-allocation calculator across equity risk premium, annual volatility σ, and risk aversion γ.",
+      "parent": "MoneyAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "GB",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1438,
+      "slug": "gini-lorenz-curve-quintile-transfer-index",
+      "chunk": 134,
+      "section": "DT",
+      "section_name": "Finance, Markets, Risk & Operations Math VI",
+      "title": "Gini vs. Robin Hood Index: How Much Income Must Move to Make Everyone Perfectly Equal?",
+      "question": "If a country publishes its 5 income quintiles, how exactly do you turn those percentages into the Gini coefficient AND the exact share of GDP needed to equalize everyone?",
+      "hook": "The Robin Hood (Pietra) index gives the literal % of total income",
+      "key_stat": "For a polarized symmetric-middle quintile split (Q1=4%, Q5=52%), the piecewise-linear Lorenz Gini hits 0.384 — and the exact Robin Hood (Pietra) index reveals 32.0% of all national income would have to be transferred from the upper 40% to the lower 60% to reach perfect equality!",
+      "blurb": "Exact piecewise-linear Lorenz-curve Gini coefficient and Robin Hood (Pietra/Hoover) redistribution-share calculator from 5 income quintiles.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "US",
+        "BR"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1439,
+      "slug": "sinking-fund-depreciation-vs-straight-line",
+      "chunk": 134,
+      "section": "DT",
+      "section_name": "Finance, Markets, Risk & Operations Math VI",
+      "title": "Sinking-Fund Reserve Math: Why Interest Cuts Annual Replacement Savings by 48%",
+      "question": "If a condo association or municipality must replace a $1M roof in 20 years, how much less do owners save every year if the reserve fund earns 6% instead of sitting in 0% cash?",
+      "hook": "Compounding shrinks the annual deposit to PMT = FV·r/((1+r)^n−1)",
+      "key_stat": "Replacing a $1M roof in 20 years demands $50,000/yr under naive straight-line saving (0% cash). Invested in a safe 6% bond sinking fund, compounding cuts the required annual deposit by EXACTLY 45.6% down to $27,185/yr — letting interest pay nearly half the bill!",
+      "blurb": "Exact sinking-fund compounding reserve calculator comparing required annual asset-replacement contributions against 0% straight-line depreciation.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "GB",
+        "IN"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1440,
+      "slug": "renewal-reward-fleet-replacement-age-opt",
+      "chunk": 134,
+      "section": "DT",
+      "section_name": "Finance, Markets, Risk & Operations Math VI",
+      "title": "Optimal Machine Replacement Age: Balancing Purchase Cost Against Rising Repairs",
+      "question": "If a $100k truck costs $2k to repair in year 1 and repairs grow faster every year, at what exact age does replacing it minimize average annual total cost?",
+      "hook": "Renewal-reward average cost C(T)/T hits its minimum where",
+      "key_stat": "For a $100k machine whose cumulative repairs grow as k·T² (k = $2.0k/yr²), keeping it just 3 years wastes $39.3k/yr in depreciation — keeping it 12 years wastes $32.3k/yr in repairs! Exact optimal replacement hits T* = √(P/k) = 7.07 years at just $28.3k/yr!",
+      "blurb": "Exact renewal-reward optimal replacement-age calculator balancing purchase capex P against quadratically rising cumulative maintenance k·T².",
+      "parent": "OperationsStudio",
+      "places": [
+        "GLOBAL",
+        "US",
+        "DE",
+        "IN"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-30",
       "tab_labels": [
         "Overview",
         "Calculator",

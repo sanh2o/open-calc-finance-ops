@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1436,
+    "slug": "kanban-conwip-toyota-card-formula-buffer",
+    "title": "Toyota Kanban Card Math: Why Doubling Lead Time Doubles Hidden Factory Inventory",
+    "question": "How many physical Kanban bins must circulate on a lean factory floor to prevent starvation — and how much WIP cash gets locked up by slow suppliers?",
+    "parent": "OperationsStudio",
+    "section": "DT",
+    "section_name": "Finance, Markets, Risk & Operations Math VI",
+    "places": [
+      "GLOBAL",
+      "JP",
+      "US",
+      "IN"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "JIT Cell (0.5 d)",
+      "demandPerDay": 200,
+      "leadDays": 0.5,
+      "safetyPct": 10
+    },
+    {
+      "name": "Standard (1.5 d)",
+      "demandPerDay": 200,
+      "leadDays": 1.5,
+      "safetyPct": 15
+    },
+    {
+      "name": "Off-Site (4 d)",
+      "demandPerDay": 200,
+      "leadDays": 4.0,
+      "safetyPct": 20
+    },
+    {
+      "name": "Import (12 d)",
+      "demandPerDay": 200,
+      "leadDays": 12.0,
+      "safetyPct": 25
+    },
+    {
+      "name": "High Buffer (40%)",
+      "demandPerDay": 200,
+      "leadDays": 1.5,
+      "safetyPct": 40
+    },
+    {
+      "name": "Zero Safety (0%)",
+      "demandPerDay": 200,
+      "leadDays": 1.5,
+      "safetyPct": 0
+    }
+  ]
+}

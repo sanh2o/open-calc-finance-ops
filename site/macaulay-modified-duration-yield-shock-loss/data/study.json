@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1435,
+    "slug": "macaulay-modified-duration-yield-shock-loss",
+    "title": "Bond Duration vs. Real Loss: Why a +200 bps Hike Hits a 30-Yr Bond Less Than Linear Math",
+    "question": "If a 30-year bond has a Modified Duration of 16, why does a +200 bps yield jump drop its price by 26% instead of the textbook −32% linear forecast?",
+    "parent": "FinanceAtlas",
+    "section": "DT",
+    "section_name": "Finance, Markets, Risk & Operations Math VI",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "2-Yr Bond (+200bp)",
+      "maturityYr": 2,
+      "couponPct": 4,
+      "shockBps": 200
+    },
+    {
+      "name": "5-Yr Bond (+200bp)",
+      "maturityYr": 5,
+      "couponPct": 4,
+      "shockBps": 200
+    },
+    {
+      "name": "10-Yr Bond (+200bp)",
+      "maturityYr": 10,
+      "couponPct": 4,
+      "shockBps": 200
+    },
+    {
+      "name": "20-Yr Bond (+200bp)",
+      "maturityYr": 20,
+      "couponPct": 4,
+      "shockBps": 200
+    },
+    {
+      "name": "30-Yr Bond (+200bp)",
+      "maturityYr": 30,
+      "couponPct": 4,
+      "shockBps": 200
+    },
+    {
+      "name": "30-Yr Zero (+200bp)",
+      "maturityYr": 30,
+      "couponPct": 0,
+      "shockBps": 200
+    }
+  ]
+}

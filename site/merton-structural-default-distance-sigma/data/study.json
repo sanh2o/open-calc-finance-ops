@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1431,
+    "slug": "merton-structural-default-distance-sigma",
+    "title": "Merton Distance-to-Default: Why Doubling Asset Volatility Jumps Default Odds 15×",
+    "question": "If a company's assets cover its debt by 1.5×, why does raising annual asset volatility from 20% to 40% turn an investment-grade firm into a junk-bond crisis?",
+    "parent": "FinanceAtlas",
+    "section": "DT",
+    "section_name": "Finance, Markets, Risk & Operations Math VI",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Steady Utility (20%)",
+      "assetToDebt": 1.5,
+      "assetVolPct": 20,
+      "horizonYr": 1
+    },
+    {
+      "name": "Moderate Corp (30%)",
+      "assetToDebt": 1.5,
+      "assetVolPct": 30,
+      "horizonYr": 1
+    },
+    {
+      "name": "Volatile Tech (40%)",
+      "assetToDebt": 1.5,
+      "assetVolPct": 40,
+      "horizonYr": 1
+    },
+    {
+      "name": "Leveraged (1.2×, 25%)",
+      "assetToDebt": 1.2,
+      "assetVolPct": 25,
+      "horizonYr": 1
+    },
+    {
+      "name": "Fortress (2.5×, 25%)",
+      "assetToDebt": 2.5,
+      "assetVolPct": 25,
+      "horizonYr": 1
+    },
+    {
+      "name": "5-Yr Horizon (1.5×)",
+      "assetToDebt": 1.5,
+      "assetVolPct": 25,
+      "horizonYr": 5
+    }
+  ]
+}

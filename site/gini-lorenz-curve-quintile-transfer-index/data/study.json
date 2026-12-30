@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1438,
+    "slug": "gini-lorenz-curve-quintile-transfer-index",
+    "title": "Gini vs. Robin Hood Index: How Much Income Must Move to Make Everyone Perfectly Equal?",
+    "question": "If a country publishes its 5 income quintiles, how exactly do you turn those percentages into the Gini coefficient AND the exact share of GDP needed to equalize everyone?",
+    "parent": "FinanceAtlas",
+    "section": "DT",
+    "section_name": "Finance, Markets, Risk & Operations Math VI",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "US",
+      "BR"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Perfect Equality",
+      "q1Pct": 20,
+      "q5Pct": 20,
+      "skewMid": 1.0
+    },
+    {
+      "name": "Nordic Low-Gini",
+      "q1Pct": 9,
+      "q5Pct": 34,
+      "skewMid": 1.0
+    },
+    {
+      "name": "Balanced Europe",
+      "q1Pct": 7,
+      "q5Pct": 40,
+      "skewMid": 1.0
+    },
+    {
+      "name": "High-Inequality",
+      "q1Pct": 4,
+      "q5Pct": 52,
+      "skewMid": 1.0
+    },
+    {
+      "name": "Extreme Dualism",
+      "q1Pct": 2,
+      "q5Pct": 62,
+      "skewMid": 1.0
+    },
+    {
+      "name": "Middle-Hollowed",
+      "q1Pct": 5,
+      "q5Pct": 50,
+      "skewMid": 1.4
+    }
+  ]
+}

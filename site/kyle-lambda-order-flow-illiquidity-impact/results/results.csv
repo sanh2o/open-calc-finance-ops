@@ -1,0 +1,7 @@
+name,sigmaV,sigmaU,orderM,lambda,priceImpactPct,informedProfit,depthPerPct
+"Mega-Cap (Liquid)",2,10,1,0.1,0.1,10,10
+"Mid-Cap Stock",3,4,1,0.375,0.375,6,2.6666666666666665
+"Small-Cap Thin",4,2,1,1,1,4,1
+"Pre-Earnings Shock",8,4,1,1,1,16,1
+"Block Trade ($5M)",3,4,5,0.375,1.875,6,2.6666666666666665
+"Index ETF (Huge U)",1,20,1,0.025,0.025,10,40

@@ -1,0 +1,92 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Cramér–Lundberg Insurer Ruin: How Cutting Premium Margin 10% Explodes Insolvency Risk</title>
+<meta name="description" content="If an insurer collects premiums equal to expected claims plus a safety loading θ, how fast does its lifetime probability of bankruptcy decay as reserve capital grows?">
+<meta property="og:title" content="Cramér–Lundberg Insurer Ruin: How Cutting Premium Margin 10% Explodes Insolvency Risk">
+<meta property="og:description" content="If an insurer collects premiums equal to expected claims plus a safety loading θ, how fast does its lifetime probability of bankruptcy decay as reserve capital grows?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #1432 · Finance, Markets, Risk &amp; Operations Math VI · FinanceAtlas · GLOBAL · US · GB · EU</div>
+  <h1>If an insurer collects premiums equal to expected claims plus a safety loading θ, how fast does its lifetime probability of bankruptcy decay as reserve capital grows?</h1>
+  <p class="thesis" id="thesis">For exponential claims averaging $10k with initial surplus $100k, charging a 5% loading (θ = 0.05) leaves a terrifying 59.2% lifetime ruin chance! Raising safety loading to 20% (θ = 0.20) slashes ruin 3.7× to 15.7% — and doubling surplus to $200k drops it further to 3.0%!</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Exact infinite-horizon insurer ruin probability ψ(u) (%)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Charging zero margin guarantees eventual ruin (ψ = 100%) — a classic random-walk certainty even when average revenue equals average loss!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Surplus u, mean claim μ, loading θ, ruin %, survival %, and 1%-ruin capital</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>A fair bet with zero margin still wipes out an insurer 100% of the time given enough years. Both underwriting profit margin (θ) AND capital buffers (u) work together exponentially inside e^(−R·u) — which is why Solvency II reserves explode whenever price wars compress premiums.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style="margin:0;padding-left:18px"><li><strong>Exponential safety:</strong> adding 1× more capital multiplies remaining ruin risk down by a constant factor e^(−R·Δu).</li><li><strong>Zero loading = certain ruin:</strong> a 0% underwriting margin fails mathematically regardless of how much capital you start with.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { compute } from './js/model.js';
+renderChrome({"brandMain": "Insurer Ruin", "brandSub": "Cram\u00e9r\u2013Lundberg Bound", "repo": "https://github.com/sanh2o/open-calc-finance-ops", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.scenarios.map((sc) => ({ ...sc, ...compute(sc) }));
+function fmtVal(v, kind) {
+  if (typeof v === 'string') return v;
+  if (v == null || !isFinite(v)) return '—';
+  if (kind === 'pct0') return (v * 100).toFixed(0) + '%';
+  if (kind === 'pct1') return (v * 100).toFixed(1) + '%';
+  if (kind === 'pct2') return (v * 100).toFixed(2) + '%';
+  if (kind === 'pct3') return (v * 100).toFixed(3) + '%';
+  if (kind === 'n0') return fmt.n(v, 0);
+  if (kind === 'n1') return fmt.n(v, 1);
+  if (kind === 'n2') return fmt.n(v, 2);
+  if (kind === 'n3') return fmt.n(v, 3);
+  if (kind === 'n4') return fmt.n(v, 4);
+  if (kind === 'usd') return fmt.usd(v, 0);
+  return String(v);
+}
+const kpiCfg = [{"idx": 5, "key": "ruinPct", "label": "0.5% Loading Ruin", "fmt": "n1", "suffix": "%", "cls": "bad"}, {"idx": 0, "key": "ruinPct", "label": "5% Loading Ruin", "fmt": "n1", "suffix": "%", "cls": "bad"}, {"idx": 2, "key": "ruinPct", "label": "20% Loading Ruin", "fmt": "n1", "suffix": "%", "cls": "warn"}, {"idx": 4, "key": "ruinPct", "label": "3\u00d7 Reserve Ruin", "fmt": "n2", "suffix": "%", "cls": "good"}];
+document.getElementById('kpis').innerHTML = kpiCfg.map((k) => {
+  const r = rows[k.idx];
+  const val = fmtVal(r[k.key], k.fmt) + (k.suffix || '');
+  return `<div class="kpi ${k.cls || ''}"><b>${val}</b><span>${k.label}</span></div>`;
+}).join('');
+const chartKey = "ruinPct";
+const chartFmt = "n1";
+const chartSuffix = "%";
+const vals = rows.map((r) => Number(r[chartKey]) || 0);
+const loV = Math.min(0, ...vals);
+const hiV = Math.max(1e-6, ...vals) * 1.15;
+const W = 680, H = 230, sy = scale(loV, hiV, 184, 26), y0 = sy(0);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('line', { x1: 42, y1: y0, x2: W - 18, y2: y0, stroke: COL.line2 }, g);
+const stepX = (W - 76) / rows.length;
+const barW = Math.min(54, stepX * 0.56);
+rows.forEach((r, i) => {
+  const v = Number(r[chartKey]) || 0;
+  const x = 48 + i * stepX + (stepX - barW) / 2;
+  const top = v >= 0 ? sy(v) : y0;
+  const h = Math.max(3, Math.abs(sy(v) - y0));
+  const fill = v < 0 ? COL.terra : (i === rows.length - 1 ? COL.ochre : COL.teal);
+  svg('rect', { x, y: top, width: barW, height: h, rx: 3, fill }, g);
+  const shortLbl = r.name.length > 14 ? r.name.slice(0, 13) + '…' : r.name;
+  text(g, x + barW / 2, 206, shortLbl, { 'text-anchor': 'middle', 'font-size': 9.5 });
+  text(g, x + barW / 2, v >= 0 ? top - 5 : top + h + 12, fmtVal(v, chartFmt) + chartSuffix, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+const cols = [["Scenario", "name", "str", false, ""], ["Surplus", "surplusK", "n0", true, "k"], ["Claim \u03bc", "meanClaimK", "n0", true, "k"], ["Load \u03b8", "loadingPct", "n1", true, "%"], ["Ruin %", "ruinPct", "n2", true, "%"], ["1% Capital", "reserveFor1Pct", "n0", true, "k"]];
+document.getElementById('tbl').innerHTML = '<thead><tr>' + cols.map(([h, , , isN]) => `<th${isN ? ' class="n"' : ''}>${h}</th>`).join('') + '</tr></thead><tbody>' + rows.map((r) => '<tr>' + cols.map(([, key, kind, isN, suf]) => `<td${isN ? ' class="n"' : ''}>${fmtVal(r[key], kind)}${suf || ''}</td>`).join('') + '</tr>').join('') + '</tbody>';
+</script>
+</body></html>

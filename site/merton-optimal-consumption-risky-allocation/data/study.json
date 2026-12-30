@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1437,
+    "slug": "merton-optimal-consumption-risky-allocation",
+    "title": "Merton Portfolio Share: Why Doubling Volatility Cuts Optimal Stock Weight by 4×",
+    "question": "If stocks offer a 5% return premium above cash at 18% annual volatility, what exact fraction of wealth should a rational CRRA investor put into equities?",
+    "parent": "MoneyAtlas",
+    "section": "DT",
+    "section_name": "Finance, Markets, Risk & Operations Math VI",
+    "places": [
+      "GLOBAL",
+      "US",
+      "GB",
+      "IN"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Aggressive (γ=1.5)",
+      "erpPct": 5.0,
+      "volPct": 18,
+      "gamma": 1.5
+    },
+    {
+      "name": "Balanced (γ=3.0)",
+      "erpPct": 5.0,
+      "volPct": 18,
+      "gamma": 3.0
+    },
+    {
+      "name": "Conservative (γ=6.0)",
+      "erpPct": 5.0,
+      "volPct": 18,
+      "gamma": 6.0
+    },
+    {
+      "name": "High Vol Crash (36%)",
+      "erpPct": 5.0,
+      "volPct": 36,
+      "gamma": 3.0
+    },
+    {
+      "name": "Calm Bull (12%)",
+      "erpPct": 5.0,
+      "volPct": 12,
+      "gamma": 3.0
+    },
+    {
+      "name": "Low ERP (2.5%)",
+      "erpPct": 2.5,
+      "volPct": 18,
+      "gamma": 3.0
+    }
+  ]
+}

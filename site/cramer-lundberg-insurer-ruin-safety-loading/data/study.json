@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1432,
+    "slug": "cramer-lundberg-insurer-ruin-safety-loading",
+    "title": "Cramér–Lundberg Insurer Ruin: How Cutting Premium Margin 10% Explodes Insolvency Risk",
+    "question": "If an insurer collects premiums equal to expected claims plus a safety loading θ, how fast does its lifetime probability of bankruptcy decay as reserve capital grows?",
+    "parent": "FinanceAtlas",
+    "section": "DT",
+    "section_name": "Finance, Markets, Risk & Operations Math VI",
+    "places": [
+      "GLOBAL",
+      "US",
+      "GB",
+      "EU"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Thin Margin (θ=5%)",
+      "surplusK": 100,
+      "meanClaimK": 10,
+      "loadingPct": 5
+    },
+    {
+      "name": "Fair Margin (θ=10%)",
+      "surplusK": 100,
+      "meanClaimK": 10,
+      "loadingPct": 10
+    },
+    {
+      "name": "Healthy (θ=20%)",
+      "surplusK": 100,
+      "meanClaimK": 10,
+      "loadingPct": 20
+    },
+    {
+      "name": "2× Reserve (θ=20%)",
+      "surplusK": 200,
+      "meanClaimK": 10,
+      "loadingPct": 20
+    },
+    {
+      "name": "3× Reserve (θ=20%)",
+      "surplusK": 300,
+      "meanClaimK": 10,
+      "loadingPct": 20
+    },
+    {
+      "name": "Break-Even (θ=0.5%)",
+      "surplusK": 100,
+      "meanClaimK": 10,
+      "loadingPct": 0.5
+    }
+  ]
+}

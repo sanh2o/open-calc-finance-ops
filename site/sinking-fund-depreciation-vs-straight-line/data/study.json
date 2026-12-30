@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1439,
+    "slug": "sinking-fund-depreciation-vs-straight-line",
+    "title": "Sinking-Fund Reserve Math: Why Interest Cuts Annual Replacement Savings by 48%",
+    "question": "If a condo association or municipality must replace a $1M roof in 20 years, how much less do owners save every year if the reserve fund earns 6% instead of sitting in 0% cash?",
+    "parent": "FinanceAtlas",
+    "section": "DT",
+    "section_name": "Finance, Markets, Risk & Operations Math VI",
+    "places": [
+      "GLOBAL",
+      "US",
+      "GB",
+      "IN"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Cash Box (0%, 20y)",
+      "targetK": 1000,
+      "years": 20,
+      "ratePct": 0
+    },
+    {
+      "name": "Savings (3%, 20y)",
+      "targetK": 1000,
+      "years": 20,
+      "ratePct": 3
+    },
+    {
+      "name": "T-Bill Fund (6%, 20y)",
+      "targetK": 1000,
+      "years": 20,
+      "ratePct": 6
+    },
+    {
+      "name": "Long Bridge (6%, 40y)",
+      "targetK": 1000,
+      "years": 40,
+      "ratePct": 6
+    },
+    {
+      "name": "Short Fleet (6%, 5y)",
+      "targetK": 1000,
+      "years": 5,
+      "ratePct": 6
+    },
+    {
+      "name": "High Yield (8%, 20y)",
+      "targetK": 1000,
+      "years": 20,
+      "ratePct": 8
+    }
+  ]
+}

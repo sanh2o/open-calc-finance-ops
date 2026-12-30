@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1433,
+    "slug": "kyle-lambda-order-flow-illiquidity-impact",
+    "title": "Kyle's Lambda Market Impact: Why Informed Whales Move Thin Stocks 4× Harder",
+    "question": "When a large buyer submits a $1M order into a stock, how much does the market maker permanently shift the price just fearing the trader knows something?",
+    "parent": "FinanceAtlas",
+    "section": "DT",
+    "section_name": "Finance, Markets, Risk & Operations Math VI",
+    "places": [
+      "GLOBAL",
+      "US",
+      "GB",
+      "SG"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Mega-Cap (Liquid)",
+      "sigmaV": 2.0,
+      "sigmaU": 10.0,
+      "orderM": 1.0
+    },
+    {
+      "name": "Mid-Cap Stock",
+      "sigmaV": 3.0,
+      "sigmaU": 4.0,
+      "orderM": 1.0
+    },
+    {
+      "name": "Small-Cap Thin",
+      "sigmaV": 4.0,
+      "sigmaU": 2.0,
+      "orderM": 1.0
+    },
+    {
+      "name": "Pre-Earnings Shock",
+      "sigmaV": 8.0,
+      "sigmaU": 4.0,
+      "orderM": 1.0
+    },
+    {
+      "name": "Block Trade ($5M)",
+      "sigmaV": 3.0,
+      "sigmaU": 4.0,
+      "orderM": 5.0
+    },
+    {
+      "name": "Index ETF (Huge U)",
+      "sigmaV": 1.0,
+      "sigmaU": 20.0,
+      "orderM": 1.0
+    }
+  ]
+}

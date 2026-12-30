@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Vasicek Interest-Rate Half-Life: How Long Until a 7% Rate Shock Returns to Normal?</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1434</div>
+  <h1>How Vasicek Interest-Rate Half-Life: How Long Until a 7% Rate Shock Returns to Normal? is computed</h1>
+  <p class="thesis">Exact closed-form expectation and stationary variance of the Vasicek (1977) Ornstein–Uhlenbeck short-rate process (σ = 1.2%/√yr).</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">dr = κ(θ − r)dt + σdW   |   E[r(t)] = θ + (r₀ − θ)e^(−κt)   |   t_½ = ln(2)/κ</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Vasicek, O. (1977), Journal of Financial Economics:</strong> An Equilibrium Characterization of the Term Structure, 5(2), 177–188.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Gaussian Vasicek shocks allow negative interest rates (useful in Europe/Japan 2014–2021, less realistic in high-inflation regimes).</li><li>Assumes constant neutral rate θ; structural productivity or debt shifts move θ over decades.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "Vasicek Rates", "brandSub": "Mean-Reversion Half-Life", "repo": "https://github.com/sanh2o/open-calc-finance-ops", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

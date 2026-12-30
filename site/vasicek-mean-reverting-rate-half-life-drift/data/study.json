@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1434,
+    "slug": "vasicek-mean-reverting-rate-half-life-drift",
+    "title": "Vasicek Interest-Rate Half-Life: How Long Until a 7% Rate Shock Returns to Normal?",
+    "question": "If central banks hike rates to 7% while the long-run neutral rate sits at 3.5%, how many years does mean reversion take to close half the gap?",
+    "parent": "FinanceAtlas",
+    "section": "DT",
+    "section_name": "Finance, Markets, Risk & Operations Math VI",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "GB"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Slow Drift (κ=0.15)",
+      "kappa": 0.15,
+      "thetaPct": 3.5,
+      "startPct": 7.0
+    },
+    {
+      "name": "Fed Cycle (κ=0.30)",
+      "kappa": 0.3,
+      "thetaPct": 3.5,
+      "startPct": 7.0
+    },
+    {
+      "name": "Fast Revert (κ=0.60)",
+      "kappa": 0.6,
+      "thetaPct": 3.5,
+      "startPct": 7.0
+    },
+    {
+      "name": "Aggressive (κ=1.00)",
+      "kappa": 1.0,
+      "thetaPct": 3.5,
+      "startPct": 7.0
+    },
+    {
+      "name": "Low Shock (0.5%→3.5%)",
+      "kappa": 0.3,
+      "thetaPct": 3.5,
+      "startPct": 0.5
+    },
+    {
+      "name": "Mild High (5.0%→3.5%)",
+      "kappa": 0.3,
+      "thetaPct": 3.5,
+      "startPct": 5.0
+    }
+  ]
+}
