@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "open-calc-finance-ops",
   "theme": "Money, finance & ops",
-  "title": "Money, Finance & Ops Studies (116)",
-  "count": 116,
+  "title": "Money, Finance & Ops Studies (126)",
+  "count": 126,
   "studies": [
     {
       "num": 195,
@@ -3046,6 +3046,276 @@
         "US",
         "DE",
         "IN"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1531,
+      "slug": "almgren-chriss-optimal-liquidation-tradeoff",
+      "chunk": 144,
+      "section": "ED",
+      "section_name": "Finance, Markets, Risk & Operations Math VII",
+      "title": "Almgren–Chriss Execution: Why Selling a Giant Stock Block Too Fast OR Too Slow Hurts",
+      "question": "If a fund must dump $100M of stock, how does Almgren–Chriss balance market impact against price drift risk?",
+      "hook": "Trade faster to kill variance — trade slower to kill impact —",
+      "key_stat": "Dumping 1M shares ($100/sh) over 1 day creates steep temporary impact, stretching to 5 days slashes impact cost 5× while multiplying timing-risk variance 5× — pinpointing optimal horizon T* = √(η / (λ·σ²))!",
+      "blurb": "Simplified Almgren–Chriss (2000) optimal liquidation frontier trading temporary market impact cost against volatility risk.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "GB",
+        "IN"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1532,
+      "slug": "roll-bid-ask-spread-autocovariance-est",
+      "chunk": 144,
+      "section": "ED",
+      "section_name": "Finance, Markets, Risk & Operations Math VII",
+      "title": "Roll's Bid–Ask Bounce Estimator: Measuring Hidden Trading Spreads From Prices Alone",
+      "question": "If you only have closing stock prices and ZERO order-book quotes, how can negative lag-1 autocovariance reveal the hidden bid–ask spread?",
+      "hook": "Prices bouncing between bid and ask inject exact −S²/4 covariance —",
+      "key_stat": "Under Roll's (1984) exact identity S = 2·√(−Cov(Δp_t, Δp_{t−1})), a tiny −0.04 return autocovariance reveals a 40¢ effective bid–ask spread — even with zero quotes in sight!",
+      "blurb": "Exact Roll (1984) effective bid–ask spread estimator converting negative return autocovariance into implied spread dollars and basis points.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "GB",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1533,
+      "slug": "glosten-milgrom-informed-trader-spread-jump",
+      "chunk": 144,
+      "section": "ED",
+      "section_name": "Finance, Markets, Risk & Operations Math VII",
+      "title": "Glosten–Milgrom Adverse Selection: Why One Informed Trader Widens Everyone's Spread",
+      "question": "If a market maker has zero operating costs and earns zero profit, why do they STILL charge a bid–ask spread?",
+      "hook": "Every trade with an insider loses money — uninformed flow pays the tax —",
+      "key_stat": "When an asset is worth $90 or $110 ($20 uncertainty) and 20% of traders know the true value, Glosten–Milgrom forces a competitive zero-profit spread of exact $4.00 (μ · ΔV) — rising to $10.00 at 50% informed!",
+      "blurb": "Exact Glosten–Milgrom (1985) competitive market-maker spread calculator driven purely by informed-trader share μ and value uncertainty.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "GB",
+        "IN"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1534,
+      "slug": "ho-stoll-dealer-inventory-bid-ask-spread",
+      "chunk": 144,
+      "section": "ED",
+      "section_name": "Finance, Markets, Risk & Operations Math VII",
+      "title": "Ho–Stoll Inventory Spread: Why Volatility Quadratically Widens Market-Maker Quotes",
+      "question": "Ignoring insiders completely, how much spread does a risk-averse dealer demand just to warehouse a volatile stock overnight?",
+      "hook": "Avellaneda–Stoikov / Ho–Stoll exact spread term: S = γ·σ²·T —",
+      "key_stat": "When dealer inventory risk adds γ·σ²·T, doubling stock volatility from 20% to 40% quadruples the required inventory spread — jumping from 10 bps to 40 bps automatically!",
+      "blurb": "Ho–Stoll (1981) / Avellaneda–Stoikov dealer inventory-risk bid–ask spread calculator showing quadratic σ² sensitivity.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "GB",
+        "IN"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1535,
+      "slug": "garman-klass-ohlc-volatility-estimator-gain",
+      "chunk": 144,
+      "section": "ED",
+      "section_name": "Finance, Markets, Risk & Operations Math VII",
+      "title": "Garman–Klass Volatility: Extracting 7.4× More Signal From OHLC Bars Than Closes Alone",
+      "question": "Why does throwing away Open, High, and Low prices waste 86% of the statistical information inside every daily candlestick?",
+      "hook": "Close-to-close ignores huge intraday swings that happen and reverse —",
+      "key_stat": "Using daily Open–High–Low–Close bars, Garman–Klass (1980) achieves 7.4× lower estimation variance than close-to-close — equivalent to getting 7.4 years of clean volatility precision from just 1 year of data!",
+      "blurb": "Garman–Klass (1980) vs. Parkinson (1980) vs. close-to-close volatility estimator comparing point estimates and statistical efficiency ratios.",
+      "parent": "MoneyAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "GB",
+        "IN"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1536,
+      "slug": "calmar-vs-sortino-downside-drawdown-ratio",
+      "chunk": 144,
+      "section": "ED",
+      "section_name": "Finance, Markets, Risk & Operations Math VII",
+      "title": "Calmar vs. Sortino vs. Sharpe: Why Upside Booms Punish Classic Sharpe Ratios",
+      "question": "If two funds both average 12%/yr return, why can a lottery-like upside jump make Sharpe look WORSE than Sortino?",
+      "hook": "Sharpe penalizes happy upside spikes identically to brutal crashes —",
+      "key_stat": "An asymmetric strategy (12% return, 18% total σ, 8% downside σ, 15% max drawdown) scores a modest 0.44 Sharpe yet sparkles with a 1.00 Sortino and 0.80 Calmar!",
+      "blurb": "Side-by-side comparison of Sharpe, Sortino, and Calmar risk-adjusted return ratios across return skew and drawdown depth.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "GB",
+        "IN"
+      ],
+      "tone": "slate",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1537,
+      "slug": "wagner-whitin-dynamic-lot-sizing-setup-save",
+      "chunk": 144,
+      "section": "ED",
+      "section_name": "Finance, Markets, Risk & Operations Math VII",
+      "title": "Wagner–Whitin Dynamic Lot Sizing: Exact DP Cost Savings Over Lot-for-Lot Ordering",
+      "question": "When factory demand swings wildly week to week, how much setup + holding money does exact dynamic programming save over naive weekly ordering?",
+      "hook": "Wagner–Whitin (1958) guarantees global optimality for lumpy demand —",
+      "key_stat": "Across a classic 6-period lumpy demand schedule [20, 50, 10, 80, 15, 60] (setup $100, hold $2/unit), lot-for-lot spends $600 — exact Wagner–Whitin DP cuts total cost 25% down to $450!",
+      "blurb": "Exact Wagner–Whitin (1958) dynamic-programming lot-sizing optimizer comparing optimal batching against lot-for-lot and single-batch orders.",
+      "parent": "OperationsStudio",
+      "places": [
+        "GLOBAL",
+        "US",
+        "DE",
+        "IN"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1538,
+      "slug": "silver-meal-heuristic-lumpy-demand-batch",
+      "chunk": 144,
+      "section": "ED",
+      "section_name": "Finance, Markets, Risk & Operations Math VII",
+      "title": "Silver–Meal Lot-Sizing Heuristic: Getting Within 1% of Optimal With Zero Dynamic Programming",
+      "question": "Can a simple greedy rule — keep adding weeks until average cost per week stops falling — match exact Wagner–Whitin DP?",
+      "hook": "Stop expanding a batch the instant marginal holding exceeds average cost —",
+      "key_stat": "On volatile demand [20, 50, 10, 80, 15, 60] (setup $100, hold $2), greedy Silver–Meal lands remarkably close to exact DP — cutting total cost sharply vs. naive lot-for-lot in O(n) single pass!",
+      "blurb": "Silver–Meal (1973) greedy average-cost-per-period lot-sizing calculator benchmarked directly against exact Wagner–Whitin DP.",
+      "parent": "WarehouseSim",
+      "places": [
+        "GLOBAL",
+        "US",
+        "CN",
+        "IN"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1539,
+      "slug": "ross-apt-multifactor-arbitrage-beta-spread",
+      "chunk": 144,
+      "section": "ED",
+      "section_name": "Finance, Markets, Risk & Operations Math VII",
+      "title": "Ross Arbitrage Pricing Theory (APT): Factor Betas Explain Stock Returns Beyond One Market Beta",
+      "question": "If two funds both hold market beta 1.0, why can one earn +5% higher expected return strictly from inflation and credit exposure?",
+      "hook": "Multi-factor expected return adds linear factor risk premia —",
+      "key_stat": "Under a 3-factor APT model (R_f=4%, Market 6%, Inflation −2%, Credit 3%), a stock with β=(1.1, 0.8, 1.2) yields exact expected return 12.6% — 2.0 pp above single-factor CAPM!",
+      "blurb": "Exact Ross (1976) Arbitrage Pricing Theory (APT) multi-factor expected return calculator contrasting multi-beta pricing against single-factor CAPM.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "GB",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1540,
+      "slug": "bachelier-vs-black-negative-oil-option-price",
+      "chunk": 144,
+      "section": "ED",
+      "section_name": "Finance, Markets, Risk & Operations Math VII",
+      "title": "Bachelier (1900) Option Pricing: Why Negative Oil Forced CME Back to a 120-Year-Old Formula",
+      "question": "When WTI crude oil crashed to −$37/bbl in April 2020, why did Black–Scholes return NaN — and how did Louis Bachelier's 1900 normal model handle it effortlessly?",
+      "hook": "ln(−37 / 20) doesn't exist — arithmetic Brownian motion works everywhere —",
+      "key_stat": "For an at-the-money call (F = K = $20, σ_N = $15/yr, T = 0.25 yr), Bachelier's exact formula C = σ_N·√T / √(2π) prices the call at $2.99 — and keeps pricing cleanly even when futures crash to −$37!",
+      "blurb": "Exact Louis Bachelier (1900) normal option-pricing formula demonstrating smooth pricing across zero and negative futures prices.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "GB",
+        "EU"
       ],
       "tone": "terra",
       "status": "published",

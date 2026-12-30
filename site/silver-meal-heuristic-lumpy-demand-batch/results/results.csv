@@ -1,0 +1,7 @@
+name,setupCost,holdCost,smCost,optCost,gapPct,orders
+"Low Hold ($1)",100,1,385,385,0,3
+"Classic ($2)",100,2,470,450,4.444444444444445,3
+"Mid Hold ($3)",100,3,475,475,0,4
+"High Hold ($5)",100,5,525,525,0,4
+"Big Setup ($220)",220,2,830,830,0,3
+"Tiny Setup ($50)",50,2,250,250,0,4

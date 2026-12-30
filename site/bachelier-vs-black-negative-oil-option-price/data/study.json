@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "num": 1540,
+    "slug": "bachelier-vs-black-negative-oil-option-price",
+    "title": "Bachelier (1900) Option Pricing: Why Negative Oil Forced CME Back to a 120-Year-Old Formula",
+    "question": "When WTI crude oil crashed to −$37/bbl in April 2020, why did Black–Scholes return NaN — and how did Louis Bachelier's 1900 normal model handle it effortlessly?",
+    "parent": "FinanceAtlas",
+    "section": "ED",
+    "section_name": "Finance, Markets, Risk & Operations Math VII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "GB",
+      "EU"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "ATM Normal ($20/$20)",
+      "fwd": 20,
+      "strike": 20,
+      "sigmaAbs": 15,
+      "timeYr": 0.25
+    },
+    {
+      "name": "OTM Call ($20/$30)",
+      "fwd": 20,
+      "strike": 30,
+      "sigmaAbs": 15,
+      "timeYr": 0.25
+    },
+    {
+      "name": "Near Zero ($0/$10)",
+      "fwd": 0,
+      "strike": 10,
+      "sigmaAbs": 15,
+      "timeYr": 0.25
+    },
+    {
+      "name": "Neg Oil (−$37/−$20)",
+      "fwd": -37,
+      "strike": -20,
+      "sigmaAbs": 15,
+      "timeYr": 0.25
+    },
+    {
+      "name": "Long 1-Yr ATM",
+      "fwd": 20,
+      "strike": 20,
+      "sigmaAbs": 15,
+      "timeYr": 1.0
+    },
+    {
+      "name": "Panic Vol ($40/yr)",
+      "fwd": 20,
+      "strike": 20,
+      "sigmaAbs": 40,
+      "timeYr": 0.25
+    }
+  ]
+}

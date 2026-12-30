@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1532,
+    "slug": "roll-bid-ask-spread-autocovariance-est",
+    "title": "Roll's Bid–Ask Bounce Estimator: Measuring Hidden Trading Spreads From Prices Alone",
+    "question": "If you only have closing stock prices and ZERO order-book quotes, how can negative lag-1 autocovariance reveal the hidden bid–ask spread?",
+    "parent": "FinanceAtlas",
+    "section": "ED",
+    "section_name": "Finance, Markets, Risk & Operations Math VII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "GB",
+      "IN"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Ultra-Liquid (−0.0025)",
+      "negCov": 0.0025,
+      "price": 100
+    },
+    {
+      "name": "Large-Cap (−0.01)",
+      "negCov": 0.01,
+      "price": 100
+    },
+    {
+      "name": "Mid-Cap (−0.04)",
+      "negCov": 0.04,
+      "price": 100
+    },
+    {
+      "name": "Small-Cap (−0.16)",
+      "negCov": 0.16,
+      "price": 100
+    },
+    {
+      "name": "Illiquid (−0.64)",
+      "negCov": 0.64,
+      "price": 100
+    },
+    {
+      "name": "Penny Stock ($10)",
+      "negCov": 0.01,
+      "price": 10
+    }
+  ]
+}

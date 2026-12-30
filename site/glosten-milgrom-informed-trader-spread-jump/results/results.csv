@@ -1,0 +1,7 @@
+name,informedPct,valueGapUsd,spreadUsd,askOff,bidOff,infoTaxPct
+"Pure Noise (μ=0%)",0,20,0,0,0,0
+"Blue Chip (μ=5%)",5,20,1,0.5,-0.5,5
+"Mid-Cap (μ=20%)",20,20,4,2,-2,20
+"Pre-Earnings (μ=40%)",40,20,8,4,-4,40
+"Insider Heavy (60%)",60,20,12,6,-6,60
+"FDA Binary ($50 gap)",30,50,15,7.5,-7.5,30

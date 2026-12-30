@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1538,
+    "slug": "silver-meal-heuristic-lumpy-demand-batch",
+    "title": "Silver–Meal Lot-Sizing Heuristic: Getting Within 1% of Optimal With Zero Dynamic Programming",
+    "question": "Can a simple greedy rule — keep adding weeks until average cost per week stops falling — match exact Wagner–Whitin DP?",
+    "parent": "WarehouseSim",
+    "section": "ED",
+    "section_name": "Finance, Markets, Risk & Operations Math VII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "CN",
+      "IN"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Low Hold ($1)",
+      "setupCost": 100,
+      "holdCost": 1
+    },
+    {
+      "name": "Classic ($2)",
+      "setupCost": 100,
+      "holdCost": 2
+    },
+    {
+      "name": "Mid Hold ($3)",
+      "setupCost": 100,
+      "holdCost": 3
+    },
+    {
+      "name": "High Hold ($5)",
+      "setupCost": 100,
+      "holdCost": 5
+    },
+    {
+      "name": "Big Setup ($220)",
+      "setupCost": 220,
+      "holdCost": 2
+    },
+    {
+      "name": "Tiny Setup ($50)",
+      "setupCost": 50,
+      "holdCost": 2
+    }
+  ]
+}

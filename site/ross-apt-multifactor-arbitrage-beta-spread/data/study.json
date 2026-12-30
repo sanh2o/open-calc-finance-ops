@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1539,
+    "slug": "ross-apt-multifactor-arbitrage-beta-spread",
+    "title": "Ross Arbitrage Pricing Theory (APT): Factor Betas Explain Stock Returns Beyond One Market Beta",
+    "question": "If two funds both hold market beta 1.0, why can one earn +5% higher expected return strictly from inflation and credit exposure?",
+    "parent": "FinanceAtlas",
+    "section": "ED",
+    "section_name": "Finance, Markets, Risk & Operations Math VII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "GB",
+      "IN"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Cash-Like (0,0,0)",
+      "betaMkt": 0,
+      "betaInf": 0,
+      "betaCred": 0
+    },
+    {
+      "name": "Index (1,0,0)",
+      "betaMkt": 1.0,
+      "betaInf": 0,
+      "betaCred": 0
+    },
+    {
+      "name": "Cyclical Bank",
+      "betaMkt": 1.1,
+      "betaInf": 0.8,
+      "betaCred": 1.2
+    },
+    {
+      "name": "Inflation Hedge",
+      "betaMkt": 0.7,
+      "betaInf": -1.2,
+      "betaCred": 0.2
+    },
+    {
+      "name": "Distressed HY",
+      "betaMkt": 1.4,
+      "betaInf": 1.0,
+      "betaCred": 2.0
+    },
+    {
+      "name": "Defensive Utility",
+      "betaMkt": 0.5,
+      "betaInf": 0.3,
+      "betaCred": 0.4
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1533,
+    "slug": "glosten-milgrom-informed-trader-spread-jump",
+    "title": "Glosten–Milgrom Adverse Selection: Why One Informed Trader Widens Everyone's Spread",
+    "question": "If a market maker has zero operating costs and earns zero profit, why do they STILL charge a bid–ask spread?",
+    "parent": "FinanceAtlas",
+    "section": "ED",
+    "section_name": "Finance, Markets, Risk & Operations Math VII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "GB",
+      "IN"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Pure Noise (μ=0%)",
+      "informedPct": 0,
+      "valueGapUsd": 20
+    },
+    {
+      "name": "Blue Chip (μ=5%)",
+      "informedPct": 5,
+      "valueGapUsd": 20
+    },
+    {
+      "name": "Mid-Cap (μ=20%)",
+      "informedPct": 20,
+      "valueGapUsd": 20
+    },
+    {
+      "name": "Pre-Earnings (μ=40%)",
+      "informedPct": 40,
+      "valueGapUsd": 20
+    },
+    {
+      "name": "Insider Heavy (60%)",
+      "informedPct": 60,
+      "valueGapUsd": 20
+    },
+    {
+      "name": "FDA Binary ($50 gap)",
+      "informedPct": 30,
+      "valueGapUsd": 50
+    }
+  ]
+}

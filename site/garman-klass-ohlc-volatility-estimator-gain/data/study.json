@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1535,
+    "slug": "garman-klass-ohlc-volatility-estimator-gain",
+    "title": "Garman–Klass Volatility: Extracting 7.4× More Signal From OHLC Bars Than Closes Alone",
+    "question": "Why does throwing away Open, High, and Low prices waste 86% of the statistical information inside every daily candlestick?",
+    "parent": "MoneyAtlas",
+    "section": "ED",
+    "section_name": "Finance, Markets, Risk & Operations Math VII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "GB",
+      "IN"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Quiet Day (1% rng)",
+      "hlPct": 1.0,
+      "ocPct": 0.4
+    },
+    {
+      "name": "Normal (2% rng)",
+      "hlPct": 2.0,
+      "ocPct": 0.8
+    },
+    {
+      "name": "Reversal (3% / 0.1%)",
+      "hlPct": 3.0,
+      "ocPct": 0.1
+    },
+    {
+      "name": "Trend (3% / 2.8%)",
+      "hlPct": 3.0,
+      "ocPct": 2.8
+    },
+    {
+      "name": "Volatile (5% / 2%)",
+      "hlPct": 5.0,
+      "ocPct": 2.0
+    },
+    {
+      "name": "Crash Bar (8% / 4%)",
+      "hlPct": 8.0,
+      "ocPct": 4.0
+    }
+  ]
+}

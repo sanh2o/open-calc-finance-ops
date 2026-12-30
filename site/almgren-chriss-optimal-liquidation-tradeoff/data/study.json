@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1531,
+    "slug": "almgren-chriss-optimal-liquidation-tradeoff",
+    "title": "Almgren–Chriss Execution: Why Selling a Giant Stock Block Too Fast OR Too Slow Hurts",
+    "question": "If a fund must dump $100M of stock, how does Almgren–Chriss balance market impact against price drift risk?",
+    "parent": "FinanceAtlas",
+    "section": "ED",
+    "section_name": "Finance, Markets, Risk & Operations Math VII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "GB",
+      "IN"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Dump Fast (1 day)",
+      "days": 1,
+      "volDailyPct": 2.0,
+      "impactBps": 20
+    },
+    {
+      "name": "2-Day Slice",
+      "days": 2,
+      "volDailyPct": 2.0,
+      "impactBps": 20
+    },
+    {
+      "name": "5-Day Slice",
+      "days": 5,
+      "volDailyPct": 2.0,
+      "impactBps": 20
+    },
+    {
+      "name": "Slow Crawl (10 d)",
+      "days": 10,
+      "volDailyPct": 2.0,
+      "impactBps": 20
+    },
+    {
+      "name": "Volatile Stock (4%)",
+      "days": 5,
+      "volDailyPct": 4.0,
+      "impactBps": 20
+    },
+    {
+      "name": "Illiquid (50 bps)",
+      "days": 5,
+      "volDailyPct": 2.0,
+      "impactBps": 50
+    }
+  ]
+}

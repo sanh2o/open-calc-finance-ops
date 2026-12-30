@@ -1,0 +1,69 @@
+{
+  "meta": {
+    "num": 1536,
+    "slug": "calmar-vs-sortino-downside-drawdown-ratio",
+    "title": "Calmar vs. Sortino vs. Sharpe: Why Upside Booms Punish Classic Sharpe Ratios",
+    "question": "If two funds both average 12%/yr return, why can a lottery-like upside jump make Sharpe look WORSE than Sortino?",
+    "parent": "FinanceAtlas",
+    "section": "ED",
+    "section_name": "Finance, Markets, Risk & Operations Math VII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "GB",
+      "IN"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Symmetric Fund",
+      "annRetPct": 12,
+      "rfPct": 4,
+      "totVolPct": 16,
+      "downVolPct": 11.3,
+      "maxDdPct": 25
+    },
+    {
+      "name": "Upside Skew",
+      "annRetPct": 12,
+      "rfPct": 4,
+      "totVolPct": 18,
+      "downVolPct": 8.0,
+      "maxDdPct": 15
+    },
+    {
+      "name": "Crash Tail Risk",
+      "annRetPct": 12,
+      "rfPct": 4,
+      "totVolPct": 12,
+      "downVolPct": 14.0,
+      "maxDdPct": 45
+    },
+    {
+      "name": "T-Bill Plus",
+      "annRetPct": 6,
+      "rfPct": 4,
+      "totVolPct": 4,
+      "downVolPct": 2.5,
+      "maxDdPct": 5
+    },
+    {
+      "name": "Equity Index",
+      "annRetPct": 10,
+      "rfPct": 4,
+      "totVolPct": 15,
+      "downVolPct": 11.0,
+      "maxDdPct": 35
+    },
+    {
+      "name": "CTA Trend",
+      "annRetPct": 11,
+      "rfPct": 4,
+      "totVolPct": 14,
+      "downVolPct": 7.5,
+      "maxDdPct": 14
+    }
+  ]
+}

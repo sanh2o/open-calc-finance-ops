@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1534,
+    "slug": "ho-stoll-dealer-inventory-bid-ask-spread",
+    "title": "Ho–Stoll Inventory Spread: Why Volatility Quadratically Widens Market-Maker Quotes",
+    "question": "Ignoring insiders completely, how much spread does a risk-averse dealer demand just to warehouse a volatile stock overnight?",
+    "parent": "FinanceAtlas",
+    "section": "ED",
+    "section_name": "Finance, Markets, Risk & Operations Math VII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "GB",
+      "IN"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Calm Bond (σ=10%)",
+      "volPct": 10,
+      "holdDays": 1,
+      "gamma": 2.5
+    },
+    {
+      "name": "Blue Chip (σ=20%)",
+      "volPct": 20,
+      "holdDays": 1,
+      "gamma": 2.5
+    },
+    {
+      "name": "Growth Stock (σ=40%)",
+      "volPct": 40,
+      "holdDays": 1,
+      "gamma": 2.5
+    },
+    {
+      "name": "Crash Regime (σ=80%)",
+      "volPct": 80,
+      "holdDays": 1,
+      "gamma": 2.5
+    },
+    {
+      "name": "Weekend Hold (3 d)",
+      "volPct": 20,
+      "holdDays": 3,
+      "gamma": 2.5
+    },
+    {
+      "name": "High Risk-Averse (γ=5)",
+      "volPct": 20,
+      "holdDays": 1,
+      "gamma": 5.0
+    }
+  ]
+}

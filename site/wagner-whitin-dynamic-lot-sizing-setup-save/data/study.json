@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1537,
+    "slug": "wagner-whitin-dynamic-lot-sizing-setup-save",
+    "title": "Wagner–Whitin Dynamic Lot Sizing: Exact DP Cost Savings Over Lot-for-Lot Ordering",
+    "question": "When factory demand swings wildly week to week, how much setup + holding money does exact dynamic programming save over naive weekly ordering?",
+    "parent": "OperationsStudio",
+    "section": "ED",
+    "section_name": "Finance, Markets, Risk & Operations Math VII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "DE",
+      "IN"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Low Hold ($1)",
+      "setupCost": 100,
+      "holdCost": 1
+    },
+    {
+      "name": "Classic ($2)",
+      "setupCost": 100,
+      "holdCost": 2
+    },
+    {
+      "name": "High Hold ($4)",
+      "setupCost": 100,
+      "holdCost": 4
+    },
+    {
+      "name": "Expensive Setup ($200)",
+      "setupCost": 200,
+      "holdCost": 2
+    },
+    {
+      "name": "Lean Setup ($40)",
+      "setupCost": 40,
+      "holdCost": 2
+    },
+    {
+      "name": "Tiny Hold ($0.50)",
+      "setupCost": 100,
+      "holdCost": 0.5
+    }
+  ]
+}
