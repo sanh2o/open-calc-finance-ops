@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1733,
+    "slug": "gaussian-var-vs-cvar-expected-shortfall-tail",
+    "title": "VaR vs. Expected Shortfall (CVaR): Seeing Past the 99% Cliff",
+    "question": "If a bank's 99% Value at Risk (VaR) says '$2.33M max normal loss', what is the TRUE average crash size inside that worst 1% tail?",
+    "parent": "FinanceAtlas",
+    "section": "EX",
+    "section_name": "Finance, Markets, Risk & Operations Math IX",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "GB"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "90% (1-in-10 d)",
+      "sigmaM": 1.0,
+      "zScore": 1.2816,
+      "alphaPct": 90
+    },
+    {
+      "name": "95% (1-in-20 d)",
+      "sigmaM": 1.0,
+      "zScore": 1.6449,
+      "alphaPct": 95
+    },
+    {
+      "name": "97.5% Basel IV",
+      "sigmaM": 1.0,
+      "zScore": 1.96,
+      "alphaPct": 97.5
+    },
+    {
+      "name": "99% Classic VaR",
+      "sigmaM": 1.0,
+      "zScore": 2.3263,
+      "alphaPct": 99
+    },
+    {
+      "name": "99.9% Rare Year",
+      "sigmaM": 1.0,
+      "zScore": 3.0902,
+      "alphaPct": 99.9
+    },
+    {
+      "name": "Big Desk ($5M σ)",
+      "sigmaM": 5.0,
+      "zScore": 2.3263,
+      "alphaPct": 99
+    }
+  ]
+}

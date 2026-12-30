@@ -1,0 +1,7 @@
+name,wip,ratePerWk,cycleWks,cycleDays,invTurnsYr
+"Lean (WIP=5, λ=5/w)",5,5,1,7,52
+"Balanced (WIP=10)",10,5,2,14,26
+"Cluttered (WIP=20)",20,5,4,28,13
+"Backlog (WIP=40)",40,5,8,56,6.5
+"Fast Team (20, λ=10)",20,10,2,14,26
+"Slow Bottleneck (λ=2)",20,2,10,70,5.2

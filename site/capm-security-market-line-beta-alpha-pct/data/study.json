@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "num": 1731,
+    "slug": "capm-security-market-line-beta-alpha-pct",
+    "title": "CAPM & Jensen's Alpha: Separating Real Stock Skill From Market Luck",
+    "question": "A tech fund returned +15% last year while the market returned +10% — did the manager show real skill or just ride β = 1.8 risk?",
+    "parent": "FinanceAtlas",
+    "section": "EX",
+    "section_name": "Finance, Markets, Risk & Operations Math IX",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Cash (β=0.0, 4%)",
+      "beta": 0.0,
+      "actualPct": 4.0,
+      "rfPct": 4.0,
+      "erpPct": 6.0
+    },
+    {
+      "name": "Defensive (β=0.5, 9%)",
+      "beta": 0.5,
+      "actualPct": 9.0,
+      "rfPct": 4.0,
+      "erpPct": 6.0
+    },
+    {
+      "name": "Index (β=1.0, 10%)",
+      "beta": 1.0,
+      "actualPct": 10.0,
+      "rfPct": 4.0,
+      "erpPct": 6.0
+    },
+    {
+      "name": "High-Beta (1.8, 15%)",
+      "beta": 1.8,
+      "actualPct": 15.0,
+      "rfPct": 4.0,
+      "erpPct": 6.0
+    },
+    {
+      "name": "Lagging (1.5, 11%)",
+      "beta": 1.5,
+      "actualPct": 11.0,
+      "rfPct": 4.0,
+      "erpPct": 6.0
+    },
+    {
+      "name": "Real Skill (1.2, 16%)",
+      "beta": 1.2,
+      "actualPct": 16.0,
+      "rfPct": 4.0,
+      "erpPct": 6.0
+    }
+  ]
+}

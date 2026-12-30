@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1739,
+    "slug": "littles-law-wip-throughput-cycle-time-days",
+    "title": "Little's Law (L = λ·W): Why Cutting Work-in-Progress Halves Lead Time",
+    "question": "If a software team ships 5 features per week and keeps 20 tickets open simultaneously, how long does each feature really wait?",
+    "parent": "OperationsStudio",
+    "section": "EX",
+    "section_name": "Finance, Markets, Risk & Operations Math IX",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "EU"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Lean (WIP=5, λ=5/w)",
+      "wip": 5,
+      "ratePerWk": 5
+    },
+    {
+      "name": "Balanced (WIP=10)",
+      "wip": 10,
+      "ratePerWk": 5
+    },
+    {
+      "name": "Cluttered (WIP=20)",
+      "wip": 20,
+      "ratePerWk": 5
+    },
+    {
+      "name": "Backlog (WIP=40)",
+      "wip": 40,
+      "ratePerWk": 5
+    },
+    {
+      "name": "Fast Team (20, λ=10)",
+      "wip": 20,
+      "ratePerWk": 10
+    },
+    {
+      "name": "Slow Bottleneck (λ=2)",
+      "wip": 20,
+      "ratePerWk": 2
+    }
+  ]
+}

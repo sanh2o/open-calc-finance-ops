@@ -1,0 +1,75 @@
+{
+  "meta": {
+    "num": 1734,
+    "slug": "put-call-parity-synthetic-arbitrage-gap",
+    "title": "Put–Call Parity: Exact No-Arbitrage Lock Between Calls, Puts & Bonds",
+    "question": "If a $100 stock's call trades at $10 and strike-$100 put at $5 with 5% interest, what exact risk-free arbitrage gap opens?",
+    "parent": "FinanceAtlas",
+    "section": "EX",
+    "section_name": "Finance, Markets, Risk & Operations Math IX",
+    "places": [
+      "GLOBAL",
+      "US",
+      "GB",
+      "IN"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Exact Fair (10/5.12)",
+      "spot": 100,
+      "strike": 100,
+      "call": 10,
+      "put": 5.12,
+      "rPct": 5,
+      "years": 1
+    },
+    {
+      "name": "Overpriced C (+$1)",
+      "spot": 100,
+      "strike": 100,
+      "call": 11,
+      "put": 5.12,
+      "rPct": 5,
+      "years": 1
+    },
+    {
+      "name": "Overpriced P (−$1.5)",
+      "spot": 100,
+      "strike": 100,
+      "call": 10,
+      "put": 6.62,
+      "rPct": 5,
+      "years": 1
+    },
+    {
+      "name": "High Rate (10%)",
+      "spot": 100,
+      "strike": 100,
+      "call": 14,
+      "put": 4.48,
+      "rPct": 10,
+      "years": 1
+    },
+    {
+      "name": "ITM Call (S=115)",
+      "spot": 115,
+      "strike": 100,
+      "call": 22,
+      "put": 2.12,
+      "rPct": 5,
+      "years": 1
+    },
+    {
+      "name": "2-Yr Bond Effect",
+      "spot": 100,
+      "strike": 100,
+      "call": 14,
+      "put": 4.48,
+      "rPct": 5,
+      "years": 2
+    }
+  ]
+}

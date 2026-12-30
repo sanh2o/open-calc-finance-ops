@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "num": 1736,
+    "slug": "garman-kohlhagen-fx-currency-option-carry",
+    "title": "Garman–Kohlhagen FX Option: How Interest-Rate Gaps Tilt Currency Calls",
+    "question": "If the US pays 5% interest and Europe pays 2%, why does an at-the-money EUR call cost less than an ordinary stock call?",
+    "parent": "FinanceAtlas",
+    "section": "EX",
+    "section_name": "Finance, Markets, Risk & Operations Math IX",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Equal Rates (3/3%)",
+      "rdPct": 3,
+      "rfPct": 3,
+      "volPct": 10,
+      "years": 1
+    },
+    {
+      "name": "USD > EUR (5/2%)",
+      "rdPct": 5,
+      "rfPct": 2,
+      "volPct": 10,
+      "years": 1
+    },
+    {
+      "name": "INR > USD (7/4%)",
+      "rdPct": 7,
+      "rfPct": 4,
+      "volPct": 10,
+      "years": 1
+    },
+    {
+      "name": "JPY Carry (5/0%)",
+      "rdPct": 5,
+      "rfPct": 0,
+      "volPct": 10,
+      "years": 1
+    },
+    {
+      "name": "Wild FX (20% vol)",
+      "rdPct": 5,
+      "rfPct": 2,
+      "volPct": 20,
+      "years": 1
+    },
+    {
+      "name": "Neg Gap (2/5%)",
+      "rdPct": 2,
+      "rfPct": 5,
+      "volPct": 10,
+      "years": 1
+    }
+  ]
+}

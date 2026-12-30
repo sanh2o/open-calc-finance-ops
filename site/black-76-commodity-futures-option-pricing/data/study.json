@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "num": 1737,
+    "slug": "black-76-commodity-futures-option-pricing",
+    "title": "Black-76 Futures Option: Pricing Oil & Gold Options Without Holding Barrels",
+    "question": "If crude futures trade at $80 with 30% volatility over 6 months, what is the exact fair price of an $80 strike call?",
+    "parent": "FinanceAtlas",
+    "section": "EX",
+    "section_name": "Finance, Markets, Risk & Operations Math IX",
+    "places": [
+      "GLOBAL",
+      "US",
+      "GB",
+      "IN"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "1 Month (30% vol)",
+      "fut": 80,
+      "strike": 80,
+      "volPct": 30,
+      "years": 0.0833
+    },
+    {
+      "name": "6 Months (30% vol)",
+      "fut": 80,
+      "strike": 80,
+      "volPct": 30,
+      "years": 0.5
+    },
+    {
+      "name": "1 Year (30% vol)",
+      "fut": 80,
+      "strike": 80,
+      "volPct": 30,
+      "years": 1.0
+    },
+    {
+      "name": "Wild Oil (60% vol)",
+      "fut": 80,
+      "strike": 80,
+      "volPct": 60,
+      "years": 0.5
+    },
+    {
+      "name": "ITM Call (K=$70)",
+      "fut": 80,
+      "strike": 70,
+      "volPct": 30,
+      "years": 0.5
+    },
+    {
+      "name": "OTM Call (K=$95)",
+      "fut": 80,
+      "strike": 95,
+      "volPct": 30,
+      "years": 0.5
+    }
+  ]
+}

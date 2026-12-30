@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "num": 1735,
+    "slug": "merton-structural-credit-distance-to-default",
+    "title": "Merton Distance to Default: Counting Standard Deviations to Bankruptcy",
+    "question": "A company holds $150M in assets against $100M in debt due in 1 year — how many σ shocks away is sudden default?",
+    "parent": "FinanceAtlas",
+    "section": "EX",
+    "section_name": "Finance, Markets, Risk & Operations Math IX",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Fortress (200/100, 20%)",
+      "assets": 200,
+      "debt": 100,
+      "sigPct": 20,
+      "years": 1
+    },
+    {
+      "name": "Solid (150/100, 25%)",
+      "assets": 150,
+      "debt": 100,
+      "sigPct": 25,
+      "years": 1
+    },
+    {
+      "name": "High Vol (150/100, 50%)",
+      "assets": 150,
+      "debt": 100,
+      "sigPct": 50,
+      "years": 1
+    },
+    {
+      "name": "Tight (115/100, 25%)",
+      "assets": 115,
+      "debt": 100,
+      "sigPct": 25,
+      "years": 1
+    },
+    {
+      "name": "At Wall (100/100, 25%)",
+      "assets": 100,
+      "debt": 100,
+      "sigPct": 25,
+      "years": 1
+    },
+    {
+      "name": "Long 3-Yr (150/100)",
+      "assets": 150,
+      "debt": 100,
+      "sigPct": 25,
+      "years": 3
+    }
+  ]
+}

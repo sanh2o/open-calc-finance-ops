@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "open-calc-finance-ops",
   "theme": "Money, finance & ops",
-  "title": "Money, Finance & Ops Studies (136)",
-  "count": 136,
+  "title": "Money, Finance & Ops Studies (146)",
+  "count": 146,
   "studies": [
     {
       "num": 195,
@@ -3588,6 +3588,276 @@
         "IN"
       ],
       "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1731,
+      "slug": "capm-security-market-line-beta-alpha-pct",
+      "chunk": 164,
+      "section": "EX",
+      "section_name": "Finance, Markets, Risk & Operations Math IX",
+      "title": "CAPM & Jensen's Alpha: Separating Real Stock Skill From Market Luck",
+      "question": "A tech fund returned +15% last year while the market returned +10% — did the manager show real skill or just ride β = 1.8 risk?",
+      "hook": "Required return E[R] = r_f + β · (R_m − r_f) —",
+      "key_stat": "When T-bills pay 4% and the market returns 10% (6% equity premium), a β = 1.8 fund must earn 14.8% just to break even! A +15.0% return yields only +0.20 pp real Jensen's alpha!",
+      "blurb": "Exact Sharpe–Lintner CAPM expected-return and Jensen's alpha calculator across beta, risk-free rate, and equity premium.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1732,
+      "slug": "markowitz-two-asset-min-variance-corr-drop",
+      "chunk": 164,
+      "section": "EX",
+      "section_name": "Finance, Markets, Risk & Operations Math IX",
+      "title": "Markowitz Diversification: Why Adding a Wild Asset Can Lower Total Risk!",
+      "question": "If Asset A swings 15%/yr and Asset B swings 15%/yr, how low does combined volatility plunge when correlation ρ drops to −0.5?",
+      "hook": "σ_p = √[w²σ₁² + (1−w)²σ₂² + 2w(1−w)ρσ₁σ₂] —",
+      "key_stat": "Splitting 50/50 between two 15%-vol assets yields 15.0% risk at ρ = +1.0 (zero benefit!), 10.6% at ρ = 0.0, and just 7.5% at ρ = −0.5 (−50% volatility cut with ZERO lost expected return!)",
+      "blurb": "Exact Markowitz (1952) two-asset portfolio volatility and free-lunch diversification calculator across correlation ρ.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1733,
+      "slug": "gaussian-var-vs-cvar-expected-shortfall-tail",
+      "chunk": 164,
+      "section": "EX",
+      "section_name": "Finance, Markets, Risk & Operations Math IX",
+      "title": "VaR vs. Expected Shortfall (CVaR): Seeing Past the 99% Cliff",
+      "question": "If a bank's 99% Value at Risk (VaR) says '$2.33M max normal loss', what is the TRUE average crash size inside that worst 1% tail?",
+      "hook": "CVaR = φ(z) / (1 − α) always sits strictly deeper —",
+      "key_stat": "For a $1M daily-volatility portfolio at 99% confidence, Gaussian VaR reads $2.33M — yet Expected Shortfall (CVaR) reveals the worst 1% days average $2.67M (+14.6% worse, and far higher with fat tails!)",
+      "blurb": "Exact normal-distribution Value at Risk (VaR) vs. Conditional VaR (Expected Shortfall) calculator across confidence levels.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "GB"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1734,
+      "slug": "put-call-parity-synthetic-arbitrage-gap",
+      "chunk": 164,
+      "section": "EX",
+      "section_name": "Finance, Markets, Risk & Operations Math IX",
+      "title": "Put–Call Parity: Exact No-Arbitrage Lock Between Calls, Puts & Bonds",
+      "question": "If a $100 stock's call trades at $10 and strike-$100 put at $5 with 5% interest, what exact risk-free arbitrage gap opens?",
+      "hook": "C − P = S − K · e^(−rT) holds model-free —",
+      "key_stat": "For S = $100, K = $100, r = 5%, T = 1 yr, discounted strike is $95.12 — forcing C − P = $4.88! If market quotes C = $10, P = $5 (diff $5.00), arbitrageurs pocket an instant $0.12 risk-free profit!",
+      "blurb": "Exact European put–call parity calculator detecting synthetic mispricing and locked-in risk-free arbitrage spread.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "GB",
+        "IN"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1735,
+      "slug": "merton-structural-credit-distance-to-default",
+      "chunk": 164,
+      "section": "EX",
+      "section_name": "Finance, Markets, Risk & Operations Math IX",
+      "title": "Merton Distance to Default: Counting Standard Deviations to Bankruptcy",
+      "question": "A company holds $150M in assets against $100M in debt due in 1 year — how many σ shocks away is sudden default?",
+      "hook": "DD = [ln(V/D) + (μ − σ²/2)T] / (σ√T) —",
+      "key_stat": "With $150M assets, $100M debt, 25% volatility, and 5% drift over 1 year, Merton's Distance to Default is 1.70σ — implying 4.5% default probability! Double volatility to 50% and crash odds leap 5.7× to 25.4%!",
+      "blurb": "Exact Merton (1974) KMV distance-to-default and structural bankruptcy probability calculator.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1736,
+      "slug": "garman-kohlhagen-fx-currency-option-carry",
+      "chunk": 164,
+      "section": "EX",
+      "section_name": "Finance, Markets, Risk & Operations Math IX",
+      "title": "Garman–Kohlhagen FX Option: How Interest-Rate Gaps Tilt Currency Calls",
+      "question": "If the US pays 5% interest and Europe pays 2%, why does an at-the-money EUR call cost less than an ordinary stock call?",
+      "hook": "Foreign yield r_f acts identically to a dividend yield —",
+      "key_stat": "For spot 1.00, strike 1.00, 10% vol, 1 yr: raising domestic rate r_d = 5% vs foreign r_f = 2% lifts forward to 1.0305 — pushing the call up to 5.47% vs. 2.57% put!",
+      "blurb": "Exact Garman–Kohlhagen (1983) European FX call & put option pricer quantifying interest-rate carry tilt.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1737,
+      "slug": "black-76-commodity-futures-option-pricing",
+      "chunk": 164,
+      "section": "EX",
+      "section_name": "Finance, Markets, Risk & Operations Math IX",
+      "title": "Black-76 Futures Option: Pricing Oil & Gold Options Without Holding Barrels",
+      "question": "If crude futures trade at $80 with 30% volatility over 6 months, what is the exact fair price of an $80 strike call?",
+      "hook": "Exact approximation C ≈ 0.4 · F · σ · √T at-the-money —",
+      "key_stat": "Under Fischer Black's (1976) exact futures-option formula (F = K = $80, r = 5%, T = 0.5 yr, σ = 30%), fair ATM call AND put both equal $6.59 — scaling straight with √time!",
+      "blurb": "Exact Black (1976) commodity futures option pricer showing pure √T time decay and ATM call–put symmetry.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "GB",
+        "IN"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1738,
+      "slug": "crr-binomial-tree-one-step-delta-hedge",
+      "chunk": 164,
+      "section": "EX",
+      "section_name": "Finance, Markets, Risk & Operations Math IX",
+      "title": "Binomial Delta Hedge (CRR): Exact Shares Needed to Erase Stock Risk",
+      "question": "If a $100 stock either jumps to $120 or drops to $80, how does buying 0.5 shares kill 100% of uncertainty for a call option?",
+      "hook": "Δ = (C_u − C_d) / (S_u − S_d) replicates any payoff —",
+      "key_stat": "For a $100 stock jumping to $120 or falling to $80 with $100 strike (r = 5%), exact call delta is Δ = 0.50 shares — fixing risk-neutral up-probability at p* = 62.8% and exact fair call price at $11.95!",
+      "blurb": "Exact Cox–Ross–Rubinstein (1979) one-step binomial replicating-portfolio and risk-neutral option-pricing calculator.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "GB",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1739,
+      "slug": "littles-law-wip-throughput-cycle-time-days",
+      "chunk": 164,
+      "section": "EX",
+      "section_name": "Finance, Markets, Risk & Operations Math IX",
+      "title": "Little's Law (L = λ·W): Why Cutting Work-in-Progress Halves Lead Time",
+      "question": "If a software team ships 5 features per week and keeps 20 tickets open simultaneously, how long does each feature really wait?",
+      "hook": "Exact conservation W = WIP / throughput —",
+      "key_stat": "Under John Little's (1961) universal theorem, shipping 5 items/week with 20 tickets open locks average cycle time at 4.0 weeks! Slashing open WIP straight to 5 cuts delivery wait 4× down to 1.0 week — zero extra hiring!",
+      "blurb": "Exact Little's Law (L = λ·W) operations calculator linking open work-in-progress, throughput, and customer cycle time.",
+      "parent": "OperationsStudio",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN",
+        "EU"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1740,
+      "slug": "okun-law-gdp-growth-unemployment-drop-pp",
+      "chunk": 164,
+      "section": "EX",
+      "section_name": "Finance, Markets, Risk & Operations Math IX",
+      "title": "Okun's Law: How Much Extra GDP Growth Drops Unemployment 1 Point",
+      "question": "If a country needs 3% GDP growth just to absorb new workers, what happens to unemployment during a recession or a 5% boom?",
+      "hook": "Δu ≈ −0.5 · (g − g_trend) sets the empirical slope —",
+      "key_stat": "Using Arthur Okun's (1962) classic slope c = 0.50 and trend growth 3.0%, a flat 0.0% year pushes unemployment UP +1.50 pp — cutting unemployment down by −1.0 pp demands 5.0% real GDP growth!",
+      "blurb": "Interactive Okun's Law macro calculator linking real GDP growth deviations directly to unemployment percentage-point shifts.",
+      "parent": "FinanceAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "ochre",
       "status": "published",
       "built_at": "2026-12-30",
       "tab_labels": [

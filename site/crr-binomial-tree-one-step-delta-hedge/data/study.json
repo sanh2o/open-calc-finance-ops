@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "num": 1738,
+    "slug": "crr-binomial-tree-one-step-delta-hedge",
+    "title": "Binomial Delta Hedge (CRR): Exact Shares Needed to Erase Stock Risk",
+    "question": "If a $100 stock either jumps to $120 or drops to $80, how does buying 0.5 shares kill 100% of uncertainty for a call option?",
+    "parent": "FinanceAtlas",
+    "section": "EX",
+    "section_name": "Finance, Markets, Risk & Operations Math IX",
+    "places": [
+      "GLOBAL",
+      "US",
+      "GB",
+      "IN"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Symmetric (120/80)",
+      "upPct": 20,
+      "downPct": 20,
+      "strike": 100,
+      "rPct": 5
+    },
+    {
+      "name": "Calm (110/90)",
+      "upPct": 10,
+      "downPct": 10,
+      "strike": 100,
+      "rPct": 5
+    },
+    {
+      "name": "Wild (140/60)",
+      "upPct": 40,
+      "downPct": 40,
+      "strike": 100,
+      "rPct": 5
+    },
+    {
+      "name": "Low Strike (K=$90)",
+      "upPct": 20,
+      "downPct": 20,
+      "strike": 90,
+      "rPct": 5
+    },
+    {
+      "name": "High Strike (K=$110)",
+      "upPct": 20,
+      "downPct": 20,
+      "strike": 110,
+      "rPct": 5
+    },
+    {
+      "name": "Zero Rate (0%)",
+      "upPct": 20,
+      "downPct": 20,
+      "strike": 100,
+      "rPct": 0
+    }
+  ]
+}

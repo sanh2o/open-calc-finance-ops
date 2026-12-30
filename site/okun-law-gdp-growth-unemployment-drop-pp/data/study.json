@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1740,
+    "slug": "okun-law-gdp-growth-unemployment-drop-pp",
+    "title": "Okun's Law: How Much Extra GDP Growth Drops Unemployment 1 Point",
+    "question": "If a country needs 3% GDP growth just to absorb new workers, what happens to unemployment during a recession or a 5% boom?",
+    "parent": "FinanceAtlas",
+    "section": "EX",
+    "section_name": "Finance, Markets, Risk & Operations Math IX",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-finance-ops",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Severe Slump (−2%)",
+      "gdpPct": -2.0,
+      "trendPct": 3.0,
+      "slope": 0.5
+    },
+    {
+      "name": "Stagnation (0%)",
+      "gdpPct": 0.0,
+      "trendPct": 3.0,
+      "slope": 0.5
+    },
+    {
+      "name": "Trend (3.0%)",
+      "gdpPct": 3.0,
+      "trendPct": 3.0,
+      "slope": 0.5
+    },
+    {
+      "name": "Solid Boom (5.0%)",
+      "gdpPct": 5.0,
+      "trendPct": 3.0,
+      "slope": 0.5
+    },
+    {
+      "name": "Rebound (7.0%)",
+      "gdpPct": 7.0,
+      "trendPct": 3.0,
+      "slope": 0.5
+    },
+    {
+      "name": "Rigid Market (c=0.25)",
+      "gdpPct": 0.0,
+      "trendPct": 3.0,
+      "slope": 0.25
+    }
+  ]
+}
